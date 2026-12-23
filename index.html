@@ -298,6 +298,12 @@ textarea{min-height:130px;resize:vertical}
 
 <script>
 /* ================= BAĞIMSIZ SÜRÜM: Firebase ile giriş ve veritabanı ================= */
+window.PRIVACY_HTML=`<h3 style="margin-top:0">Gizlilik: hangi bilgiler saklanıyor?</h3>
+<p><b>Kim:</b> Bu uygulamayı öğretmenin işletir. Bilgiler Google Firebase'de, Frankfurt'taki sunucularda saklanır. Reklam yok, bilgiler kimseye satılmaz veya verilmez.</p>
+<p><b>Neler saklanır:</b> Adın ve e-posta adresin (öğretmenin seni kaydederken girer). Ders ilerlemen, alıştırma ve sınav cevapların, hataların, puanların, ödevlerin. Öğretmeninle mesajların ve sınıf sohbetine yazdıkların.</p>
+<p><b>Kim görür:</b> Öğretmenin bütün çalışmalarını, mesajlarını ve <b>sınıf sohbetindeki tüm yazışmaları</b> görebilir. Diğer öğrenciler sadece sınıf sohbetinde adını ve yazdıklarını görür. E-posta adresin başka öğrencilere gösterilmez. Şifren kimseye görünmez, öğretmenin de göremez.</p>
+<p><b>Neden:</b> Sana ders vermek, ilerlemeni takip etmek ve sınıf içi iletişim için.</p>
+<p><b>Silme:</b> İstediğin zaman uygulamanın Ana sayfasındaki <b>Gizlilik ve hesabım</b> bölümünden hesabını ve bütün verilerini kendin silebilirsin. Ya da öğretmenine yazarak silinmesini isteyebilirsin. Öğretmenin seni kurstan çıkardığında çalışmaların ve mesajların silinir.</p>`;
 const FIREBASE_CONFIG = /*CONFIG*/{apiKey:"AIzaSyDwRyifU7a_WLn8ZLSA4FTQCYIU7yPIEFw",authDomain:"almanca-dersim.firebaseapp.com",projectId:"almanca-dersim",storageBucket:"almanca-dersim.firebasestorage.app",messagingSenderId:"99296694194",appId:"1:99296694194:web:d40f62e61fb37ddfc9deab"}/*END*/;
 (function(){
 const FB="https://www.gstatic.com/firebasejs/10.12.2/";
@@ -325,6 +331,7 @@ function loginForm(noTeacher,msg){
    <button class="btn red wide" id="aGo" style="margin-top:16px">Giriş yap</button>
    <button class="lnk" id="aFg">Şifremi unuttum / şifre belirle</button>
    ${noTeacher?'<button class="lnk" id="aT" style="display:block">Öğretmen hesabı oluştur</button>':""}
+   <button class="lnk" id="aPv" style="display:block;color:var(--mut,#888)">Gizlilik</button>
    <div id="aErr" class="mut" style="margin-top:8px;color:var(--bad,#c00)">${msg||""}</div>`);
   const err=t=>E("aErr").textContent=t;
   E("aGo").onclick=async()=>{const e=E("aE").value.trim(),p=E("aP").value;if(!e||!p)return err("E-posta ve şifreni yaz.");E("aGo").disabled=true;err("");
@@ -333,6 +340,7 @@ function loginForm(noTeacher,msg){
   E("aFg").onclick=async()=>{const e=E("aE").value.trim();if(!e)return err("Önce e-posta adresini yaz.");
     try{fb.u.useDeviceLanguage(auth);await fb.u.sendPasswordResetEmail(auth,e);err("");E("aErr").style.color="";E("aErr").textContent="Şifre belirleme bağlantısı e-postana gönderildi. Gelen kutunu (ve spam klasörünü) kontrol et.";}catch(x){err(trErr(x));}};
   if(E("aT"))E("aT").onclick=()=>teacherForm();
+  E("aPv").onclick=()=>{box(window.PRIVACY_HTML+'<button class="btn wide" id="aPvB">Geri</button>');E("aPvB").onclick=()=>loginForm(noTeacher);};
 }
 function teacherForm(){
   box(`<h2>Öğretmen hesabı</h2><p class="mut" style="margin-top:0">Bu hesap sadece bir kere oluşturulur ve bütün öğrencileri yönetir.</p>
@@ -408,7 +416,23 @@ function makeDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecogn
       rec.onend=()=>{L.s.forEach(c=>c({state:"idle"}));};
       try{rec.start();}catch(e){rej(e);}});},
     stop(){try{rec&&rec.stop();}catch(e){}return Promise.resolve();}};}
-window.APP={addStudent,resendLink,logout};
+/* Sınıf sohbeti: her mesaj ayrı belge (kurallar gönderenin kimliğini kontrol eder) */
+const room={
+  listen(cb){return fb.f.onSnapshot(fb.f.query(fb.f.collection(fs,"room"),fb.f.orderBy("at","desc"),fb.f.limit(300)),q=>cb(q.docs.map(d=>Object.assign({id:d.id},d.data())).reverse()),()=>cb(null));},
+  async send(text,name){await fb.f.addDoc(fb.f.collection(fs,"room"),{uid:user.uid,name:String(name||user.displayName||"Öğrenci").slice(0,40),text:String(text).slice(0,1000),at:new Date().toISOString()});},
+  async del(id){await fb.f.deleteDoc(fb.f.doc(fs,"room/"+id));},
+  async delUser(uid){const q=await fb.f.getDocs(fb.f.query(fb.f.collection(fs,"room"),fb.f.where("uid","==",uid)));for(const d of q.docs){try{await fb.f.deleteDoc(d.ref);}catch(e){}}}
+};
+async function deleteAccount(){
+  const uid=user.uid;
+  try{const q=await fb.f.getDocs(fb.f.query(fb.f.collection(fs,"room"),fb.f.where("uid","==",uid)));for(const d of q.docs){try{await fb.f.deleteDoc(d.ref);}catch(e){}}}catch(e){}
+  try{await fb.f.deleteDoc(fb.f.doc(fs,"chats/"+uid));}catch(e){}
+  await fb.f.deleteDoc(fb.f.doc(fs,"students/"+uid));
+  try{await user.delete();}catch(e){}
+  try{localStorage.removeItem("almanca_v2");localStorage.removeItem("almanca_name");}catch(e){}
+  try{await fb.u.signOut(auth);}catch(e){}
+}
+window.APP={addStudent,resendLink,logout,room,deleteAccount,isTeacher:()=>isT,uid:()=>user&&user.uid};
 window.claude={use:async k=>{
   if(k==="dictation"){const d=makeDict();if(!d)throw new Error("no");return d;}
   if(k==="db"){await init();return db;}
@@ -1225,7 +1249,7 @@ function renderHome(){
   if(!NAME){$("#nmOk").onclick=()=>{const v=$("#nmIn").value.trim().replace(/[<>"]/g,"").slice(0,30);if(!v)return toast("Adını yaz.");setName(v,true);};$("#nmIn").onkeydown=e=>{if(e.key==="Enter")$("#nmOk").click();};}
   if($("#gGo"))$("#gGo").onclick=()=>gStart(false);
   if(isOwner){const tp=document.createElement("div");tp.id="tpanel";$("#t-ana").appendChild(tp);renderTeacher();}
-  if(window.APP&&db){const lo=document.createElement("div");lo.className="row";lo.style.cssText="justify-content:center;margin:18px 0 8px";lo.innerHTML='<button class="btn" id="logoutB">Çıkış yap</button>';$("#t-ana").appendChild(lo);$("#logoutB").onclick=()=>APP.logout();}
+  if(window.APP&&db){const lo=document.createElement("div");lo.className="row";lo.style.cssText="justify-content:center;margin:18px 0 8px";lo.innerHTML='<button class="btn" id="pvB">Gizlilik ve hesabım</button><button class="btn" id="logoutB">Çıkış yap</button>';lo.style.gap="8px";$("#t-ana").appendChild(lo);$("#logoutB").onclick=()=>APP.logout();$("#pvB").onclick=showPrivacy;}
   $("#ctaGo").onclick=()=>{if(d)startReview();else if(f)startNew();else go("konus");};
   $("#t-ana").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{if(b.dataset.go==="guide")return gStart(false);go(b.dataset.go);if(b.dataset.seg)seg(b.dataset.seg);});
 }
@@ -1247,7 +1271,8 @@ function renderLesson(){
   $("#dKonu").querySelectorAll(".say").forEach(td=>{td.title="Dinle";td.onclick=()=>speak(td.textContent);});
   if(L.review){$("#revGrid").onclick=e=>{const b=e.target.closest(".flip");if(!b)return;b.classList.toggle("f");if(b.classList.contains("f"))speak(L.review[+b.dataset.r][1]);};
     $("#revDone").onclick=()=>{if(!P().revDone){P().revDone=true;addXP(5);}$("#revDone").textContent="Tekrar tamam ✓";};}
-  renderBank();
+  renderBank();QZ=null;renderQuiz();
+  if(window.APP&&db&&!isOwner){const ac=document.createElement("div");ac.className="card";ac.innerHTML=`<b>🙋 Anlamadığın bir yer mi var?</b><p class="mut" style="margin:4px 0 8px">Sınıf arkadaşlarına ve öğretmenine sor, birbirinize yardım edin.</p><button class="btn dark" id="askC">Sınıf sohbetinde sor</button>`;$("#dKonu").appendChild(ac);$("#askC").onclick=askClass;}
   const rc=document.createElement("div");rc.className="card";rc.innerHTML=`<h3 style="margin-top:0">Bu dersi baştan yap</h3><p class="mut" style="margin-top:0">Alıştırma cevapların, konuşma puanların, sohbetin, ödev metinlerin ve hoca modundaki ilerlemen silinir. XP'n ve serin kalır.</p>
    <label class="check" style="margin-bottom:12px"><input type="checkbox" id="rsWords"><span>Bu dersin kelimelerini de ezber kutularından sil (kelimeler en baştan sorulur)</span></label>
    <button class="btn" id="rsBtn" style="border-color:var(--red);color:var(--red)">Dersi sıfırla</button>`;$("#dKonu").appendChild(rc);
@@ -1457,6 +1482,50 @@ function renderBank(){
       if(n===3&&was<3){addXP(1);if(typeof logEv==="function")try{logEv("tekrar",true,r.closest(".brow").querySelector(".bde").textContent);}catch(x){}}
       save();const row=r.closest(".brow");row.querySelector(".rdots").outerHTML=repDots(k);r.textContent=n>=3?"✓ Tamam":"Söyledim";if(n<3)speak(row.querySelector(".bde").textContent);
       const dn=keys.filter(x=>((P().rep||{})[x]||0)>=3).length;c.querySelector(".sec .mut").textContent=dn+"/"+keys.length+" tamam";}};
+}
+
+/* ================= DERS SONU SINAVI (10 soru, %80 ile sonraki ders açılır) ================= */
+const PASS=80;const DAT=["'e","'ye","'e","'e","'e","'ya","'ye","'e","'a","'a","'e","'ye","'e","'e","'e","'ya","'ye","'e","'a","'ye","'e","'ye","'e","'e","'e","'ya","'ye","'e","'a","'a"];
+function quizOk(i){const q=(state.lessons[LESSONS[i].id]||{}).quiz;return !!(q&&q.best>=PASS);}
+function makeQuiz(){const V=L.vocab,qs=[];const pick=(arr,n)=>shuffle(arr.slice()).slice(0,n);
+  pick(V,4).forEach(v=>qs.push({type:"choice",q:`„${v[0]}“ ne demek?`,opts:shuffle([v[1],...pick(V.filter(x=>x!==v),3).map(x=>x[1])]),a:[v[1]],say:v[0]}));
+  pick(V,2).forEach(v=>qs.push({type:"choice",q:`„${v[1]}“ Almancası hangisi?`,opts:shuffle([v[0],...pick(V.filter(x=>x!==v),3).map(x=>x[0])]),a:[v[0]]}));
+  pick(L.exercises.filter(e=>!e.rev),4).forEach(e=>qs.push(Object.assign({},e,e.opts?{opts:shuffle(e.opts.slice())}:{})));
+  return shuffle(qs);}
+let QZ=null;
+function renderQuiz(){
+  let c=$("#quiz");if(!c){c=document.createElement("div");c.className="card";c.id="quiz";c.style.border="2px solid var(--red)";$("#dKonu").appendChild(c);}
+  const p=P(),best=p.quiz?p.quiz.best:null,i=LESSONS.indexOf(L),nx=LESSONS[i+1];
+  if(!QZ){c.innerHTML=`<div class="sec"><h3 style="margin:0">🎓 Ders sonu sınavı</h3>${best!=null?`<span class="tag" style="${best>=PASS?"color:var(--ok,#2a9d5c)":""}">En iyi: %${best}</span>`:""}</div>
+     <p class="mut" style="margin-top:4px">10 soru. %${PASS} ve üzeri alırsan ${nx?`<b>${esc(nx.title.split(":")[0])}</b> açılır`:"bu seviyeyi bitirmiş olursun"}. İstediğin kadar tekrar girebilirsin.</p>
+     <button class="btn red" id="qzGo">${best!=null?"Sınava tekrar gir":"Sınava başla"}</button>`;
+    $("#qzGo").onclick=()=>{QZ={qs:makeQuiz(),i:0,ok:0,bad:[],answered:false};renderQuiz();c.scrollIntoView({behavior:"smooth",block:"start"});};return;}
+  if(QZ.i>=QZ.qs.length){const pct=Math.round(100*QZ.ok/QZ.qs.length),pass=pct>=PASS,first=!p.quiz||p.quiz.best<PASS;
+    p.quiz={best:Math.max(pct,best||0),last:pct,at:new Date().toISOString()};
+    logEv("Sınav",pass,`${L.title.split(":")[0]} sınavı: %${pct} (${QZ.ok}/${QZ.qs.length})${QZ.bad.length?" · Yanlışlar: "+QZ.bad.join("; "):""}`);
+    if(pass&&first)addXP(10);save();
+    c.innerHTML=`<h3 style="margin-top:0">${pass?"🎉 Tebrikler!":"Biraz daha çalışalım"}</h3><div style="font-size:42px;font-weight:800;color:${pass?"var(--ok,#2a9d5c)":"var(--red)"}">%${pct}</div>
+     <p>${QZ.ok}/${QZ.qs.length} doğru. ${pass?(nx?`<b>${esc(nx.title.split(":")[0])}</b> artık açık!`:"Bu seviyedeki son dersi bitirdin!"):`Sonraki ders için %${PASS} gerekiyor. Yanlışlarını tekrar et ve yeniden dene.`}</p>
+     ${QZ.bad.length?`<div class="rule">${QZ.bad.map(esc).join("<br>")}</div>`:""}
+     <div class="row"><button class="btn red" id="qzAgain">Tekrar dene</button>${pass&&nx?`<button class="btn dark" id="qzNext">${esc(nx.title.split(":")[0])}${DAT[i+1]||"'e"} geç</button>`:""}</div>`;
+    QZ=null;if(typeof applyLocks==="function")applyLocks();if(typeof renderCert==="function")renderCert();
+    $("#qzAgain").onclick=()=>{QZ={qs:makeQuiz(),i:0,ok:0,bad:[],answered:false};renderQuiz();};
+    if($("#qzNext"))$("#qzNext").onclick=()=>{state.lesson=i+1;save();boot();go("ders");window.scrollTo(0,0);};return;}
+  const q=QZ.qs[QZ.i];
+  c.innerHTML=`<div class="sec"><h3 style="margin:0">🎓 Sınav</h3><span class="mut">${QZ.i+1}/${QZ.qs.length}</span></div>
+   <div class="sprog" style="margin:8px 0"><i style="width:${100*QZ.i/QZ.qs.length}%"></i></div>
+   <p style="font-size:19px;font-weight:600">${esc(q.q)} ${q.say?`<button class="btn" id="qzSay" style="min-height:34px;padding:2px 10px">🔊</button>`:""}</p>
+   ${q.type==="choice"?`<div class="opts">${q.opts.map((o,k)=>`<label class="check" style="margin:6px 0"><input type="radio" name="qz" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}</div>`:`<input type="text" id="qzIn" autocomplete="off" autocapitalize="off" style="width:100%" placeholder="Cevabın">`}
+   <div class="res" id="qzRes"></div><div class="row" style="margin-top:10px"><button class="btn dark" id="qzBtn">Kontrol et</button></div>`;
+  if($("#qzSay"))$("#qzSay").onclick=()=>speak(q.say);
+  const inp=$("#qzIn");if(inp){inp.focus();inp.onkeydown=e=>{if(e.key==="Enter")$("#qzBtn").click();};}
+  $("#qzBtn").onclick=()=>{
+    if(QZ.answered){QZ.i++;QZ.answered=false;renderQuiz();return;}
+    let v=q.type==="choice"?((c.querySelector("input[name=qz]:checked")||{}).value||""):$("#qzIn").value;
+    const r=$("#qzRes");if(!v.trim()){r.className="res show mid";r.textContent="Önce cevap ver.";return;}
+    const ok=q.a.some(a=>norm(a)===norm(v));QZ.answered=true;if(ok)QZ.ok++;else QZ.bad.push(`${q.q} → doğrusu: ${q.a[0]}`);
+    r.className="res show "+(ok?"ok":"bad");r.textContent=ok?"Doğru!":"Yanlış. Doğrusu: "+q.a[0];
+    $("#qzBtn").textContent=QZ.i+1<QZ.qs.length?"Sonraki soru":"Sonucu gör";};
 }
 
 /* ================= EZBER SAYFASI ================= */
@@ -2020,6 +2089,40 @@ function renderTeacher(){
 }
 
 
+
+/* ================= SINIF SOHBETİ (öğrenciler arası; öğretmen hepsini görür) ================= */
+let msgView="t",roomMsgs=[],roomFirst=true,roomOff=null;
+const roomSeenKey=()=>"almanca_room_seen_"+(window.APP&&APP.uid()||"");
+function roomUnread(){let s="";try{s=localStorage.getItem(roomSeenKey())||"";}catch(e){}const me=window.APP&&APP.uid();return roomMsgs.filter(m=>m.uid!==me&&m.at>s).length;}
+function roomMarkSeen(){const l=roomMsgs.slice(-1)[0];if(l)try{localStorage.setItem(roomSeenKey(),l.at);}catch(e){}}
+function startRoom(){if(!window.APP||roomOff)return;roomOff=APP.room.listen(list=>{if(!list)return;const me=APP.uid();const prevLast=(roomMsgs.slice(-1)[0]||{}).at||"";
+  roomMsgs=list;const fresh=!roomFirst&&list.some(m=>m.uid!==me&&m.at>prevLast);roomFirst=false;
+  if(fresh&&!(cur==="mesaj"&&(openChat==="__room"||msgView==="room")))chime();
+  if(cur==="mesaj"&&(openChat==="__room"||msgView==="room")){roomMarkSeen();renderMsg();}else if(cur==="mesaj")renderMsg();badge();});}
+function msgSeg(){const u=roomUnread();return `<div class="row" style="gap:6px;margin-bottom:10px"><button class="btn ${msgView==="t"?"dark":""}" data-mv="t" style="flex:1">👩‍🏫 Öğretmenim</button><button class="btn ${msgView==="room"?"dark":""}" data-mv="room" style="flex:1">👥 Sınıf sohbeti${u?` <span class="nbadge" style="position:static">${u}</span>`:""}</button></div>`;}
+function bindSeg(){document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{msgView=b.dataset.mv;renderMsg();});}
+function renderRoom(box,notif){
+  roomMarkSeen();badge();const me=APP.uid();
+  box.innerHTML=notif+(isOwner?"":msgSeg())+`<div class="card"><div class="row" style="margin-bottom:6px">${isOwner?`<button class="btn" id="mBack" style="min-height:40px;padding:6px 12px">‹ Geri</button>`:""}<b style="font-size:18px">👥 Sınıf sohbeti</b></div>
+   <p class="mut" style="margin:0 0 8px;font-size:13px">Burada bütün öğrenciler birbirine yazabilir ve anlamadığı yerleri sorabilir. <b>Öğretmenin bu sohbetteki tüm mesajları görür.</b> E-posta adresleri kimseye gösterilmez.</p>
+   <div class="mthread" id="mth">${roomMsgs.length?roomMsgs.map(m=>`<div class="mb ${m.uid===me?"me":"them"}">${m.uid===me?"":`<b style="font-size:13px">${esc(m.name||"Öğrenci")}</b><br>`}${esc(m.text)}<small>${esc(new Date(m.at).toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"}))}${isOwner?` · <a href="#" data-del="${esc(m.id)}" style="color:var(--red)">sil</a>`:""}</small></div>`).join(""):`<p class="mut" style="text-align:center">Henüz mesaj yok. İlk soruyu sen sor!</p>`}</div>
+   <div class="row" style="margin-top:10px"><input type="text" id="rIn" placeholder="Sınıfa yaz…" style="flex:1 1 200px" maxlength="1000"><button class="btn red" id="rSend">Gönder</button></div></div>`;
+  const th=$("#mth");th.scrollTop=th.scrollHeight;
+  if(!isOwner)bindSeg();
+  if($("#mBack"))$("#mBack").onclick=()=>{openChat=null;renderMsg();};
+  if(roomDraft){$("#rIn").value=roomDraft;roomDraft="";}
+  const send=async()=>{const v=$("#rIn").value.trim();if(!v)return;$("#rSend").disabled=true;try{await APP.room.send(v,isOwner?"Öğretmen":(state.name||NAME));$("#rIn").value="";}catch(e){toast("Gönderilemedi.");}$("#rSend").disabled=false;};
+  $("#rSend").onclick=send;$("#rIn").onkeydown=e=>{if(e.key==="Enter")send();};
+  box.querySelectorAll("[data-del]").forEach(a=>a.onclick=async e=>{e.preventDefault();try{await APP.room.del(a.dataset.del);toast("Mesaj silindi.");}catch(x){toast("Silinemedi.");}});
+}
+let roomDraft="";
+function askClass(){roomDraft=L.title.split(":")[0]+": ";msgView="room";go("mesaj");setTimeout(()=>{const i=$("#rIn");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},150);}
+/* ================= GİZLİLİK ================= */
+function showPrivacy(){let pp=$("#mpop");if(!pp){pp=document.createElement("div");pp.id="mpop";pp.setAttribute("role","alertdialog");document.body.appendChild(pp);}
+  pp.innerHTML=`<div class="pbox" style="max-height:80vh;overflow:auto">${PRIVACY_HTML}${!isOwner&&db?`<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><b>Hesabımı sil</b><p class="mut" style="margin:4px 0 8px;font-size:14px">Kaydın, çalışmaların, öğretmeninle mesajların ve sınıf sohbetindeki mesajların kalıcı olarak silinir. Geri alınamaz.</p><button class="btn" id="pvDel" style="color:var(--red);border-color:var(--red)">Hesabımı ve verilerimi sil</button></div>`:""}<div class="row" style="margin-top:12px"><button class="btn" id="pvX">Kapat</button></div></div>`;
+  pp.className="on";$("#pvX").onclick=()=>pp.className="";
+  if($("#pvDel"))armConfirm($("#pvDel"),"Hesabımı ve verilerimi sil",async()=>{$("#pvDel").disabled=true;try{await APP.deleteAccount();}catch(e){toast("Silinemedi. Tekrar giriş yapıp yeniden dene.");$("#pvDel").disabled=false;return;}location.reload();});}
+
 /* ================= GRUPLAR (sadece öğretmen) : groups/main {map:{id:"A1"}} ================= */
 const GRP=["A1","A2","B1","B2"];let groups={},gFilter="";
 async function loadGroups(){if(!db||!isOwner)return;try{const sn=await db.doc("groups/main").get();groups=(sn.exists&&sn.data().map)||{};}catch(e){groups={};}}
@@ -2048,7 +2151,7 @@ function bindAdmin(box){
     }catch(x){go.disabled=false;m.textContent=(x&&x.message)||"Eklenemedi.";}};
   box.querySelectorAll("[data-rl]").forEach(b=>b.onclick=async()=>{if(!b.dataset.rl)return toast("Bu öğrencinin e-postası yok.");try{await APP.resendLink(b.dataset.rl);toast("Bağlantı tekrar gönderildi.");}catch(x){toast("Gönderilemedi.");}});
   box.querySelectorAll("[data-rm]").forEach(b=>armConfirm(b,"Kurstan çıkar",async()=>{const id=b.dataset.rm,st=(studs||[]).find(x=>x.id===id)||{};
-    try{await db.doc("removed/"+id).set({email:st.email||"",name:st.name||"",at:new Date().toISOString()});await db.doc("students/"+id).delete();try{await db.doc("chats/"+id).delete();}catch(x){}if(groups[id])await setGroup(id,"");
+    try{await db.doc("removed/"+id).set({email:st.email||"",name:st.name||"",at:new Date().toISOString()});await db.doc("students/"+id).delete();try{await db.doc("chats/"+id).delete();}catch(x){}try{await APP.room.delUser(id);}catch(x){}if(groups[id])await setGroup(id,"");
       toast((st.name||"Öğrenci")+" kurstan çıkarıldı.");studs=null;renderTeacher();loadStudents();}catch(x){toast("Çıkarılamadı.");}}));
 }
 /* ================= SIFIRLAMA ================= */
@@ -2068,7 +2171,7 @@ function chime(){try{actx=actx||new (window.AudioContext||window.webkitAudioCont
   try{navigator.vibrate&&navigator.vibrate([60,40,60]);}catch(e){}}
 const unread=(c,who)=>{if(!c||!c.msgs)return 0;const r=who==="t"?c.tRead:c.sRead;return c.msgs.filter(m=>m.f!==who&&(!r||m.at>r)).length;};
 const myRole=()=>isOwner?"t":"s";
-function totalUnread(){return isOwner?Object.values(chats).reduce((a,c)=>a+unread(c,"t"),0):unread(chats[myId],"s");}
+function totalUnread(){return (isOwner?Object.values(chats).reduce((a,c)=>a+unread(c,"t"),0):unread(chats[myId],"s"))+(typeof roomUnread==="function"&&window.APP?roomUnread():0);}
 function badge(){const b=document.querySelector('#nav [data-t=mesaj]');if(!b)return;let n=b.querySelector(".nbadge");const u=totalUnread();
   if(!u){if(n)n.remove();return;}if(!n){n=document.createElement("span");n.className="nbadge";b.appendChild(n);}n.textContent=u>9?"9+":u;}
 function onChats(list){
@@ -2120,6 +2223,7 @@ function renderMsg(){
   const box=$("#t-mesaj");
   if(!db||!loaded){box.innerHTML=`<div class="card"><h3 style="margin-top:0">Mesajlar</h3><p class="mut">Mesajlaşma için internet bağlantısı gerekiyor.</p></div>`;return;}
   const notif=("Notification" in window&&Notification.permission==="default")?`<button class="btn wide" id="nPerm" style="margin-bottom:10px">Sayfa arka plandayken de bildirim al</button>`:"";
+  if(window.APP&&(openChat==="__room"||(!isOwner&&msgView==="room"))){renderRoom(box,notif);return;}
   if(isOwner&&!openChat){
     const ids=new Set([...(studs||[]).map(s=>s.id),...Object.keys(chats)]);
     const info=id=>{const st=(studs||[]).find(s=>s.id===id)||{};return {name:st.name||(chats[id]&&chats[id].name)||"Öğrenci",upd:st.updated};};
@@ -2142,6 +2246,8 @@ function renderMsg(){
     $("#mSend").onclick=send;$("#mIn").onkeydown=e=>{if(e.key==="Enter")send();};
     markRead(id);
   }
+  if(window.APP){if(isOwner&&!openChat){box.insertAdjacentHTML("afterbegin",`<button class="btn wide" id="roomGo" style="margin-bottom:12px;justify-content:space-between">👥 Sınıf sohbeti <span class="mut">${roomMsgs.length} mesaj${roomUnread()?` · <b style="color:var(--red)">${roomUnread()} yeni</b>`:""}</span></button>`);$("#roomGo").onclick=()=>{openChat="__room";renderMsg();};}
+    else if(!isOwner){box.insertAdjacentHTML("afterbegin",msgSeg());bindSeg();}}
   const np=$("#nPerm");if(np)np.onclick=()=>{try{Notification.requestPermission().then(()=>renderMsg());}catch(e){np.remove();}};
 }
 
@@ -2178,7 +2284,7 @@ const gateTimer=setTimeout(()=>{if(!$("#gate").hidden&&!$("#rgN"))gate("invite")
    Bir ders, adımlarının ortalaması %80'e ulaşınca tamamlanmış sayılır. */
 const DONE_AT=0.8;
 function lessonPct(i){const keep=L;L=LESSONS[i];let v=0;try{const st=stepInfo();v=st.reduce((a,x)=>a+Math.min(1,x[2]||0),0)/st.length;}catch(e){}L=keep;return v;}
-function maxOpen(){if(isOwner||!db)return LESSONS.length-1;let m=0;while(m<LESSONS.length-1&&lessonPct(m)>=DONE_AT)m++;const u=(chats[myId]&&chats[myId].unlock)||0;return Math.max(m,Math.min(u,LESSONS.length-1));}
+function maxOpen(){if(isOwner||!db)return LESSONS.length-1;let m=0;while(m<LESSONS.length-1&&quizOk(m))m++;const u=(chats[myId]&&chats[myId].unlock)||0;return Math.max(m,Math.min(u,LESSONS.length-1));}
 function fillSel(){const mo=maxOpen();$("#lessonSel").innerHTML=LESSONS.map((l,i)=>`<option value="${i}">${i>mo?"🔒 ":""}${esc(l.title.split(":")[0])}${isOwner&&i===LESSONS.length-1&&i>0?" (yeni)":""}</option>`).join("");$("#lessonSel").value=LESSONS.indexOf(L);}
 let lastMo=-1;
 function applyLocks(){if(isOwner||!db)return;const mo=maxOpen();if(mo!==lastMo){if(lastMo>=0&&mo>lastMo)toast("🔓 "+LESSONS[mo].title.split(":")[0]+" açıldı!",4000);lastMo=mo;}
@@ -2187,11 +2293,11 @@ function askUnlock(i){const prev=i-1,pct=Math.round(lessonPct(prev)*100),mo=maxO
   let pp=$("#mpop");if(!pp){pp=document.createElement("div");pp.id="mpop";pp.setAttribute("role","alertdialog");document.body.appendChild(pp);}
   const pend=((chats[myId]&&chats[myId].msgs)||[]).some(m=>m.req===i&&m.f==="s");
   pp.innerHTML=`<div class="pbox"><b style="font-size:18px">🔒 ${esc(LESSONS[i].title.split(":")[0])} kilitli</b>
-   <p>Önce <b>${esc(LESSONS[mo].title)}</b> dersini tamamlaman gerekiyor. Şu an %${Math.round(lessonPct(mo)*100)} tamamladın, %${DONE_AT*100} olunca sonraki ders kendiliğinden açılır.</p>
+   <p>Önce <b>${esc(LESSONS[mo].title)}</b> dersinin sonundaki <b>sınavdan %${PASS}</b> alman gerekiyor${(P&&state.lessons[LESSONS[mo].id]&&state.lessons[LESSONS[mo].id].quiz)?` (en iyi sonucun: %${state.lessons[LESSONS[mo].id].quiz.best})`:""}. Sınavı geçince sonraki ders kendiliğinden açılır.</p>
    ${pend?`<p class="mut">Öğretmenine daha önce istek gönderdin. Cevabını bekliyorsun.</p>`:`<p class="mut">Hemen geçmek istiyorsan öğretmenine istek gönderebilirsin. Öğretmenin onaylarsa ders açılır.</p>`}
    <div class="row">${pend?"":`<button class="btn red" id="ulAsk" style="flex:1">Öğretmenime istek gönder</button>`}<button class="btn" id="ulX">Kapat</button></div></div>`;
   pp.className="on";$("#ulX").onclick=()=>pp.className="";
-  if($("#ulAsk"))$("#ulAsk").onclick=async()=>{$("#ulAsk").disabled=true;try{await sendMsg(myId,"🔒 "+LESSONS[i].title.split(":")[0]+(["'e","'ye","'e","'e","'e","'ya","'ye","'e","'a","'a"][i]||"'e")+" geçmek istiyorum. ("+LESSONS[mo].title.split(":")[0]+": %"+Math.round(lessonPct(mo)*100)+" tamamlandı)",{req:i});pp.className="";toast("İsteğin öğretmenine gönderildi.",4000);}catch(e){$("#ulAsk").disabled=false;toast("Gönderilemedi, internetini kontrol et.");}};}
+  if($("#ulAsk"))$("#ulAsk").onclick=async()=>{$("#ulAsk").disabled=true;try{await sendMsg(myId,"🔒 "+LESSONS[i].title.split(":")[0]+(DAT[i]||"'e")+" geçmek istiyorum. ("+LESSONS[mo].title.split(":")[0]+" sınavı: "+(((state.lessons[LESSONS[mo].id]||{}).quiz)?"%"+state.lessons[LESSONS[mo].id].quiz.best:"henüz girmedi")+")",{req:i});pp.className="";toast("İsteğin öğretmenine gönderildi.",4000);}catch(e){$("#ulAsk").disabled=false;toast("Gönderilemedi, internetini kontrol et.");}};}
 $("#lessonSel").innerHTML=LESSONS.map((l,i)=>`<option value="${i}">${esc(l.title.split(":")[0])}</option>`).join("");
 function boot(){L=LESSONS[state.lesson]||LESSONS[0];$("#lessonSel").value=LESSONS.indexOf(L);si=0;renderSpeak();renderEx();renderLesson();$("#chat").innerHTML="";ci=-1;}
 $("#lessonSel").onchange=e=>{const i=+e.target.value;if(i>maxOpen()){e.target.value=LESSONS.indexOf(L);askUnlock(i);return;}state.lesson=i;save();boot();go(cur);};
@@ -2237,7 +2343,7 @@ if(window.claude&&claude.use){
       if(NAME&&!state.name)state.name=NAME;
       loadStudents();
       if(!isOwner)myId=DOC.split("/")[1];
-      startChats();
+      startChats();startRoom();
       if(isOwner){if((state.maxSeen||1)<LESSONS.length){state.lesson=LESSONS.length-1;state.maxSeen=LESSONS.length;}}else{const mo=maxOpen();lastMo=mo;if((state.lesson||0)>mo)state.lesson=mo;}
       L=LESSONS[state.lesson]||LESSONS[0];fillSel();renderSpeak();renderEx();chips();
       if(!$("#sess").classList.contains("on"))go(cur);
