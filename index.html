@@ -1129,6 +1129,126 @@ const LESSONS = [
   exercises:[{type:"choice",q:"Ich lerne Deutsch, weil ich hier ___.",opts:["arbeite","arbeiten","arbeite ich"],a:["arbeite"]},{type:"choice",q:"Hangisi doğru?",opts:["Ich komme nicht, weil ich bin krank.","Ich komme nicht, weil ich krank bin.","Ich komme nicht, weil bin ich krank."],a:["Ich komme nicht, weil ich krank bin."]},{type:"choice",q:"Ich glaube, ___ er recht hat.",opts:["weil","dass","wenn"],a:["dass"]},{type:"choice",q:"___ es regnet, bleibe ich zu Hause.",opts:["Wenn","Dass","Deshalb"],a:["Wenn"]},{type:"choice",q:"Ich bin müde, deshalb ___ ich früh ins Bett.",opts:["gehe","ich gehe","gehen"],a:["gehe"]},{type:"fill",q:"Ich hoffe, dass du bald ___. (kommen)",a:["kommst"]},{type:"fill",q:"___ lernst du Deutsch? (neden)",a:["Warum"]},{type:"translate",q:"Çevir: Bence haklısın.",a:["Ich glaube, dass du recht hast","Ich finde, dass du recht hast","Du hast recht"]},{type:"translate",q:"Çevir: Bugün gelmiyorum çünkü hastayım.",a:["Ich komme heute nicht, weil ich krank bin","Heute komme ich nicht, weil ich krank bin"]},{type:"choice",q:"Ich fahre ___ Berlin.",opts:["nach","in"],a:["nach"],rev:true},{type:"fill",q:"Der Zug fährt um acht ___. (abfahren)",a:["ab"],rev:true}],
   homework:[{id:"w1",type:"write",title:"Neden?",text:"Neden Almanca öğrendiğini weil ile en az 4 sebeple anlat."},{id:"w2",type:"write",title:"Fikrim",text:"Almanya'daki hayat hakkında fikrini yaz: Ich finde, dass … / Ich glaube, dass … ile 5 cümle."},{id:"s1",type:"speak",title:"Sesli",text:"Mikrofona basıp bir gününü anlat ve her şeyin sebebini söyle (weil, deshalb, wenn kullan)."},{id:"c1",type:"check",title:"Hoca modu",text:"Hocayla Ders 12'yi bitirdim."}]
 }
+,
+{
+  id:"L13", level:"A2", title:"Ders 13: Çocukken… (war, hatte, konnte)",
+  goal:"„Als Kind hatte ich einen Hund. Ich konnte schon früh schwimmen.“",
+  intro:"Bugün geçmişi anlatmanın ikinci yolunu öğreniyorsun: sein, haben ve modal fiillerde Almanlar Perfekt yerine kısa geçmiş zamanı (Präteritum) kullanır.",
+  review:[["Almanca öğreniyorum çünkü burada çalışıyorum.","Ich lerne Deutsch, weil ich hier arbeite."],["Bence haklısın.","Ich glaube, dass du recht hast."],["Yağmur yağarsa evde kalırım.","Wenn es regnet, bleibe ich zu Hause."],["Umarım sınavı geçerim.","Ich hoffe, dass ich die Prüfung bestehe."],["Yorgunum, bu yüzden erken yatıyorum.","Ich bin müde, deshalb gehe ich früh ins Bett."],["Neden Almanca öğreniyorsun?","Warum lernst du Deutsch?"]],
+  reviewNote:"Ders 12'den hatırla: weil, dass, wenn ile başlayan cümlede çekimli fiil en sona gider.",
+  grammar:`
+  <h3>1. sein ve haben: war, hatte</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th></th><th>sein</th><th>haben</th></tr></thead><tbody>
+   <tr><td>ich</td><td>war</td><td>hatte</td></tr><tr><td>du</td><td>war<span class="end">st</span></td><td>hatte<span class="end">st</span></td></tr>
+   <tr><td>er/sie/es</td><td>war</td><td>hatte</td></tr><tr><td>wir</td><td>war<span class="end">en</span></td><td>hatte<span class="end">n</span></td></tr>
+   <tr><td>ihr</td><td>war<span class="end">t</span></td><td>hatte<span class="end">t</span></td></tr><tr><td>sie/Sie</td><td>war<span class="end">en</span></td><td>hatte<span class="end">n</span></td></tr>
+  </tbody></table></div>
+  <div class="rule"><b>Kural:</b> „Ich habe gehabt / bin gewesen“ yerine konuşmada da <b>hatte / war</b> denir: Gestern <b>war</b> ich krank.</div>
+  <h3>2. Modal fiiller: -te</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Şimdi</th><th>Geçmiş</th><th>Örnek</th></tr></thead><tbody>
+   <tr><td>können</td><td>konn<span class="end">te</span></td><td class="say">Ich konnte nicht kommen.</td></tr>
+   <tr><td>müssen</td><td>muss<span class="end">te</span></td><td class="say">Ich musste arbeiten.</td></tr>
+   <tr><td>wollen</td><td>woll<span class="end">te</span></td><td class="say">Ich wollte Arzt werden.</td></tr>
+   <tr><td>dürfen</td><td>durf<span class="end">te</span></td><td class="say">Wir durften nicht spielen.</td></tr>
+  </tbody></table></div>
+  <h3>3. als ve früher</h3>
+  <ul class="tips"><li><b>als Kind</b>çocukken</li><li><b>Als ich klein war, …</b>Küçükken, … (fiil sonda)</li><li><b>früher</b>eskiden</li><li><b>damals</b>o zamanlar</li><li><b>heute</b>bugün, şimdi</li><li><b>schon</b>zaten, çoktan</li></ul>`,
+  vocab:[["war","idi (sein)","🕰️","ich war, du warst, wir waren"],["hatte","vardı (haben)","📦","ich hatte, du hattest"],["konnte","-ebildi (können)","💪"],["musste","zorundaydı (müssen)","⛓️"],["wollte","istedi (wollen)","🌠"],["als Kind","çocukken","🧒"],["früher","eskiden","📜"],["damals","o zamanlar","📷"],["schüchtern","utangaç","😳"],["der Hund","köpek","🐶"],["die Katze","kedi","🐱"],["das Dorf","köy","🏡"],["die Kindheit","çocukluk","🪁"],["die Schule","okul","🏫"],["der Lehrer / die Lehrerin","öğretmen","👩‍🏫","Kadın öğretmen: die Lehrerin"],["der Freund","arkadaş; erkek arkadaş","🧑‍🤝‍🧑"],["lustig","komik, eğlenceli","😂"],["streng","sert, katı","😠"],["werden","olmak (bir şey)","🚀","Ich will Arzt werden."],["glücklich","mutlu","😊"]],
+  speak:[["Ich lerne Deutsch, weil ich hier arbeite.","Almanca öğreniyorum çünkü burada çalışıyorum. (Ders 12 tekrar)"],["Als Kind hatte ich einen Hund.","Çocukken bir köpeğim vardı."],["Früher war ich sehr schüchtern.","Eskiden çok utangaçtım."],["Gestern war ich krank.","Dün hastaydım."],["Ich konnte nicht kommen, ich musste arbeiten.","Gelemedim, çalışmak zorundaydım."],["Ich wollte Lehrerin werden.","Öğretmen olmak istiyordum."],["Als ich klein war, wohnten wir in einem Dorf.","Küçükken bir köyde oturuyorduk."],["Meine Lehrerin war sehr streng.","Öğretmenim çok sertti."]],
+  chat:[{q:"Warum lernst du Deutsch?",hint:"Ich lerne Deutsch, weil …",expect:["weil"]},{q:"Wo warst du gestern Abend?",hint:"Gestern Abend war ich …",expect:["war"]},{q:"Hattest du als Kind ein Haustier?",hint:"Ja, ich hatte … / Nein, ich hatte kein …",expect:["hatte"]},{q:"Was wolltest du als Kind werden?",hint:"Ich wollte … werden.",expect:["wollte","werden"]},{q:"Wo hast du als Kind gewohnt?",hint:"Als Kind habe ich in … gewohnt.",expect:["kind","in"]},{q:"Wie war deine Schule?",hint:"Meine Schule war …",expect:["war"]}],
+  exercises:[{type:"choice",q:"Gestern ___ ich krank.",opts:["bin","war","hatte"],a:["war"]},{type:"choice",q:"Als Kind ___ ich eine Katze.",opts:["hatte","war","habe"],a:["hatte"]},{type:"fill",q:"Du ___ gestern nicht da. (sein)",a:["warst"]},{type:"fill",q:"Wir ___ keine Zeit. (haben)",a:["hatten"]},{type:"choice",q:"Ich ___ nicht kommen. (können, geçmiş)",opts:["kann","konnte","gekonnt"],a:["konnte"]},{type:"fill",q:"Er ___ am Samstag arbeiten. (müssen)",a:["musste"]},{type:"choice",q:"Als ich klein ___, wohnten wir in Izmir.",opts:["war","bin","hatte"],a:["war"]},{type:"translate",q:"Çevir: Çocukken bir köpeğim vardı.",a:["Als Kind hatte ich einen Hund"]},{type:"translate",q:"Çevir: Dün hastaydım.",a:["Gestern war ich krank","Ich war gestern krank"]},{type:"choice",q:"Ich lerne Deutsch, weil ich hier ___.",opts:["arbeite","arbeiten"],a:["arbeite"],rev:true},{type:"choice",q:"Ich glaube, ___ du recht hast.",opts:["dass","weil"],a:["dass"],rev:true}],
+  homework:[{id:"w1",type:"write",title:"Çocukluğum",text:"Çocukluğunu 6 cümleyle anlat: nerede oturuyordun, evcil hayvanın var mıydı, okulun nasıldı, ne olmak istiyordun? war, hatte, wollte kullan."},{id:"w2",type:"write",title:"Eskiden ve bugün",text:"Früher … , heute … kalıbıyla 4 cümle yaz."},{id:"s1",type:"speak",title:"Sesli",text:"Mikrofona basıp çocukluğundaki en iyi arkadaşını anlat: adı neydi, nasıl biriydi, ne yapardınız?"},{id:"c1",type:"check",title:"Hoca modu",text:"Hocayla Ders 13'ü bitirdim."}]
+},
+{
+  id:"L14", level:"A2", title:"Ders 14: Sağlık ve dönüşlü fiiller",
+  goal:"„Ich fühle mich nicht gut. Ich habe Kopfschmerzen.“",
+  intro:"Bugün nasıl hissettiğini anlatmayı, ağrılarını söylemeyi ve kendine yapılan işleri anlatan dönüşlü fiilleri (sich) öğreniyorsun.",
+  review:[["Çocukken bir köpeğim vardı.","Als Kind hatte ich einen Hund."],["Dün hastaydım.","Gestern war ich krank."],["Gelemedim, çalışmak zorundaydım.","Ich konnte nicht kommen, ich musste arbeiten."],["Öğretmen olmak istiyordum.","Ich wollte Lehrerin werden."],["Eskiden utangaçtım.","Früher war ich schüchtern."],["Öğretmenim sertti.","Meine Lehrerin war streng."]],
+  reviewNote:"Ders 13'ten hatırla: sein → war, haben → hatte, können → konnte, müssen → musste.",
+  grammar:`
+  <h3>1. Dönüşlü fiiller: sich</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Kişi</th><th>sich waschen (yıkanmak)</th></tr></thead><tbody>
+   <tr><td>ich</td><td class="say">Ich wasche <b>mich</b>.</td></tr><tr><td>du</td><td class="say">Du wäschst <b>dich</b>.</td></tr>
+   <tr><td>er/sie</td><td class="say">Er wäscht <b>sich</b>.</td></tr><tr><td>wir</td><td class="say">Wir waschen <b>uns</b>.</td></tr>
+   <tr><td>ihr</td><td class="say">Ihr wascht <b>euch</b>.</td></tr><tr><td>sie/Sie</td><td class="say">Sie waschen <b>sich</b>.</td></tr>
+  </tbody></table></div>
+  <div class="rule"><b>Kural:</b> Türkçede „-n/-ş“ eki (yıkanmak, sevinmek) Almancada çoğu zaman <b>sich</b> ile yapılır.</div>
+  <h3>2. Sık kullanılan dönüşlü fiiller</h3>
+  <ul class="tips"><li><b>sich fühlen</b>kendini hissetmek</li><li><b>sich freuen</b>sevinmek</li><li><b>sich ausruhen</b>dinlenmek</li><li><b>sich beeilen</b>acele etmek</li><li><b>sich erkälten</b>üşütmek</li><li><b>sich setzen</b>oturmak</li></ul>
+  <h3>3. Ağrılar</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Almanca</th><th>Türkçe</th></tr></thead><tbody>
+   <tr><td class="say">Ich habe Kopfschmerzen.</td><td>Başım ağrıyor.</td></tr>
+   <tr><td class="say">Ich habe Bauchschmerzen.</td><td>Karnım ağrıyor.</td></tr>
+   <tr><td class="say">Mir tut der Rücken weh.</td><td>Sırtım ağrıyor.</td></tr>
+   <tr><td class="say">Ich habe Fieber und Husten.</td><td>Ateşim ve öksürüğüm var.</td></tr>
+   <tr><td class="say">Gute Besserung!</td><td>Geçmiş olsun!</td></tr>
+  </tbody></table></div>`,
+  vocab:[["sich fühlen","kendini hissetmek","🫶","Ich fühle mich gut."],["sich freuen","sevinmek","🥰","Ich freue mich auf … = … dört gözle bekliyorum"],["sich ausruhen","dinlenmek","🛋️"],["sich beeilen","acele etmek","🏃"],["sich erkälten","üşütmek","🤧"],["sich waschen","yıkanmak","🧼"],["die Kopfschmerzen","baş ağrısı","🤕","Ich habe Kopfschmerzen."],["die Zähne","dişler","🦷","Zahnschmerzen = diş ağrısı"],["das Knie","diz","🦵"],["der Hals","boğaz, boyun","🧣"],["das Auge","göz","👁️"],["die Salbe","merhem","🧴"],["wehtun","ağrımak","😣","Mir tut … weh."],["das Pflaster","yara bandı","🩹"],["der Husten","öksürük","😷"],["die Erkältung","soğuk algınlığı","🤒"],["die Krankmeldung","hastalık raporu","📋"],["das Rezept","reçete","📄"],["sich setzen","oturmak","🪑","Setzen Sie sich, bitte."],["Gute Besserung!","Geçmiş olsun!","🌷"]],
+  speak:[["Als Kind war ich oft krank.","Çocukken sık sık hastaydım. (Ders 13 tekrar)"],["Ich fühle mich heute nicht gut.","Bugün kendimi iyi hissetmiyorum."],["Ich habe Kopfschmerzen und Fieber.","Başım ağrıyor ve ateşim var."],["Mir tut der Rücken weh.","Sırtım ağrıyor."],["Ich habe mich erkältet.","Üşüttüm."],["Du musst dich ausruhen.","Dinlenmen lazım."],["Ich freue mich auf das Wochenende.","Hafta sonunu dört gözle bekliyorum."],["Gute Besserung!","Geçmiş olsun!"]],
+  chat:[{q:"Was wolltest du als Kind werden?",hint:"Ich wollte … werden.",expect:["wollte"]},{q:"Wie fühlst du dich heute?",hint:"Ich fühle mich gut / nicht so gut.",expect:["fuehle","mich"]},{q:"Was fehlt Ihnen?",hint:"Ich habe …schmerzen.",expect:["habe","schmerzen","tut"]},{q:"Seit wann haben Sie Fieber?",hint:"Seit zwei Tagen.",expect:["seit"]},{q:"Was machst du, wenn du erkältet bist?",hint:"Wenn ich erkältet bin, ruhe ich mich aus und trinke Tee.",expect:["wenn","mich"]},{q:"Worauf freust du dich?",hint:"Ich freue mich auf …",expect:["freue","auf"]}],
+  exercises:[{type:"choice",q:"Ich fühle ___ nicht gut.",opts:["mich","mir","sich"],a:["mich"]},{type:"choice",q:"Er wäscht ___.",opts:["ihn","sich","mich"],a:["sich"]},{type:"choice",q:"Wir freuen ___ auf den Urlaub.",opts:["uns","euch","sich"],a:["uns"]},{type:"fill",q:"Du musst dich ___. (acele et – beeilen)",a:["beeilen"]},{type:"choice",q:"Mir tut der Kopf ___.",opts:["weh","schmerz","krank"],a:["weh"]},{type:"fill",q:"Ich habe ___schmerzen. (baş)",a:["Kopf"]},{type:"choice",q:"İlaç nereden alınır?",opts:["Apotheke","Bäckerei","Bahnhof"],a:["Apotheke"]},{type:"translate",q:"Çevir: Geçmiş olsun!",a:["Gute Besserung"]},{type:"translate",q:"Çevir: Üşüttüm.",a:["Ich habe mich erkältet","Ich bin erkältet"]},{type:"choice",q:"Gestern ___ ich krank.",opts:["war","bin"],a:["war"],rev:true},{type:"fill",q:"Ich ___ nicht kommen. (können, geçmiş)",a:["konnte"],rev:true}],
+  homework:[{id:"w1",type:"write",title:"Doktorda",text:"Doktorla hasta arasında 6 satırlık bir konuşma yaz: neren ağrıyor, ne zamandan beri, ne yapmalı?"},{id:"w2",type:"write",title:"Sevinçlerim",text:"Ich freue mich auf … ile dört gözle beklediğin 4 şeyi yaz."},{id:"s1",type:"speak",title:"Sesli",text:"Mikrofona basıp son hastalığını anlat: ne oldu, nasıl hissettin, ne yaptın? (Perfekt ve war kullan)"},{id:"c1",type:"check",title:"Hoca modu",text:"Hocayla Ders 14'ü bitirdim."}]
+},
+{
+  id:"L15", level:"A2", title:"Ders 15: Tarif etmek (sıfat ekleri)",
+  goal:"„Ich suche einen warmen Mantel. Der blaue Pullover ist schön.“",
+  intro:"Bugün insanları ve eşyaları tarif etmeyi öğreniyorsun. Sıfat bir ismin önüne gelince ek alır: ein schöner Tag.",
+  review:[["Bugün kendimi iyi hissetmiyorum.","Ich fühle mich heute nicht gut."],["Başım ağrıyor.","Ich habe Kopfschmerzen."],["Sırtım ağrıyor.","Mir tut der Rücken weh."],["Üşüttüm.","Ich habe mich erkältet."],["Dinlenmen lazım.","Du musst dich ausruhen."],["Hafta sonunu dört gözle bekliyorum.","Ich freue mich auf das Wochenende."]],
+  reviewNote:"Ders 14'ten hatırla: ich → mich, du → dich, er/sie → sich, wir → uns.",
+  grammar:`
+  <h3>1. der/die/das'tan sonra: -e veya -en</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th></th><th><span class="art der">der</span></th><th><span class="art die">die</span></th><th><span class="art das">das</span></th><th>çoğul</th></tr></thead><tbody>
+   <tr><td>Nominativ</td><td>der rot<span class="end">e</span> Mantel</td><td>die rot<span class="end">e</span> Jacke</td><td>das rot<span class="end">e</span> Kleid</td><td>die rot<span class="end">en</span> Schuhe</td></tr>
+   <tr><td>Akkusativ</td><td>den rot<span class="end">en</span> Mantel</td><td>die rot<span class="end">e</span> Jacke</td><td>das rot<span class="end">e</span> Kleid</td><td>die rot<span class="end">en</span> Schuhe</td></tr>
+   <tr><td>Dativ</td><td>dem rot<span class="end">en</span> Mantel</td><td>der rot<span class="end">en</span> Jacke</td><td>dem rot<span class="end">en</span> Kleid</td><td>den rot<span class="end">en</span> Schuhen</td></tr>
+  </tbody></table></div>
+  <h3>2. ein/eine'den sonra: sıfat artikeli gösterir</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th></th><th><span class="art der">der</span></th><th><span class="art die">die</span></th><th><span class="art das">das</span></th></tr></thead><tbody>
+   <tr><td>Nominativ</td><td>ein warm<span class="end">er</span> Mantel</td><td>eine warm<span class="end">e</span> Jacke</td><td>ein warm<span class="end">es</span> Kleid</td></tr>
+   <tr><td>Akkusativ</td><td>einen warm<span class="end">en</span> Mantel</td><td>eine warm<span class="end">e</span> Jacke</td><td>ein warm<span class="end">es</span> Kleid</td></tr>
+   <tr><td>Dativ</td><td>einem warm<span class="end">en</span> Mantel</td><td>einer warm<span class="end">en</span> Jacke</td><td>einem warm<span class="end">en</span> Kleid</td></tr>
+  </tbody></table></div>
+  <div class="rule"><b>Kolay yol:</b> Emin değilsen <b>-en</b> de; çoğu durumda doğrudur. ein + der kelime = <b>-er</b>, ein + das kelime = <b>-es</b>.</div>
+  <h3>3. Sıfat yalnız durunca ek yok</h3>
+  <ul class="tips"><li><b>Der Mantel ist warm.</b>ek yok</li><li><b>ein warmer Mantel</b>ek var</li><li><b>Welche Farbe?</b>Hangi renk?</li><li><b>Wie sieht er aus?</b>Neye benziyor?</li><li><b>Er hat kurze Haare.</b>Kısa saçlı.</li><li><b>Sie ist groß und schlank.</b>Uzun boylu ve zayıf.</li></ul>`,
+  vocab:[["der Mantel","palto","🧥"],["die Farbe","renk","🎨"],["rot","kırmızı","🔴"],["blau","mavi","🔵"],["grün","yeşil","🟢"],["schwarz","siyah","⚫"],["weiß","beyaz","⚪"],["neu","yeni","✨"],["schön","güzel","🌸"],["hässlich","çirkin","👹"],["bunt","renkli","🌈"],["günstig","uygun fiyatlı","💸"],["die Haare","saçlar","💇"],["kurz","kısa","✂️"],["lang","uzun","📏"],["schlank","zayıf, ince","🧍"],["freundlich","güler yüzlü","😊"],["nett","kibar, hoş","🙂"],["aussehen","görünmek","🪞","Wie sieht er aus?"],["welcher / welche","hangi","🤔"]],
+  speak:[["Ich fühle mich heute besser.","Bugün kendimi daha iyi hissediyorum. (Ders 14 tekrar)"],["Ich suche einen warmen Mantel.","Kalın bir palto arıyorum."],["Der blaue Pullover gefällt mir.","Mavi kazağı beğendim."],["Haben Sie das Kleid auch in Rot?","Bu elbisenin kırmızısı da var mı?"],["Das ist zu teuer. Haben Sie etwas Billigeres?","Bu çok pahalı. Daha ucuz bir şey var mı?"],["Mein Bruder hat kurze schwarze Haare.","Ağabeyimin kısa siyah saçları var."],["Sie ist eine sehr nette Frau.","O çok hoş bir kadın."],["Wie sieht deine Lehrerin aus?","Öğretmenin neye benziyor?"]],
+  chat:[{q:"Wie fühlst du dich heute?",hint:"Ich fühle mich …",expect:["fuehle","mich"]},{q:"Guten Tag, kann ich Ihnen helfen?",hint:"Ja, ich suche einen/eine/ein …",expect:["suche"]},{q:"Welche Farbe möchten Sie?",hint:"Ich möchte den blauen / die rote …",expect:["blau","rot","schwarz","weiss","gruen"]},{q:"Wie sieht dein bester Freund aus?",hint:"Er ist groß und hat kurze Haare.",expect:["ist","hat"]},{q:"Was ist deine Lieblingsfarbe?",hint:"Meine Lieblingsfarbe ist …",expect:["ist"]},{q:"Was trägst du heute?",hint:"Ich trage eine blaue Hose und einen …",expect:["trage"]}],
+  exercises:[{type:"choice",q:"Ich suche ___ warmen Mantel.",opts:["ein","einen","einem"],a:["einen"]},{type:"choice",q:"Das ist ein schön___ Kleid.",opts:["e","es","er"],a:["es"]},{type:"choice",q:"Der blau___ Pullover ist teuer.",opts:["e","en","er"],a:["e"]},{type:"choice",q:"Ich kaufe die rot___ Schuhe.",opts:["e","en","es"],a:["en"]},{type:"choice",q:"Er ist ein nett___ Mann.",opts:["er","en","e"],a:["er"]},{type:"choice",q:"Der Mantel ist ___.",opts:["warm","warmer","warme"],a:["warm"]},{type:"fill",q:"Sie hat lang___ Haare. (ek)",a:["e"]},{type:"translate",q:"Çevir: Mavi kazağı beğendim.",a:["Der blaue Pullover gefällt mir","Mir gefällt der blaue Pullover"]},{type:"translate",q:"Çevir: Bu çok pahalı.",a:["Das ist zu teuer","Das ist sehr teuer"]},{type:"choice",q:"Ich fühle ___ gut.",opts:["mich","mir"],a:["mich"],rev:true},{type:"choice",q:"Mir tut der Kopf ___.",opts:["weh","krank"],a:["weh"],rev:true}],
+  homework:[{id:"w1",type:"write",title:"Tarif et",text:"Ailenden iki kişiyi tarif et (her biri 3 cümle): boy, saç, karakter."},{id:"w2",type:"write",title:"Mağazada",text:"Bir kıyafet mağazasında geçen 6 satırlık konuşma yaz: ne arıyorsun, renk, beden, fiyat."},{id:"s1",type:"speak",title:"Sesli",text:"Mikrofona basıp en sevdiğin kıyafetini anlat: rengi, ne zaman giyersin, nereden aldın?"},{id:"c1",type:"check",title:"Hoca modu",text:"Hocayla Ders 15'i bitirdim."}]
+},
+{
+  id:"L16", level:"A2", title:"Ders 16: Planlar ve gelecek (werden)",
+  goal:"„Nächstes Jahr werde ich die B1-Prüfung machen.“",
+  intro:"A2'nin son dersi! Bugün geleceği, planlarını ve hayallerini anlatmayı öğreniyorsun. Sonra A2 sertifikana bir sınav kaldı.",
+  review:[["Kalın bir palto arıyorum.","Ich suche einen warmen Mantel."],["Mavi kazağı beğendim.","Der blaue Pullover gefällt mir."],["Bu çok pahalı.","Das ist zu teuer."],["Kısa siyah saçları var.","Er hat kurze schwarze Haare."],["O çok hoş bir kadın.","Sie ist eine sehr nette Frau."],["Neye benziyor?","Wie sieht er aus?"]],
+  reviewNote:"Ders 15'ten hatırla: einen warmen Mantel, ein schönes Kleid, der blaue Pullover. Emin değilsen -en.",
+  grammar:`
+  <h3>1. Gelecek zaman: werden + mastar</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Kişi</th><th>werden</th><th>Örnek</th></tr></thead><tbody>
+   <tr><td>ich</td><td>werde</td><td class="say">Ich werde morgen anrufen.</td></tr>
+   <tr><td>du</td><td>wirst</td><td class="say">Du wirst es schaffen!</td></tr>
+   <tr><td>er/sie</td><td>wird</td><td class="say">Es wird regnen.</td></tr>
+   <tr><td>wir</td><td>werden</td><td class="say">Wir werden umziehen.</td></tr>
+   <tr><td>ihr</td><td>werdet</td><td class="say">Ihr werdet sehen.</td></tr>
+   <tr><td>sie/Sie</td><td>werden</td><td class="say">Sie werden bald kommen.</td></tr>
+  </tbody></table></div>
+  <div class="rule"><b>Kural:</b> werden 2. sırada, asıl fiil en sonda (modal fiil gibi). Konuşmada çoğu zaman şimdiki zaman + zaman kelimesi yeter: <b>Morgen fahre ich nach Berlin.</b></div>
+  <h3>2. Planlar ve hayaller</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Almanca</th><th>Türkçe</th></tr></thead><tbody>
+   <tr><td class="say">Ich habe vor, einen Kurs zu machen.</td><td>Bir kursa gitmeyi planlıyorum.</td></tr>
+   <tr><td class="say">Ich möchte gern … werden.</td><td>… olmak isterim.</td></tr>
+   <tr><td class="say">Mein Traum ist …</td><td>Hayalim …</td></tr>
+   <tr><td class="say">Ich würde gern reisen.</td><td>Seyahat etmek isterdim.</td></tr>
+  </tbody></table></div>
+  <h3>3. Zaman ifadeleri</h3>
+  <ul class="tips"><li><b>nächstes Jahr</b>seneye</li><li><b>nächsten Monat</b>gelecek ay</li><li><b>in zwei Jahren</b>iki yıl sonra</li><li><b>bald</b>yakında</li><li><b>später</b>daha sonra</li><li><b>irgendwann</b>bir gün</li></ul>`,
+  vocab:[["werden (gelecek)","-ecek (gelecek zaman)","🔮","ich werde, du wirst, er wird"],["der Plan","plan","🗒️"],["vorhaben","planlamak, niyetinde olmak","🎯","Ich habe vor, … zu …"],["der Traum","hayal, rüya","💭"],["die Zukunft","gelecek","🌅"],["nächstes Jahr","seneye","📆"],["später","daha sonra","⏩"],["irgendwann","bir gün","🌈"],["schaffen","başarmak","🏅","Du schaffst das!"],["umziehen","taşınmak","📦"],["die Ausbildung","meslek eğitimi","🛠️"],["der Job","iş","💼"],["sich bewerben","başvurmak (işe)","📨"],["die Bewerbung","iş başvurusu","📝"],["das Ziel","hedef","🥅"],["der Kurs","kurs","🎓"],["sparen","biriktirmek (para)","🐷"],["selbstständig","kendi işini yapan","🧑‍💼"],["würde gern","-mek isterdim","🌟","Ich würde gern …"],["sicher","kesin; emin","✔️"]],
+  speak:[["Ich suche eine neue Wohnung.","Yeni bir daire arıyorum. (Ders 15 tekrar)"],["Nächstes Jahr werde ich die B1-Prüfung machen.","Seneye B1 sınavına gireceğim."],["Ich habe vor, einen neuen Job zu suchen.","Yeni bir iş aramayı planlıyorum."],["Wir werden bald umziehen.","Yakında taşınacağız."],["Mein Traum ist ein eigenes Restaurant.","Hayalim kendi restoranım."],["Ich würde gern um die Welt reisen.","Dünyayı gezmek isterdim."],["Du wirst es schaffen!","Başaracaksın!"],["Ich spare Geld für ein Auto.","Araba için para biriktiriyorum."]],
+  chat:[{q:"Wie sieht deine Wohnung aus?",hint:"Meine Wohnung ist klein / groß und hat …",expect:["ist","hat"]},{q:"Was wirst du am Wochenende machen?",hint:"Am Wochenende werde ich …",expect:["werde"]},{q:"Was hast du nächstes Jahr vor?",hint:"Nächstes Jahr habe ich vor, … zu …",expect:["vor","werde","zu"]},{q:"Was ist dein Traum?",hint:"Mein Traum ist …",expect:["traum","ist"]},{q:"Wo möchtest du in fünf Jahren wohnen?",hint:"In fünf Jahren möchte ich in … wohnen.",expect:["moechte","wohnen","werde"]},{q:"Warum ist Deutsch wichtig für deine Zukunft?",hint:"Deutsch ist wichtig, weil …",expect:["weil"]}],
+  exercises:[{type:"choice",q:"Ich ___ morgen anrufen.",opts:["werde","wird","werden"],a:["werde"]},{type:"choice",q:"Du ___ es schaffen!",opts:["werdest","wirst","wird"],a:["wirst"]},{type:"choice",q:"Es ___ morgen regnen.",opts:["wird","werdet","werde"],a:["wird"]},{type:"choice",q:"Hangisi doğru?",opts:["Wir werden umziehen bald.","Wir werden bald umziehen.","Wir umziehen werden bald."],a:["Wir werden bald umziehen."]},{type:"fill",q:"Ich habe vor, einen Kurs ___ machen.",a:["zu"]},{type:"fill",q:"Ich ___ gern reisen. (isterdim)",a:["würde"]},{type:"choice",q:"seneye:",opts:["letztes Jahr","nächstes Jahr","dieses Jahr"],a:["nächstes Jahr"]},{type:"translate",q:"Çevir: Başaracaksın!",a:["Du wirst es schaffen","Du schaffst das","Du schaffst es"]},{type:"translate",q:"Çevir: Yakında taşınacağız.",a:["Wir werden bald umziehen","Wir ziehen bald um"]},{type:"choice",q:"Ich suche ___ warmen Mantel.",opts:["einen","ein"],a:["einen"],rev:true},{type:"choice",q:"Das ist ein schön___ Kleid.",opts:["es","er"],a:["es"],rev:true}],
+  homework:[{id:"w1",type:"write",title:"Planlarım",text:"Gelecek yıl için 5 planını yaz: werden ve vorhaben … zu kullan."},{id:"w2",type:"write",title:"Hayalim",text:"Beş yıl sonraki hayatını hayal et ve 6 cümleyle anlat: nerede, ne iş, kiminle?"},{id:"s1",type:"speak",title:"Sesli",text:"Mikrofona basıp A2'de neler öğrendiğini ve sırada ne olduğunu anlat. Sonra A2 sertifikan için son sınava gir!"},{id:"c1",type:"check",title:"Hoca modu",text:"Hocayla Ders 16'yı bitirdim."}]
+}
 
 ];
 
@@ -1679,7 +1799,87 @@ const BANK={
  "müde":["Nach der Arbeit bin ich immer müde.","İşten sonra hep yorgunum."],
  "recht haben":["Du hast recht, es ist zu spät.","Haklısın, çok geç oldu."],
  "bald":["Bis bald!","Yakında görüşürüz!"],
- "einverstanden":["Morgen um zehn? – Einverstanden!","Yarın onda mı? – Tamam, anlaştık!"]
+ "einverstanden":["Morgen um zehn? – Einverstanden!","Yarın onda mı? – Tamam, anlaştık!"],
+ "war":["Wie war dein Tag?","Günün nasıldı?"],
+ "hatte":["Letzte Woche hatte ich viel Stress.","Geçen hafta çok stresim vardı."],
+ "konnte":["Ich konnte gestern nicht schlafen.","Dün uyuyamadım."],
+ "musste":["Mein Mann musste heute früh aufstehen.","Eşim bugün erken kalkmak zorundaydı."],
+ "wollte":["Ich wollte dich anrufen, aber ich hatte keine Zeit.","Seni aramak istedim ama vaktim yoktu."],
+ "als Kind":["Als Kind habe ich gern Fußball gespielt.","Çocukken futbol oynamayı severdim."],
+ "früher":["Früher habe ich geraucht.","Eskiden sigara içerdim."],
+ "damals":["Damals gab es kein Handy.","O zamanlar cep telefonu yoktu."],
+ "schüchtern":["Mein Sohn ist ein bisschen schüchtern.","Oğlum biraz utangaç."],
+ "der Hund":["Der Hund von unserem Nachbarn bellt jede Nacht.","Komşumuzun köpeği her gece havlıyor."],
+ "die Katze":["Unsere Katze schläft den ganzen Tag.","Kedimiz bütün gün uyuyor."],
+ "das Dorf":["Meine Eltern kommen aus einem kleinen Dorf.","Annemle babam küçük bir köyden geliyor."],
+ "die Kindheit":["Ich hatte eine schöne Kindheit.","Güzel bir çocukluğum oldu."],
+ "die Schule":["Die Kinder gehen um halb acht zur Schule.","Çocuklar yedi buçukta okula gidiyor."],
+ "der Lehrer / die Lehrerin":["Die Lehrerin meiner Tochter ist sehr nett.","Kızımın öğretmeni çok hoş."],
+ "der Freund":["Ich treffe heute einen alten Freund.","Bugün eski bir arkadaşımla buluşuyorum."],
+ "lustig":["Der Film war sehr lustig.","Film çok komikti."],
+ "streng":["Mein Chef ist streng, aber fair.","Şefim sert ama adil."],
+ "werden":["Mein Sohn will Polizist werden.","Oğlum polis olmak istiyor."],
+ "glücklich":["Ich bin glücklich, dass du hier bist.","Burada olduğun için mutluyum."],
+ "sich fühlen":["Nach dem Sport fühle ich mich besser.","Spordan sonra kendimi daha iyi hissediyorum."],
+ "sich freuen":["Ich freue mich, dich zu sehen!","Seni gördüğüme sevindim!"],
+ "sich ausruhen":["Am Sonntag ruhe ich mich aus.","Pazar günü dinleniyorum."],
+ "sich beeilen":["Beeil dich, der Bus kommt!","Acele et, otobüs geliyor!"],
+ "sich erkälten":["Zieh eine Jacke an, sonst erkältest du dich.","Mont giy, yoksa üşütürsün."],
+ "sich waschen":["Wasch dir bitte die Hände!","Lütfen ellerini yıka!"],
+ "die Kopfschmerzen":["Hast du eine Tablette gegen Kopfschmerzen?","Baş ağrısına karşı bir hapın var mı?"],
+ "die Zähne":["Ich putze mir zweimal am Tag die Zähne.","Günde iki kez dişlerimi fırçalıyorum."],
+ "das Knie":["Beim Fußball habe ich mir das Knie verletzt.","Futbolda dizimi incittim."],
+ "der Hals":["Mein Hals tut weh, ich kann kaum sprechen.","Boğazım ağrıyor, zor konuşuyorum."],
+ "das Auge":["Sie hat blaue Augen.","Mavi gözleri var."],
+ "die Salbe":["Die Salbe hilft gegen die Schmerzen.","Merhem ağrıya iyi geliyor."],
+ "wehtun":["Tut es hier weh?","Burası ağrıyor mu?"],
+ "das Pflaster":["Hast du ein Pflaster für mich?","Bana bir yara bandın var mı?"],
+ "der Husten":["Der Husten ist schon besser.","Öksürük zaten daha iyi."],
+ "die Erkältung":["Im Winter haben viele Leute eine Erkältung.","Kışın birçok insan soğuk algınlığı geçirir."],
+ "die Krankmeldung":["Ich muss die Krankmeldung zum Chef bringen.","Raporu şefe götürmem lazım."],
+ "das Rezept":["Für dieses Medikament brauchen Sie ein Rezept.","Bu ilaç için reçete lazım."],
+ "sich setzen":["Setz dich doch! Möchtest du einen Tee?","Otursana! Çay ister misin?"],
+ "Gute Besserung!":["Ich habe gehört, du bist krank. Gute Besserung!","Hasta olduğunu duydum. Geçmiş olsun!"],
+ "der Mantel":["Häng deinen Mantel bitte hier auf.","Paltonu lütfen buraya as."],
+ "die Farbe":["Welche Farbe hat dein Auto?","Araban ne renk?"],
+ "rot":["Die Ampel ist rot, wir müssen warten.","Işık kırmızı, beklememiz lazım."],
+ "blau":["Der Himmel ist heute ganz blau.","Gökyüzü bugün masmavi."],
+ "grün":["Im Frühling ist alles grün.","İlkbaharda her yer yeşil."],
+ "schwarz":["Ich trinke meinen Kaffee schwarz.","Kahvemi sade içerim."],
+ "weiß":["Im Winter ist alles weiß.","Kışın her yer bembeyaz."],
+ "neu":["Hast du ein neues Handy?","Yeni bir telefonun mu var?"],
+ "schön":["Schönes Wochenende!","İyi hafta sonları!"],
+ "hässlich":["Das Wetter ist heute hässlich.","Hava bugün berbat."],
+ "bunt":["Die Kinder malen bunte Bilder.","Çocuklar renkli resimler yapıyor."],
+ "günstig":["Im Supermarkt ist das Obst heute günstig.","Süpermarkette meyve bugün uygun fiyatlı."],
+ "die Haare":["Ich muss mir die Haare schneiden lassen.","Saçlarımı kestirmem lazım."],
+ "kurz":["Ich habe nur kurz Zeit.","Sadece kısa bir vaktim var."],
+ "lang":["Der Winter in Deutschland ist lang.","Almanya'da kış uzun."],
+ "schlank":["Sie ist groß und schlank.","Uzun boylu ve ince."],
+ "freundlich":["Die Verkäuferin war sehr freundlich.","Satıcı kadın çok güler yüzlüydü."],
+ "nett":["Das ist sehr nett von dir!","Çok naziksin!"],
+ "aussehen":["Du siehst heute müde aus.","Bugün yorgun görünüyorsun."],
+ "welcher / welche":["Welcher Bus fährt zum Bahnhof?","Hangi otobüs istasyona gidiyor?"],
+ "werden (gelecek)":["Ich werde dich morgen anrufen.","Seni yarın arayacağım."],
+ "der Plan":["Hast du schon Pläne für Silvester?","Yılbaşı için planın var mı?"],
+ "vorhaben":["Was hast du heute Abend vor?","Bu akşam ne yapmayı düşünüyorsun?"],
+ "der Traum":["Heute Nacht hatte ich einen komischen Traum.","Bu gece garip bir rüya gördüm."],
+ "die Zukunft":["Wir sparen für die Zukunft unserer Kinder.","Çocuklarımızın geleceği için para biriktiriyoruz."],
+ "nächstes Jahr":["Nächstes Jahr fahren wir in die Türkei.","Seneye Türkiye'ye gidiyoruz."],
+ "später":["Ich rufe dich später zurück.","Seni sonra geri ararım."],
+ "irgendwann":["Irgendwann kaufe ich mir ein Haus.","Bir gün kendime bir ev alacağım."],
+ "schaffen":["Wir haben es geschafft!","Başardık!"],
+ "umziehen":["Unsere Nachbarn ziehen nächste Woche um.","Komşularımız gelecek hafta taşınıyor."],
+ "die Ausbildung":["Meine Tochter macht eine Ausbildung als Krankenschwester.","Kızım hemşirelik eğitimi alıyor."],
+ "der Job":["Ich habe einen neuen Job gefunden!","Yeni bir iş buldum!"],
+ "sich bewerben":["Ich bewerbe mich bei einer Firma in Köln.","Köln'deki bir firmaya başvuruyorum."],
+ "die Bewerbung":["Kannst du meine Bewerbung lesen?","Başvurumu okuyabilir misin?"],
+ "das Ziel":["Mein Ziel ist der Führerschein.","Hedefim ehliyet."],
+ "der Kurs":["Der Kurs beginnt am Montag um neun.","Kurs pazartesi dokuzda başlıyor."],
+ "sparen":["Mit dem Fahrrad spare ich viel Geld.","Bisikletle çok para tasarruf ediyorum."],
+ "selbstständig":["Mein Onkel ist selbstständig und hat einen Laden.","Amcam kendi işini yapıyor, bir dükkânı var."],
+ "würde gern":["Ich würde gern besser Deutsch sprechen.","Daha iyi Almanca konuşmak isterdim."],
+ "sicher":["Bist du sicher?","Emin misin?"]
 };
 const REV={
  L02:[["Guten Morgen! Ich bin Ali und wohne in Hamburg.","Günaydın! Ben Ali, Hamburg'da oturuyorum."],["Das ist meine Frau. Sie spricht Deutsch und Türkisch.","Bu eşim. Almanca ve Türkçe konuşuyor."],["Wie geht's deinem Sohn? – Danke, gut!","Oğlun nasıl? – Teşekkürler, iyi!"],["Meine Familie kommt aus der Türkei.","Ailem Türkiye'den geliyor."],["Freut mich! Wie heißt deine Tochter?","Memnun oldum! Kızının adı ne?"],["Wir lernen zusammen Deutsch.","Birlikte Almanca öğreniyoruz."]],
@@ -1692,7 +1892,11 @@ const REV={
  L09:[["Gestern habe ich meiner Oma Blumen gekauft.","Dün büyükanneme çiçek aldım."],["Am Samstag bin ich mit dem Zug zu meinen Eltern gefahren.","Cumartesi trenle anneme babama gittim."],["Das Brötchen schmeckt mir sehr gut.","Ekmeğin tadı çok güzel."],["Kannst du mir am Montag beim Einkaufen helfen?","Pazartesi alışverişte bana yardım edebilir misin?"],["Der Arzt hat meinem Sohn eine Tablette gegeben.","Doktor oğluma bir hap verdi."],["Die Wohnung gefällt meiner Frau sehr.","Daire eşimin çok hoşuna gidiyor."]],
  L10:[["Im Winter ziehe ich meinem Sohn eine warme Jacke an.","Kışın oğluma kalın bir mont giydiriyorum."],["Gestern hat es geregnet, heute scheint die Sonne.","Dün yağmur yağdı, bugün güneş var."],["Der Pullover gefällt mir, aber er ist teurer als die Jacke.","Kazağı beğendim ama monttan daha pahalı."],["Am Wochenende ist das Wetter besser, dann gehen wir in den Park.","Hafta sonu hava daha iyi, o zaman parka gidiyoruz."],["Ich trinke im Café lieber Tee als Kaffee.","Kafede çayı kahveye tercih ederim."],["Meine Tochter ist größer als mein Sohn.","Kızım oğlumdan daha uzun."]],
  L11:[["Wenn das Wetter schön ist, fahren wir mit dem Fahrrad.","Hava güzel olursa bisikletle gideriz."],["Ich habe meinen Eltern Geschenke aus Deutschland mitgebracht.","Annemle babama Almanya'dan hediyeler getirdim."],["Letzte Woche bin ich mit dem Zug nach Hamburg gefahren.","Geçen hafta trenle Hamburg'a gittim."],["Im Urlaub trage ich am liebsten kurze Hosen.","Tatilde en çok şort giymeyi severim."],["Der Bus hatte Verspätung, deshalb bin ich zu spät zur Arbeit gekommen.","Otobüs rötar yaptı, o yüzden işe geç kaldım."],["Kannst du mich zum Flughafen bringen?","Beni havalimanına götürebilir misin?"]],
- L12:[["Ich fahre lieber mit dem Zug, weil es schneller ist.","Trenle gitmeyi tercih ederim çünkü daha hızlı."],["Ich glaube, dass morgen die Sonne scheint.","Bence yarın güneş açacak."],["Ich habe meine Mutter angerufen, weil sie Geburtstag hatte.","Anneme telefon ettim çünkü doğum günüydü."],["Wenn ich krank bin, gehe ich zum Arzt.","Hasta olunca doktora giderim."],["Ich finde, dass die Wohnung zu klein für uns ist.","Bence daire bize çok küçük."],["Ich lerne jeden Tag, weil ich die Prüfung bestehen möchte.","Her gün çalışıyorum çünkü sınavı geçmek istiyorum."]]
+ L12:[["Ich fahre lieber mit dem Zug, weil es schneller ist.","Trenle gitmeyi tercih ederim çünkü daha hızlı."],["Ich glaube, dass morgen die Sonne scheint.","Bence yarın güneş açacak."],["Ich habe meine Mutter angerufen, weil sie Geburtstag hatte.","Anneme telefon ettim çünkü doğum günüydü."],["Wenn ich krank bin, gehe ich zum Arzt.","Hasta olunca doktora giderim."],["Ich finde, dass die Wohnung zu klein für uns ist.","Bence daire bize çok küçük."],["Ich lerne jeden Tag, weil ich die Prüfung bestehen möchte.","Her gün çalışıyorum çünkü sınavı geçmek istiyorum."]],
+ L13:[["Als Kind war ich oft im Park, weil wir keinen Garten hatten.","Çocukken sık sık parktaydım çünkü bahçemiz yoktu."],["Gestern konnte ich nicht zum Kurs kommen, ich war krank.","Dün kursa gelemedim, hastaydım."],["Früher hatte ich lange Haare.","Eskiden uzun saçlarım vardı."],["Ich musste letzte Woche jeden Tag mit dem Bus fahren.","Geçen hafta her gün otobüsle gitmek zorundaydım."],["Meine Oma war sehr lustig und hat mir viele Geschichten erzählt.","Büyükannem çok komikti ve bana çok hikâye anlattı."],["Im Urlaub war das Wetter besser als hier.","Tatilde hava buradan daha iyiydi."]],
+ L14:[["Gestern hatte ich Fieber, deshalb war ich nicht bei der Arbeit.","Dün ateşim vardı, bu yüzden işte değildim."],["Wenn ich mich erkälte, trinke ich viel Tee.","Üşütünce çok çay içerim."],["Ich freue mich, weil mein Bruder zu Besuch kommt.","Seviniyorum çünkü ağabeyim ziyarete geliyor."],["Der Arzt hat mir eine Salbe für das Knie gegeben.","Doktor bana diz için bir merhem verdi."],["Nach der Arbeit ruhe ich mich auf dem Sofa aus.","İşten sonra kanepede dinleniyorum."],["Als Kind hatte ich oft Halsschmerzen.","Çocukken sık sık boğazım ağrırdı."]],
+ L15:[["Ich habe mir einen neuen Mantel gekauft, weil der alte zu klein war.","Yeni bir palto aldım çünkü eskisi çok küçüktü."],["Meine Tochter trägt heute ihr rotes Kleid.","Kızım bugün kırmızı elbisesini giyiyor."],["Ich fühle mich in der neuen Wohnung sehr wohl.","Yeni dairede kendimi çok iyi hissediyorum."],["Der nette Verkäufer hat mir geholfen.","Kibar satıcı bana yardım etti."],["Wir wohnen in einem kleinen Haus mit einem schönen Garten.","Güzel bahçeli küçük bir evde oturuyoruz."],["Im Winter ziehe ich meinen dicken schwarzen Pullover an.","Kışın kalın siyah kazağımı giyerim."]],
+ L16:[["Nächstes Jahr werde ich mit meiner Familie in eine größere Wohnung ziehen.","Seneye ailemle daha büyük bir daireye taşınacağım."],["Ich habe vor, mich bei einer neuen Firma zu bewerben.","Yeni bir firmaya başvurmayı planlıyorum."],["Als Kind wollte ich Pilot werden, heute bin ich Fahrer.","Çocukken pilot olmak istiyordum, bugün şoförüm."],["Ich lerne jeden Tag, weil ich die Prüfung schaffen will.","Her gün çalışıyorum çünkü sınavı başarmak istiyorum."],["Ich würde gern einen schönen Urlaub am Meer machen.","Denizde güzel bir tatil yapmak isterdim."],["Wenn ich genug Geld gespart habe, kaufe ich ein neues Auto.","Yeterince para biriktirince yeni bir araba alacağım."]]
 };
 function repDots(k){const n=(P().rep||{})[k]||0;return `<span class="rdots">${[0,1,2].map(i=>`<i class="${n>i?"on":""}"></i>`).join("")}</span>`;}
 function bankRow(k,de,tr,head){return `<div class="brow" data-k="${esc(k)}"><div style="flex:1;min-width:0">${head?`<div class="bhead">${head}</div>`:""}<div class="bde">${esc(de)}</div><div class="mut" style="font-size:14px">${esc(tr)}</div></div>
@@ -1786,7 +1990,15 @@ const LISTEN={
  L11:{title:"Gişede",lines:[["A","Guten Tag, eine Fahrkarte nach Frankfurt, bitte."],["B","Einfach oder hin und zurück?"],["A","Hin und zurück. Wann fährt der nächste Zug?"],["B","Um 10:20 von Gleis 3. Sie müssen in Köln umsteigen."],["A","Und wann komme ich an?"],["B","Um 13:05. Das macht 89 Euro."]],
   qs:[["Nereye gidiyor?",["Köln'e","Frankfurt'a","Bonn'a"],1],["Nerede aktarma var?",["Köln","Mainz","Aktarma yok"],0],["Tren hangi perondan kalkıyor?",["1","3","13"],1]]},
  L12:{title:"Neden gelmiyorsun?",lines:[["A","Kommst du heute Abend zum Deutschkurs?"],["B","Nein, leider nicht, weil mein Sohn krank ist."],["A","Oh, das tut mir leid! Hat er Fieber?"],["B","Ja, deshalb bleibe ich zu Hause."],["A","Ich glaube, dass der Lehrer heute neue Hausaufgaben gibt."],["B","Kannst du mir die Aufgaben schicken, wenn du zu Hause bist?"]],
-  qs:[["B neden kursa gelmiyor?",["Kendisi hasta","Oğlu hasta","Çalışıyor"],1],["A ne düşünüyor?",["Ders iptal","Öğretmen yeni ödev verecek","Sınav var"],1],["B ne istiyor?",["Ödevlerin gönderilmesini","Doktor randevusu","Kitap"],0]]}
+  qs:[["B neden kursa gelmiyor?",["Kendisi hasta","Oğlu hasta","Çalışıyor"],1],["A ne düşünüyor?",["Ders iptal","Öğretmen yeni ödev verecek","Sınav var"],1],["B ne istiyor?",["Ödevlerin gönderilmesini","Doktor randevusu","Kitap"],0]]},
+ L13:{title:"Eski fotoğraf",lines:[["A","Wer ist das auf dem Foto?"],["B","Das bin ich! Da war ich sieben Jahre alt."],["A","Wo war das?"],["B","In unserem Dorf in Anatolien. Wir hatten viele Tiere."],["A","Hattest du auch einen Hund?"],["B","Ja, er hieß Karabaş. Ich wollte damals Tierarzt werden."]],
+  qs:[["Fotoğrafta B kaç yaşında?",["Beş","Yedi","On"],1],["Neredeydiler?",["Büyük şehirde","Anadolu'da bir köyde","Almanya'da"],1],["B o zaman ne olmak istiyordu?",["Veteriner","Öğretmen","Şoför"],0]]},
+ L14:{title:"Doktorda",lines:[["A","Guten Tag, Frau Yılmaz. Was fehlt Ihnen?"],["B","Ich habe seit drei Tagen Halsschmerzen und Husten."],["A","Haben Sie auch Fieber?"],["B","Ja, gestern hatte ich 38 Grad."],["A","Sie haben eine Erkältung. Ruhen Sie sich aus und trinken Sie viel Tee."],["B","Brauche ich eine Krankmeldung für die Arbeit?"],["A","Ja, ich schreibe Sie bis Freitag krank. Gute Besserung!"]],
+  qs:[["Ne zamandan beri boğazı ağrıyor?",["Bir günden","Üç günden","Bir haftadan"],1],["Doktor ne öneriyor?",["Dinlenmek ve çay içmek","Spor yapmak","Hastaneye gitmek"],0],["Rapor ne zamana kadar?",["Çarşamba","Cuma","Pazartesi"],1]]},
+ L15:{title:"Mağazada",lines:[["A","Kann ich Ihnen helfen?"],["B","Ja, ich suche einen warmen Mantel für den Winter."],["A","Wie gefällt Ihnen dieser schwarze Mantel?"],["B","Schön, aber haben Sie ihn auch in Blau?"],["A","Ja, hier ist ein blauer Mantel in Größe 40."],["B","Perfekt! Was kostet er?"],["A","Heute nur 89 Euro, er ist im Angebot."]],
+  qs:[["Ne arıyor?",["Kazak","Palto","Ayakkabı"],1],["Hangi rengi istiyor?",["Siyah","Mavi","Kırmızı"],1],["Palto kaç avro?",["89","98","40"],0]]},
+ L16:{title:"Gelecek planları",lines:[["A","Was hast du nach dem Deutschkurs vor?"],["B","Ich werde die B1-Prüfung machen."],["A","Und danach?"],["B","Ich möchte eine Ausbildung als Elektriker machen."],["A","Super! Und deine Frau?"],["B","Sie wird nächstes Jahr selbstständig. Sie will einen kleinen Laden aufmachen."]],
+  qs:[["Kurstan sonra B ne yapacak?",["B1 sınavına girecek","Türkiye'ye dönecek","Taşınacak"],0],["Hangi meslek eğitimini istiyor?",["Aşçı","Elektrikçi","Şoför"],1],["Eşi ne yapacak?",["Küçük bir dükkân açacak","Kursa başlayacak","İş değiştirecek"],0]]}
 };
 let lsPlaying=false;
 function playLines(lines,slow){
@@ -2354,6 +2566,84 @@ const GUIDES={
   ["say","Son görev, en önemlisi: Almanya'daki hayatın hakkında fikrini söyle. Neyi seviyorsun, neyi zor buluyorsun ve neden? weil ve dass kullan, en az 5 cümle."],
   ["ask","Wie findest du das Leben in Deutschland?","Almanya'daki hayatı nasıl buluyorsun?","Ich finde, dass … Ich mag …, weil … Schwer ist …, weil …",["weil","dass"],true],
   ["say","Fantastisch! Ders 12 bitti. Artık sebep söyleyip fikrini anlatabiliyorsun. Bis morgen!"]
+ ],
+ L13:[
+  ["say","Hallo! Ders 13: çocukluğunu anlatmayı öğreniyoruz. Önce Ders 12'yi tekrar edelim."],
+  ["ask","Warum lernst du Deutsch?","Neden Almanca öğreniyorsun?","Ich lerne Deutsch, weil …",["weil"]],
+  ["build","Bence Almanca zor değil.",["Ich finde, dass Deutsch nicht schwer ist","Ich glaube, dass Deutsch nicht schwer ist"]],
+  ["say","sein ve haben fiillerinde geçmişi kısa söyleriz: war ve hatte.","Gestern war ich krank."],
+  ["rep","Gestern war ich krank.","Dün hastaydım."],
+  ["rep","Als Kind hatte ich einen Hund.","Çocukken bir köpeğim vardı."],
+  ["ask","Wo warst du gestern Abend?","Dün akşam neredeydin?","Gestern Abend war ich …",["war"]],
+  ["build","Vaktim yoktu.",["Ich hatte keine Zeit"]],
+  ["say","Modal fiiller -te alır: konnte, musste, wollte.","Ich konnte nicht kommen."],
+  ["rep","Ich konnte nicht kommen, ich musste arbeiten.","Gelemedim, çalışmak zorundaydım."],
+  ["rep","Ich wollte Lehrerin werden.","Öğretmen olmak istiyordum."],
+  ["ask","Was wolltest du als Kind werden?","Çocukken ne olmak istiyordun?","Ich wollte … werden.",["wollte"]],
+  ["say","Als ich klein war = küçükken. als'ten sonra fiil sonda.","Als ich klein war, hatte ich eine Katze."],
+  ["build","Küçükken bir köyde oturuyorduk. (wohnten)",["Als ich klein war, wohnten wir in einem Dorf"]],
+  ["say","Son görev: Çocukluğunu anlat. Nerede oturuyordun, okul nasıldı, ne olmak istiyordun? En az 5 cümle, war, hatte, wollte kullan."],
+  ["ask","Erzähl mal von deiner Kindheit!","Çocukluğunu anlat!","Als Kind war ich … Ich hatte … Ich wollte … werden.",["war","hatte"],true],
+  ["say","Wunderbar! Ders 13 bitti. Bis morgen!"]
+ ],
+ L14:[
+  ["say","Hallo! Ders 14: sağlık ve dönüşlü fiiller. Önce Ders 13'ü tekrar edelim."],
+  ["ask","Hattest du als Kind ein Haustier?","Çocukken evcil hayvanın var mıydı?","Ja, ich hatte … / Nein, ich hatte kein …",["hatte"]],
+  ["build","Dün hastaydım.",["Gestern war ich krank","Ich war gestern krank"]],
+  ["say","Kendine yapılan işlerde sich kullanılır: ich → mich, du → dich, er → sich.","Ich fühle mich gut."],
+  ["rep","Ich fühle mich heute nicht gut.","Bugün kendimi iyi hissetmiyorum."],
+  ["ask","Wie fühlst du dich heute?","Bugün kendini nasıl hissediyorsun?","Ich fühle mich …",["mich"]],
+  ["rep","Ich freue mich auf das Wochenende.","Hafta sonunu dört gözle bekliyorum."],
+  ["build","Acele et! (du, beeilen)",["Beeil dich","Beeile dich"]],
+  ["say","Ağrılar: Ich habe …schmerzen veya Mir tut … weh.","Ich habe Kopfschmerzen."],
+  ["rep","Ich habe Kopfschmerzen und Fieber.","Başım ağrıyor ve ateşim var."],
+  ["rep","Mir tut der Rücken weh.","Sırtım ağrıyor."],
+  ["say","Şimdi doktordasın. Ben doktorum."],
+  ["ask","Guten Tag! Was fehlt Ihnen?","İyi günler! Neyiniz var?","Ich habe …schmerzen.",["habe","tut"]],
+  ["ask","Seit wann haben Sie die Schmerzen?","Ağrılar ne zamandan beri var?","Seit … Tagen.",["seit"]],
+  ["build","Üşüttüm.",["Ich habe mich erkältet"]],
+  ["say","Son görev: Son hastalığını anlat. Ne oldu, nasıl hissettin, ne yaptın? En az 5 cümle."],
+  ["ask","Wann warst du zuletzt krank? Erzähl!","En son ne zaman hastaydın? Anlat!","Letzten Monat war ich krank. Ich hatte … Ich habe mich …",["war","hatte","mich"],true],
+  ["say","Sehr gut! Gute Besserung, wenn du krank bist. Bis morgen!"]
+ ],
+ L15:[
+  ["say","Hallo! Ders 15: insanları ve eşyaları tarif etmek. Önce Ders 14'ü tekrar edelim."],
+  ["ask","Wie fühlst du dich heute?","Bugün nasıl hissediyorsun?","Ich fühle mich …",["mich"]],
+  ["build","Başım ağrıyor.",["Ich habe Kopfschmerzen","Mir tut der Kopf weh"]],
+  ["say","Sıfat ismin önüne gelince ek alır. der/die/das'tan sonra -e veya -en.","Der blaue Pullover gefällt mir."],
+  ["rep","Der blaue Pullover gefällt mir.","Mavi kazağı beğendim."],
+  ["rep","Ich kaufe die schwarzen Schuhe.","Siyah ayakkabıları alıyorum."],
+  ["say","ein'den sonra sıfat artikeli gösterir: der → -er, das → -es, die → -e. Akkusativ der → einen …en.","Ich suche einen warmen Mantel."],
+  ["rep","Ich suche einen warmen Mantel.","Kalın bir palto arıyorum."],
+  ["build","Bu güzel bir elbise. (schön, das Kleid)",["Das ist ein schönes Kleid"]],
+  ["say","Şimdi mağazadasın. Ben satıcıyım."],
+  ["ask","Guten Tag! Was suchen Sie?","İyi günler! Ne arıyorsunuz?","Ich suche einen/eine/ein …",["suche"]],
+  ["ask","Welche Farbe möchten Sie?","Hangi rengi istersiniz?","Ich möchte den blauen / die rote …",["blau","rot","schwarz","weiss","gruen"]],
+  ["build","Bu çok pahalı.",["Das ist zu teuer","Das ist sehr teuer"]],
+  ["say","İnsanları tarif et: Er ist groß. Sie hat lange Haare.","Mein Bruder hat kurze schwarze Haare."],
+  ["ask","Wie sieht dein bester Freund aus?","En iyi arkadaşın neye benziyor?","Er/Sie ist … und hat … Haare.",["ist","hat"]],
+  ["say","Son görev: Ailenden birini tarif et: görünüşü, karakteri, ne giymeyi sever? En az 5 cümle."],
+  ["ask","Beschreib eine Person aus deiner Familie!","Ailenden birini tarif et!","Meine Mutter ist … Sie hat … Haare. Sie ist sehr … Sie trägt gern …",["ist","hat"],true],
+  ["say","Toll! Ders 15 bitti. Bis morgen!"]
+ ],
+ L16:[
+  ["say","Hallo! Ders 16, A2'nin son dersi: planlar ve gelecek. Önce Ders 15'i tekrar edelim."],
+  ["ask","Was trägst du heute?","Bugün ne giyiyorsun?","Ich trage einen/eine/ein …",["trage"]],
+  ["build","Kalın bir palto arıyorum.",["Ich suche einen warmen Mantel"]],
+  ["say","Gelecek zaman: werden 2. sırada, asıl fiil en sonda. ich werde, du wirst, er wird.","Ich werde morgen anrufen."],
+  ["rep","Nächstes Jahr werde ich die B1-Prüfung machen.","Seneye B1 sınavına gireceğim."],
+  ["rep","Wir werden bald umziehen.","Yakında taşınacağız."],
+  ["ask","Was wirst du am Wochenende machen?","Hafta sonu ne yapacaksın?","Am Wochenende werde ich …",["werde"]],
+  ["build","Başaracaksın!",["Du wirst es schaffen","Du schaffst das","Du schaffst es"]],
+  ["say","Planlar için: Ich habe vor, … zu … Fiil zu ile en sonda.","Ich habe vor, einen Kurs zu machen."],
+  ["rep","Ich habe vor, einen neuen Job zu suchen.","Yeni bir iş aramayı planlıyorum."],
+  ["ask","Was hast du nächstes Jahr vor?","Seneye ne yapmayı planlıyorsun?","Nächstes Jahr habe ich vor, … zu …",["vor","werde"]],
+  ["say","Hayaller için: Mein Traum ist … / Ich würde gern …","Ich würde gern um die Welt reisen."],
+  ["rep","Mein Traum ist ein eigenes Restaurant.","Hayalim kendi restoranım."],
+  ["build","Daha iyi Almanca konuşmak isterdim.",["Ich würde gern besser Deutsch sprechen"]],
+  ["say","Son görev, A2'nin büyük finali: Beş yıl sonra hayatın nasıl olacak? Nerede, ne iş, kiminle? werden, vorhaben ve würde gern kullan. En az 6 cümle."],
+  ["ask","Wie wird dein Leben in fünf Jahren sein?","Beş yıl sonra hayatın nasıl olacak?","In fünf Jahren werde ich … Ich habe vor, … zu … Mein Traum ist …",["werde"],true],
+  ["say","Herzlichen Glückwunsch! A2 dersleri bitti. Şimdi sınavı geç ve A2 sertifikanı al. Sırada B1 var!"]
  ]
 
 };
