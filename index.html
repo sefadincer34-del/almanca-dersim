@@ -1666,6 +1666,127 @@ const LESSONS = [
   exercises:[{type:"choice",q:"Ich spreche sowohl Türkisch ___ Deutsch.",opts:["als auch","oder","noch"],a:["als auch"]},{type:"choice",q:"Er trinkt weder Kaffee ___ Tee.",opts:["noch","oder","aber"],a:["noch"]},{type:"choice",q:"___ wir gehen ins Kino oder wir bleiben zu Hause.",opts:["Entweder","Weder","Sowohl"],a:["Entweder"]},{type:"choice",q:"Sie ist nicht nur nett, ___ auch klug.",opts:["aber","sondern","oder"],a:["sondern"]},{type:"choice",q:"Je mehr ich übe, desto besser ___.",opts:["spreche ich","ich spreche","sprechen"],a:["spreche ich"]},{type:"fill",q:"Die Wohnung ist ___ klein, aber günstig. (gerçi)",a:["zwar"]},{type:"fill",q:"Je früher, ___ besser.",a:["desto"]},{type:"translate",q:"Çevir: Ne kadar çok pratik yaparsam o kadar iyi konuşurum.",a:["Je mehr ich übe, desto besser spreche ich"]},{type:"translate",q:"Çevir: Hem Türkçe hem Almanca konuşuyorum.",a:["Ich spreche sowohl Türkisch als auch Deutsch"]},{type:"choice",q:"Weil der Zug Verspätung hatte = ___ der Verspätung",opts:["Aufgrund","Bei"],a:["Aufgrund"],rev:true},{type:"choice",q:"Resmî mektup sonu:",opts:["Mit freundlichen Grüßen","Liebe Grüße"],a:["Mit freundlichen Grüßen"],rev:true}],
   homework:[{id:"w1",type:"write",title:"Artılar ve eksiler",text:"„Çocukların erken yaşta cep telefonu olmalı mı?“ konusunda 8 cümlelik bir yazı yaz. einerseits/andererseits, zwar/aber, nicht nur/sondern auch kullan."},{id:"w2",type:"write",title:"Je … desto",text:"Kendi hayatından 4 je … desto cümlesi yaz."},{id:"s1",type:"speak",title:"Sesli",text:"Mikrofona basıp iki şehri (Türkiye'den ve Almanya'dan) karşılaştır: sowohl … als auch, weder … noch, einerseits … andererseits."},{id:"c1",type:"check",title:"Hoca modu",text:"Hocayla Ders 30'u bitirdim."}]
 }
+,
+{
+  id:"L31", level:"B2", title:"Ders 31: Ortaç sıfatlar (das gekaufte Auto)",
+  goal:"„Das gestern gekaufte Brot ist schon hart. Der lachende Junge ist mein Sohn.“",
+  intro:"Bugün gazete ve resmî metinlerde çok kullanılan sıfat-fiilleri öğreniyorsun: „gülen çocuk, satın alınan araba“. Türkçedeki -an/-en ve -ılan eklerine benzer!",
+  review:[["Hem Türkçe hem Almanca konuşuyorum.","Ich spreche sowohl Türkisch als auch Deutsch."],["Ne kahve ne alkol içiyorum.","Ich trinke weder Kaffee noch Alkohol."],["Daire gerçi küçük ama rahat.","Die Wohnung ist zwar klein, aber gemütlich."],["Ne kadar çok pratik yaparsam o kadar iyi konuşuyorum.","Je mehr ich übe, desto besser spreche ich."],["Bir yandan pahalı, diğer yandan çok iş var.","Einerseits ist es teuer, andererseits gibt es viele Jobs."],["Ya trenle ya arabayla gideceğiz.","Entweder fahren wir mit dem Zug oder mit dem Auto."]],
+  reviewNote:"Ders 30'dan hatırla: sowohl … als auch, weder … noch, je … desto.",
+  grammar:`
+  <h3>1. Partizip I: -end (yapan, -an/-en)</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Mastar</th><th>Partizip I</th><th>Örnek</th></tr></thead><tbody>
+   <tr><td>lachen</td><td>lachend</td><td class="say">das lachende Kind (gülen çocuk)</td></tr>
+   <tr><td>schlafen</td><td>schlafend</td><td class="say">die schlafende Katze (uyuyan kedi)</td></tr>
+   <tr><td>steigen</td><td>steigend</td><td class="say">steigende Preise (artan fiyatlar)</td></tr>
+  </tbody></table></div>
+  <h3>2. Partizip II: yapılmış (-ılan, -miş)</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Mastar</th><th>Partizip II</th><th>Örnek</th></tr></thead><tbody>
+   <tr><td>kaufen</td><td>gekauft</td><td class="say">das gekaufte Auto (satın alınan araba)</td></tr>
+   <tr><td>reparieren</td><td>repariert</td><td class="say">die reparierte Heizung (tamir edilen kalorifer)</td></tr>
+   <tr><td>verlieren</td><td>verloren</td><td class="say">der verlorene Schlüssel (kaybolan anahtar)</td></tr>
+  </tbody></table></div>
+  <div class="rule"><b>Kural:</b> Ortaç normal sıfat gibi ek alır (Ders 15). Önüne başka kelimeler de gelebilir: <b>das gestern im Supermarkt gekaufte Brot</b> = dün süpermarketten alınan ekmek.</div>
+  <h3>3. İlgi cümlesine çevirmek</h3>
+  <ul class="tips"><li><b>der lachende Junge</b>= der Junge, der lacht</li><li><b>das gekaufte Brot</b>= das Brot, das gekauft wurde</li><li><b>die wartenden Kunden</b>bekleyen müşteriler</li><li><b>das vergessene Handy</b>unutulan telefon</li></ul>`,
+  vocab:[["lachend","gülen","😄"],["schlafend","uyuyan","😴"],["wartend","bekleyen","⏳"],["steigend","artan","📈"],["eingekauft","alınmış (alışverişte)","🛍️"],["verloren","kaybolmuş","🔍"],["gebraucht","kullanılmış, ikinci el","♻️"],["frisch gebacken","taze pişmiş","🥖"],["ausgebildet","eğitimli, yetişmiş","🎓"],["der Kunde / die Kundin","müşteri","🧑‍💼"],["die Ware","mal, ürün","📦"],["der Gegenstand","nesne, eşya","🧸"],["das Fundbüro","kayıp eşya bürosu","🗃️"],["abgeben","teslim etmek","📤"],["zurückgeben","geri vermek","🔙"],["entsprechend","uygun, ilgili","🎯"]],
+  speak:[["Je länger ich hier lebe, desto wohler fühle ich mich.","Burada ne kadar uzun yaşarsam kendimi o kadar iyi hissediyorum. (Ders 30 tekrar)"],["Der lachende Junge ist mein Sohn.","Gülen çocuk benim oğlum."],["Die steigenden Preise sind ein großes Problem.","Artan fiyatlar büyük bir sorun."],["Das gestern gekaufte Brot ist schon hart.","Dün alınan ekmek şimdiden sertleşti."],["Ich habe den verlorenen Schlüssel im Fundbüro abgeholt.","Kaybolan anahtarı kayıp eşya bürosundan aldım."],["Die wartenden Kunden waren sehr ungeduldig.","Bekleyen müşteriler çok sabırsızdı."],["Wir haben ein gebrauchtes Auto gekauft.","İkinci el bir araba aldık."],["Es riecht nach frisch gebackenem Brot.","Taze pişmiş ekmek kokuyor."]],
+  chat:[{q:"Was sind Vor- und Nachteile von deinem Job?",hint:"Einerseits …, andererseits …",expect:["einerseits","zwar","aber"]},{q:"Was ist ein großes Problem in deiner Stadt?",hint:"Die steigenden … sind ein Problem.",expect:["steigend","problem"]},{q:"Hast du schon einmal etwas Gebrauchtes gekauft?",hint:"Ja, ich habe ein gebrauchtes … gekauft.",expect:["gebraucht"]},{q:"Was hast du zuletzt verloren?",hint:"Ich habe … verloren. Der verlorene … war …",expect:["verloren"]},{q:"Was riechst du gern?",hint:"Ich rieche gern frisch gebackenes Brot / frisch gekochten Kaffee.",expect:["frisch"]},{q:"Formuliere kürzer: das Kind, das schläft",hint:"das schlafende Kind",expect:["schlafende"]}],
+  exercises:[{type:"choice",q:"das Kind, das lacht = das ___ Kind",opts:["lachende","gelachte","lachte"],a:["lachende"]},{type:"choice",q:"das Auto, das gekauft wurde = das ___ Auto",opts:["kaufende","gekaufte","gekauft"],a:["gekaufte"]},{type:"choice",q:"___ Preise (artan)",opts:["steigende","gestiegene","steigend"],a:["steigende"]},{type:"fill",q:"der ___ Schlüssel (verlieren, Partizip II + ek)",a:["verlorene"]},{type:"choice",q:"die Katze, die schläft = die ___ Katze",opts:["schlafende","geschlafene","schläfte"],a:["schlafende"]},{type:"choice",q:"Wir kaufen ein ___ Auto. (ikinci el)",opts:["gebrauchtes","gebrauchte","brauchendes"],a:["gebrauchtes"]},{type:"fill",q:"die ___ Kunden (warten, Partizip I + ek)",a:["wartenden"]},{type:"translate",q:"Çevir: Gülen çocuk benim oğlum.",a:["Das lachende Kind ist mein Sohn","Der lachende Junge ist mein Sohn"]},{type:"translate",q:"Çevir: Artan fiyatlar büyük bir sorun.",a:["Die steigenden Preise sind ein großes Problem"]},{type:"choice",q:"Ich spreche sowohl Türkisch ___ Deutsch.",opts:["als auch","oder"],a:["als auch"],rev:true},{type:"fill",q:"Je mehr ich übe, ___ besser spreche ich.",a:["desto"],rev:true}],
+  homework:[{id:"w1",type:"write",title:"Kısalt",text:"5 ilgi cümlesi yaz (der Mann, der …), sonra her birini ortaç sıfatla kısalt (der … Mann)."},{id:"w2",type:"write",title:"Kayıp eşya",text:"Kayıp eşya bürosuna kaybettiğin bir şeyi anlatan kısa bir e-posta yaz (ortaç sıfatlar kullan)."},{id:"s1",type:"speak",title:"Sesli",text:"Mikrofona basıp evinin penceresinden gördüklerini anlat: oynayan çocuklar, bekleyen insanlar, park edilmiş arabalar…"},{id:"c1",type:"check",title:"Hoca modu",text:"Hocayla Ders 31'i bitirdim."}]
+},
+{
+  id:"L32", level:"B2", title:"Ders 32: Tahmin ve olasılık (dürfte, müsste, wohl)",
+  goal:"„Er dürfte schon zu Hause sein. Sie müsste gleich kommen. Das wird wohl stimmen.“",
+  intro:"Bugün emin olmadığın şeyleri anlatmayı öğreniyorsun: „herhalde, muhtemelen, olmalı“. Modal fiillerin bir de tahmin anlamı var!",
+  review:[["Gülen çocuk benim oğlum.","Der lachende Junge ist mein Sohn."],["Artan fiyatlar büyük bir sorun.","Die steigenden Preise sind ein großes Problem."],["Dün alınan ekmek sertleşti.","Das gestern gekaufte Brot ist hart."],["Kaybolan anahtarı buldum.","Ich habe den verlorenen Schlüssel gefunden."],["İkinci el bir araba aldık.","Wir haben ein gebrauchtes Auto gekauft."],["Bekleyen müşteriler sabırsızdı.","Die wartenden Kunden waren ungeduldig."]],
+  reviewNote:"Ders 31'den hatırla: Partizip I = -end (lachend), Partizip II = yapılmış (gekauft). Normal sıfat gibi ek alır.",
+  grammar:`
+  <h3>1. Kesinlik derecesi</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Ne kadar emin?</th><th>Almanca</th><th>Türkçe</th></tr></thead><tbody>
+   <tr><td>%100</td><td class="say">Er ist zu Hause.</td><td>Evde.</td></tr>
+   <tr><td>%90</td><td class="say">Er muss zu Hause sein.</td><td>Evde olmalı (kesin gibi).</td></tr>
+   <tr><td>%75</td><td class="say">Er dürfte zu Hause sein.</td><td>Muhtemelen evde.</td></tr>
+   <tr><td>%75</td><td class="say">Er wird wohl zu Hause sein.</td><td>Herhalde evdedir.</td></tr>
+   <tr><td>%50</td><td class="say">Er könnte zu Hause sein.</td><td>Evde olabilir.</td></tr>
+   <tr><td>%10</td><td class="say">Er kann nicht zu Hause sein.</td><td>Evde olamaz.</td></tr>
+  </tbody></table></div>
+  <h3>2. Başkasının iddiası: sollen ve wollen</h3>
+  <ul class="tips"><li><b>Er soll sehr reich sein.</b>Çok zenginmiş (öyle diyorlar).</li><li><b>Sie will das allein gemacht haben.</b>Bunu tek başına yaptığını iddia ediyor.</li></ul>
+  <h3>3. Geçmiş için tahmin</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Almanca</th><th>Türkçe</th></tr></thead><tbody>
+   <tr><td class="say">Er muss den Zug verpasst haben.</td><td>Treni kaçırmış olmalı.</td></tr>
+   <tr><td class="say">Sie dürfte schon angekommen sein.</td><td>Muhtemelen varmıştır.</td></tr>
+   <tr><td class="say">Das wird wohl ein Missverständnis gewesen sein.</td><td>Herhalde bir yanlış anlaşılmaydı.</td></tr>
+  </tbody></table></div>
+  <div class="rule"><b>Kural:</b> Modal fiil + Partizip II + haben/sein (en sonda). <b>wahrscheinlich, vermutlich, vielleicht, bestimmt</b> zarfları da tahmin bildirir.</div>`,
+  vocab:[["dürfte","muhtemelen …dır","🎲"],["müsste","…mesi lazım, olmalı","🧭"],["wohl","herhalde","🤔"],["wahrscheinlich","muhtemelen","📊"],["vermutlich","tahminen","🔮"],["bestimmt","kesin, mutlaka","💯"],["vermuten","tahmin etmek","🕵️"],["die Vermutung","tahmin","❔"],["das Missverständnis","yanlış anlaşılma","🔀"],["der Grund dafür","bunun sebebi","🎯"],["stimmen","doğru olmak","✔️","Das stimmt."],["zweifeln","şüphe etmek","🤨"],["der Zweifel","şüphe","❓"],["eindeutig","açıkça, kesin","📍"],["möglicherweise","muhtemelen, belki","🌫️"],["ausschließen","dışlamak, ihtimal vermemek","🚷"]],
+  speak:[["Das gestern reparierte Fahrrad ist wieder kaputt.","Dün tamir edilen bisiklet yine bozuk. (Ders 31 tekrar)"],["Er dürfte schon zu Hause sein.","Muhtemelen evdedir."],["Sie müsste gleich kommen.","Birazdan gelmesi lazım."],["Das wird wohl stimmen.","Herhalde doğrudur."],["Er muss den Zug verpasst haben.","Treni kaçırmış olmalı."],["Das kann nicht stimmen!","Bu doğru olamaz!"],["Der neue Nachbar soll Arzt sein.","Yeni komşu doktormuş."],["Das war wahrscheinlich nur ein Missverständnis.","Muhtemelen sadece bir yanlış anlaşılmaydı."]],
+  chat:[{q:"Was ist ein großes Problem in deinem Land?",hint:"Die steigenden … sind ein großes Problem.",expect:["problem","steigend"]},{q:"Dein Kollege ist heute nicht zur Arbeit gekommen. Was vermutest du?",hint:"Er dürfte krank sein. / Er muss … haben.",expect:["duerfte","muss","koennte","wohl"]},{q:"Wo ist wohl dein Handy, wenn du es nicht findest?",hint:"Es müsste in … sein. / Es könnte …",expect:["muesste","koennte","duerfte"]},{q:"Wie wird das Wetter morgen wohl?",hint:"Morgen wird es wohl … / wahrscheinlich …",expect:["wohl","wahrscheinlich"]},{q:"Was erzählt man über eine berühmte Person?",hint:"Sie soll … sein / haben.",expect:["soll"]},{q:"Was kannst du in deiner Zukunft ausschließen?",hint:"Ich kann ausschließen, dass …",expect:["ausschliessen","dass"]}],
+  exercises:[{type:"choice",q:"%75 emin: Er ___ zu Hause sein.",opts:["dürfte","kann nicht","ist"],a:["dürfte"]},{type:"choice",q:"%90 emin: Sie ___ krank sein.",opts:["muss","könnte","soll"],a:["muss"]},{type:"choice",q:"Öyle diyorlar: Er ___ sehr reich sein.",opts:["soll","will","muss"],a:["soll"]},{type:"choice",q:"Er muss den Zug verpasst ___.",opts:["haben","sein","werden"],a:["haben"]},{type:"choice",q:"Sie dürfte schon angekommen ___.",opts:["haben","sein","werden"],a:["sein"]},{type:"choice",q:"Das ___ nicht stimmen! (imkânsız)",opts:["kann","muss","dürfte"],a:["kann"]},{type:"fill",q:"Das wird ___ stimmen. (herhalde)",a:["wohl"]},{type:"translate",q:"Çevir: Treni kaçırmış olmalı.",a:["Er muss den Zug verpasst haben","Sie muss den Zug verpasst haben"]},{type:"translate",q:"Çevir: Bu doğru olamaz!",a:["Das kann nicht stimmen","Das kann nicht wahr sein"]},{type:"choice",q:"das Kind, das lacht = das ___ Kind",opts:["lachende","gelachte"],a:["lachende"],rev:true},{type:"choice",q:"das ___ Auto (satın alınan)",opts:["gekaufte","kaufende"],a:["gekaufte"],rev:true}],
+  homework:[{id:"w1",type:"write",title:"Dedektif",text:"Bir fotoğrafa bak (veya hayal et) ve içindeki insanlar hakkında 6 tahmin yaz: Er dürfte … / Sie muss … / Das könnte …"},{id:"w2",type:"write",title:"Söylentiler",text:"Ünlü bir kişi hakkında söylenenleri sollen ile 4 cümlede yaz."},{id:"s1",type:"speak",title:"Sesli",text:"Mikrofona basıp 10 yıl sonra dünyanın nasıl olacağını tahmin et (wahrscheinlich, wohl, dürfte, könnte)."},{id:"c1",type:"check",title:"Hoca modu",text:"Hocayla Ders 32'yi bitirdim."}]
+},
+{
+  id:"L33", level:"B2", title:"Ders 33: Tartışma ve fikir savunma",
+  goal:"„Ich bin der Ansicht, dass … Dem muss ich widersprechen. Da hast du nicht ganz Unrecht, aber …“",
+  intro:"Bugün bir tartışmada fikrini savunmayı, katılmayı ve kibarca karşı çıkmayı öğreniyorsun. B2 sınavının konuşma bölümünde çok önemli!",
+  review:[["Muhtemelen evdedir.","Er dürfte schon zu Hause sein."],["Birazdan gelmesi lazım.","Sie müsste gleich kommen."],["Herhalde doğrudur.","Das wird wohl stimmen."],["Treni kaçırmış olmalı.","Er muss den Zug verpasst haben."],["Bu doğru olamaz!","Das kann nicht stimmen!"],["Yeni komşu doktormuş.","Der neue Nachbar soll Arzt sein."]],
+  reviewNote:"Ders 32'den hatırla: muss (%90), dürfte (%75), könnte (%50), soll (öyle diyorlar).",
+  grammar:`
+  <h3>1. Fikir bildirmek</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Almanca</th><th>Türkçe</th></tr></thead><tbody>
+   <tr><td class="say">Ich bin der Meinung / Ansicht, dass …</td><td>… görüşündeyim.</td></tr>
+   <tr><td class="say">Meiner Meinung nach …</td><td>Bence …</td></tr>
+   <tr><td class="say">Ich bin davon überzeugt, dass …</td><td>…e eminim / inanıyorum.</td></tr>
+   <tr><td class="say">Es ist eine Tatsache, dass …</td><td>… bir gerçek.</td></tr>
+  </tbody></table></div>
+  <h3>2. Katılmak / Karşı çıkmak</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Katılmak</th><th>Kısmen</th><th>Karşı çıkmak</th></tr></thead><tbody>
+   <tr><td class="say">Da stimme ich dir zu.</td><td class="say">Da ist was dran, aber …</td><td class="say">Das sehe ich anders.</td></tr>
+   <tr><td class="say">Genau so ist es.</td><td class="say">Im Prinzip ja, allerdings …</td><td class="say">Dem muss ich widersprechen.</td></tr>
+   <tr><td class="say">Das finde ich auch.</td><td class="say">Du hast nicht ganz Unrecht, aber …</td><td class="say">Da bin ich anderer Meinung.</td></tr>
+  </tbody></table></div>
+  <div class="rule"><b>İpucu:</b> Karşı çıkarken önce karşındakinin haklı olduğu yanı söyle, sonra <b>aber / allerdings / trotzdem</b> ile kendi fikrini ekle. Kibar ve ikna edici olur.</div>
+  <h3>3. Argüman sıralamak</h3>
+  <ul class="tips"><li><b>Zum einen … zum anderen …</b>Bir yandan … öte yandan</li><li><b>Ein wichtiges Argument ist …</b>Önemli bir argüman …</li><li><b>Dazu kommt, dass …</b>Buna ek olarak …</li><li><b>Zum Beispiel / beispielsweise</b>Örneğin</li><li><b>Zusammenfassend …</b>Özetle …</li><li><b>Darf ich kurz unterbrechen?</b>Kısaca araya girebilir miyim?</li></ul>`,
+  vocab:[["die Ansicht","görüş","🔭"],["überzeugt","emin, ikna olmuş","💪"],["überzeugen","ikna etmek","🗣️"],["zustimmen","katılmak (fikre)","👍"],["widersprechen","karşı çıkmak","🙅"],["das Argument","argüman","🧱"],["die Tatsache","gerçek, olgu","📌"],["allerdings","ancak, gerçi","⚠️"],["zusammenfassend","özetle","📝"],["beispielsweise","örneğin","🔎"],["unterbrechen","sözünü kesmek","✋"],["die Diskussion","tartışma","💬"],["der Standpunkt","bakış açısı","🧍"],["die Gesellschaft","toplum","👥"],["die Gleichberechtigung","eşitlik","⚖️"],["das Recht","hak; hukuk","📜","Recht haben = haklı olmak"]],
+  speak:[["Er dürfte die E-Mail noch nicht gelesen haben.","Muhtemelen e-postayı henüz okumamıştır. (Ders 32 tekrar)"],["Ich bin der Ansicht, dass Kinder mehrsprachig aufwachsen sollten.","Çocukların çok dilli büyümesi gerektiği görüşündeyim."],["Da stimme ich dir völlig zu.","Sana tamamen katılıyorum."],["Das sehe ich anders.","Ben farklı görüyorum."],["Du hast nicht ganz Unrecht, aber man muss auch bedenken, dass …","Tamamen haksız değilsin ama şunu da düşünmek lazım: …"],["Ein wichtiges Argument ist die Umwelt.","Önemli bir argüman çevre."],["Darf ich kurz unterbrechen?","Kısaca araya girebilir miyim?"],["Zusammenfassend kann man sagen, dass beide Seiten Vorteile haben.","Özetle iki tarafın da avantajları olduğu söylenebilir."]],
+  chat:[{q:"Dein Freund antwortet nicht. Was vermutest du?",hint:"Er dürfte … / Er muss … haben.",expect:["duerfte","muss","koennte","wohl"]},{q:"Sollten Kinder schon mit zehn Jahren ein Handy haben?",hint:"Ich bin der Meinung, dass … , weil …",expect:["meinung","ansicht","dass","weil"]},{q:"Ich finde, dass man in Deutschland zu viel arbeitet.",hint:"Da stimme ich dir zu. / Das sehe ich anders, weil …",expect:["zu","anders","stimme","aber"]},{q:"Autos sollten in der Innenstadt verboten werden. Was meinst du?",hint:"Einerseits …, andererseits … Meiner Meinung nach …",expect:["meiner","einerseits","finde","aber"]},{q:"Nenne ein Argument für das Lernen von Fremdsprachen.",hint:"Ein wichtiges Argument ist, dass …",expect:["argument","dass"]},{q:"Fasse deine Meinung zum Leben in Deutschland zusammen.",hint:"Zusammenfassend kann ich sagen, dass …",expect:["zusammenfassend","dass"]}],
+  exercises:[{type:"choice",q:"Ich bin der ___, dass wir mehr Radwege brauchen.",opts:["Ansicht","Recht","Argument"],a:["Ansicht"]},{type:"choice",q:"Katılıyorum:",opts:["Da stimme ich dir zu.","Das sehe ich anders.","Dem muss ich widersprechen."],a:["Da stimme ich dir zu."]},{type:"choice",q:"Karşı çıkıyorum:",opts:["Genau so ist es.","Da bin ich anderer Meinung.","Das finde ich auch."],a:["Da bin ich anderer Meinung."]},{type:"choice",q:"Ich muss dir ___. (karşı çıkmak)",opts:["widersprechen","zustimmen","überzeugen"],a:["widersprechen"]},{type:"choice",q:"Im Prinzip ja, ___ ist es teuer.",opts:["allerdings","deshalb","damit"],a:["allerdings"]},{type:"fill",q:"___ kann man sagen, dass … (özetle)",a:["Zusammenfassend"]},{type:"fill",q:"Darf ich kurz ___? (araya girmek)",a:["unterbrechen"]},{type:"translate",q:"Çevir: Ben farklı görüyorum.",a:["Das sehe ich anders","Ich sehe das anders"]},{type:"translate",q:"Çevir: Sana tamamen katılıyorum.",a:["Da stimme ich dir völlig zu","Ich stimme dir völlig zu","Ich stimme dir vollkommen zu"]},{type:"choice",q:"%75 emin: Er ___ zu Hause sein.",opts:["dürfte","kann nicht"],a:["dürfte"],rev:true},{type:"choice",q:"Er muss den Zug verpasst ___.",opts:["haben","sein"],a:["haben"],rev:true}],
+  homework:[{id:"w1",type:"write",title:"Görüş yazısı",text:"„Ev ödevi kaldırılmalı mı?“ konusunda 10 cümlelik bir görüş yazısı yaz: giriş, iki argüman, karşı argüman, özet."},{id:"w2",type:"write",title:"Diyalog",text:"İki kişinin bir konuda tartıştığı 8 satırlık bir diyalog yaz (katılma ve karşı çıkma kalıplarını kullan)."},{id:"s1",type:"speak",title:"Sesli",text:"Mikrofona basıp „Sosyal medya faydalı mı zararlı mı?“ sorusuna 1 dakikalık bir cevap ver."},{id:"c1",type:"check",title:"Hoca modu",text:"Hocayla Ders 33'ü bitirdim."}]
+},
+{
+  id:"L34", level:"B2", title:"Ders 34: Sunum ve iş hayatı (B2 finali)",
+  goal:"„In meiner Präsentation geht es um … Zunächst möchte ich … Abschließend …“",
+  intro:"B2'nin son dersi! Bugün iş yerinde ve sınavda kısa bir sunum yapmayı, toplantıda konuşmayı ve resmî e-posta dilini birleştirmeyi öğreniyorsun. Sonra B2 sertifikan için son sınav!",
+  review:[["Çocukların çok dilli büyümesi gerektiği görüşündeyim.","Ich bin der Ansicht, dass Kinder mehrsprachig aufwachsen sollten."],["Sana tamamen katılıyorum.","Da stimme ich dir völlig zu."],["Ben farklı görüyorum.","Das sehe ich anders."],["Kısaca araya girebilir miyim?","Darf ich kurz unterbrechen?"],["Önemli bir argüman çevre.","Ein wichtiges Argument ist die Umwelt."],["Özetle …","Zusammenfassend …"]],
+  reviewNote:"Ders 33'ten hatırla: Ich bin der Ansicht, dass … / Da stimme ich zu. / Das sehe ich anders. / allerdings.",
+  grammar:`
+  <h3>1. Sunumun yapısı</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Bölüm</th><th>Kalıp</th></tr></thead><tbody>
+   <tr><td>Giriş</td><td class="say">In meiner Präsentation geht es um …</td></tr>
+   <tr><td>Plan</td><td class="say">Zunächst …, danach …, zum Schluss …</td></tr>
+   <tr><td>Ana kısım</td><td class="say">Wie Sie auf der Grafik sehen, …</td></tr>
+   <tr><td>Kendi deneyim</td><td class="say">In meinem Heimatland ist es so, dass …</td></tr>
+   <tr><td>Sonuç</td><td class="say">Abschließend möchte ich sagen, dass …</td></tr>
+   <tr><td>Kapanış</td><td class="say">Vielen Dank für Ihre Aufmerksamkeit. Haben Sie Fragen?</td></tr>
+  </tbody></table></div>
+  <h3>2. Grafiği anlatmak</h3>
+  <ul class="tips"><li><b>Die Zahl ist gestiegen / gesunken.</b>Sayı arttı / azaldı.</li><li><b>um 10 Prozent</b>yüzde 10 oranında</li><li><b>Die Mehrheit / Minderheit</b>çoğunluk / azınlık</li><li><b>im Vergleich zu</b>…e kıyasla</li><li><b>Fast die Hälfte</b>neredeyse yarısı</li><li><b>Daraus ergibt sich, dass …</b>Buradan … sonucu çıkıyor</li></ul>
+  <h3>3. Toplantıda</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Almanca</th><th>Türkçe</th></tr></thead><tbody>
+   <tr><td class="say">Ich schlage vor, dass wir …</td><td>… yapmamızı öneriyorum.</td></tr>
+   <tr><td class="say">Könnten Sie das bitte näher erläutern?</td><td>Bunu biraz daha açabilir misiniz?</td></tr>
+   <tr><td class="say">Wir sollten das bis Freitag klären.</td><td>Bunu cumaya kadar netleştirmeliyiz.</td></tr>
+   <tr><td class="say">Ich kümmere mich darum.</td><td>Ben ilgilenirim.</td></tr>
+  </tbody></table></div>
+  <div class="rule"><b>Hatırla:</b> B2 = Konjunktiv I/II, Passiv, isimleştirme, çift bağlaçlar ve ortaçlar. Sunumda hepsinden birer örnek kullan!</div>`,
+  vocab:[["die Präsentation","sunum","📽️"],["die Grafik","grafik","📊"],["zunächst","önce, ilk olarak","1️⃣"],["abschließend","son olarak","🏁"],["die Aufmerksamkeit","dikkat","👂"],["die Mehrheit","çoğunluk","👥"],["die Hälfte","yarı","🌓"],["das Prozent","yüzde","💯"],["im Vergleich zu","…e kıyasla","⚖️"],["sich ergeben","ortaya çıkmak","🧮"],["die Besprechung","toplantı","🗓️"],["erläutern","açıklamak","🧑‍🏫"],["klären","netleştirmek","🔍"],["das Ergebnis","sonuç","🎯"],["die Verantwortung","sorumluluk","🎖️"],["das Heimatland","anavatan","🏡"]],
+  speak:[["Ich bin davon überzeugt, dass Bildung sehr wichtig ist.","Eğitimin çok önemli olduğuna inanıyorum. (Ders 33 tekrar)"],["In meiner Präsentation geht es um das Thema Arbeit.","Sunumum iş konusu hakkında."],["Zunächst möchte ich die Situation in Deutschland beschreiben.","Önce Almanya'daki durumu anlatmak istiyorum."],["Wie Sie auf der Grafik sehen, ist die Zahl um zehn Prozent gestiegen.","Grafikte gördüğünüz gibi sayı yüzde on arttı."],["In meinem Heimatland ist es so, dass die Familie sehr wichtig ist.","Anavatanımda aile çok önemlidir."],["Abschließend möchte ich sagen, dass beide Modelle Vorteile haben.","Son olarak iki modelin de avantajları olduğunu söylemek istiyorum."],["Vielen Dank für Ihre Aufmerksamkeit.","İlginiz için teşekkür ederim."],["Ich schlage vor, dass wir das bis Freitag klären.","Bunu cumaya kadar netleştirmemizi öneriyorum."]],
+  chat:[{q:"Sollte man im Büro Homeoffice machen dürfen?",hint:"Ich bin der Ansicht, dass … Allerdings …",expect:["ansicht","meinung","dass","allerdings"]},{q:"Stell kurz das Thema deiner Präsentation vor.",hint:"In meiner Präsentation geht es um … Zunächst …",expect:["geht","um","zunaechst"]},{q:"Beschreibe: 60 % der Menschen arbeiten Vollzeit, 40 % Teilzeit.",hint:"Die Mehrheit arbeitet Vollzeit. Fast die Hälfte …",expect:["mehrheit","prozent","haelfte"]},{q:"Wie ist das in deinem Heimatland?",hint:"In meinem Heimatland ist es so, dass …",expect:["heimatland","dass"]},{q:"In der Besprechung: Wer kümmert sich um die Rechnung?",hint:"Ich kümmere mich darum. / Ich schlage vor, dass …",expect:["kuemmere","darum","schlage"]},{q:"Wie beendest du deine Präsentation?",hint:"Abschließend möchte ich sagen, dass … Vielen Dank für Ihre Aufmerksamkeit.",expect:["abschliessend","aufmerksamkeit"]}],
+  exercises:[{type:"choice",q:"In meiner Präsentation geht es ___ das Thema Umwelt.",opts:["um","über","von"],a:["um"]},{type:"choice",q:"Sunumun başı:",opts:["Zunächst","Abschließend","Zusammenfassend"],a:["Zunächst"]},{type:"choice",q:"Die Zahl ist ___ zehn Prozent gestiegen.",opts:["um","mit","bei"],a:["um"]},{type:"choice",q:"60 % = die ___",opts:["Mehrheit","Minderheit","Hälfte"],a:["Mehrheit"]},{type:"fill",q:"Vielen Dank für Ihre ___. (dikkat)",a:["Aufmerksamkeit"]},{type:"choice",q:"Ben ilgilenirim:",opts:["Ich kümmere mich darum.","Ich schlage vor.","Ich kläre es nicht."],a:["Ich kümmere mich darum."]},{type:"fill",q:"Könnten Sie das bitte näher ___? (açıklamak)",a:["erläutern"]},{type:"translate",q:"Çevir: Son olarak iki modelin de avantajları var.",a:["Abschließend haben beide Modelle Vorteile","Abschließend möchte ich sagen, dass beide Modelle Vorteile haben"]},{type:"translate",q:"Çevir: Sayı yüzde on arttı.",a:["Die Zahl ist um zehn Prozent gestiegen","Die Zahl ist um 10 Prozent gestiegen"]},{type:"choice",q:"Katılıyorum:",opts:["Da stimme ich dir zu.","Das sehe ich anders."],a:["Da stimme ich dir zu."],rev:true},{type:"choice",q:"Im Prinzip ja, ___ ist es teuer.",opts:["allerdings","deshalb"],a:["allerdings"],rev:true}],
+  homework:[{id:"w1",type:"write",title:"Sunum metni",text:"„Almanya'da ve anavatanımda çalışma hayatı“ konulu 2 dakikalık bir sunum metni yaz: giriş, plan, karşılaştırma, kendi deneyimin, sonuç."},{id:"w2",type:"write",title:"Toplantı notu",text:"Hayali bir iş toplantısının kararlarını resmî bir e-postayla ekibe bildir (8 cümle)."},{id:"s1",type:"speak",title:"Sesli",text:"Mikrofona basıp sunumunu yüksek sesle yap. Sonra B2 sertifikan için son sınava gir. Herzlichen Glückwunsch!"},{id:"c1",type:"check",title:"Hoca modu",text:"Hocayla Ders 34'ü bitirdim."}]
+}
 
 ];
 
@@ -2536,7 +2657,71 @@ const BANK={
  "klug":["Das war eine kluge Entscheidung.","Bu akıllıca bir karardı."],
  "mehrsprachig":["Unsere Kinder wachsen mehrsprachig auf.","Çocuklarımız çok dilli büyüyor."],
  "üben":["Wir üben jeden Abend zusammen Vokabeln.","Her akşam birlikte kelime çalışıyoruz."],
- "sich verbessern":["Dein Deutsch hat sich sehr verbessert!","Almancan çok gelişti!"]
+ "sich verbessern":["Dein Deutsch hat sich sehr verbessert!","Almancan çok gelişti!"],
+ "lachend":["Die Kinder kamen lachend aus der Schule.","Çocuklar gülerek okuldan çıktı."],
+ "schlafend":["Leise, das schlafende Baby nicht wecken!","Sessiz ol, uyuyan bebeği uyandırma!"],
+ "wartend":["Die wartenden Fahrgäste waren sauer.","Bekleyen yolcular kızgındı."],
+ "steigend":["Wegen steigender Mieten ziehen viele aufs Land.","Artan kiralar nedeniyle birçok kişi kırsala taşınıyor."],
+ "eingekauft":["Die eingekauften Sachen stehen noch im Auto.","Alınan şeyler hâlâ arabada."],
+ "verloren":["Ich habe meine Brille verloren.","Gözlüğümü kaybettim."],
+ "gebraucht":["Gebrauchte Kinderkleidung ist viel günstiger.","İkinci el çocuk kıyafetleri çok daha ucuz."],
+ "frisch gebacken":["Ich liebe frisch gebackene Brötchen am Sonntag.","Pazar günü taze pişmiş ekmeği çok severim."],
+ "ausgebildet":["Die Firma sucht gut ausgebildete Fachkräfte.","Firma iyi eğitimli uzman arıyor."],
+ "der Kunde / die Kundin":["Der Kunde ist König.","Müşteri her zaman haklıdır."],
+ "die Ware":["Die Ware wird morgen geliefert.","Mal yarın teslim edilecek."],
+ "der Gegenstand":["Bitte keine spitzen Gegenstände ins Flugzeug mitnehmen.","Lütfen uçağa sivri eşya götürmeyin."],
+ "das Fundbüro":["Frag doch mal im Fundbüro nach deinem Handy.","Telefonunu kayıp eşya bürosuna bir sor."],
+ "abgeben":["Ich habe meine Hausaufgaben pünktlich abgegeben.","Ödevimi zamanında teslim ettim."],
+ "zurückgeben":["Kannst du mir das Buch bis Freitag zurückgeben?","Kitabı cumaya kadar bana geri verebilir misin?"],
+ "entsprechend":["Bitte füllen Sie das entsprechende Formular aus.","Lütfen ilgili formu doldurun."],
+ "dürfte":["Das dürfte kein Problem sein.","Bu sorun olmasa gerek."],
+ "müsste":["Das Paket müsste morgen ankommen.","Paketin yarın gelmesi lazım."],
+ "wohl":["Du hast wohl keine Lust, oder?","Herhalde canın istemiyor, değil mi?"],
+ "wahrscheinlich":["Wahrscheinlich regnet es heute Abend.","Muhtemelen bu akşam yağmur yağacak."],
+ "vermutlich":["Der Zug kommt vermutlich zehn Minuten später.","Tren tahminen on dakika geç gelecek."],
+ "bestimmt":["Du schaffst die Prüfung bestimmt!","Sınavı kesin geçeceksin!"],
+ "vermuten":["Ich vermute, dass er heute nicht kommt.","Bugün gelmeyeceğini tahmin ediyorum."],
+ "die Vermutung":["Meine Vermutung war richtig.","Tahminim doğruydu."],
+ "das Missverständnis":["Entschuldigung, das war ein Missverständnis.","Özür dilerim, bu bir yanlış anlaşılmaydı."],
+ "der Grund dafür":["Der Grund dafür ist der hohe Preis.","Bunun sebebi yüksek fiyat."],
+ "stimmen":["Stimmt das wirklich?","Bu gerçekten doğru mu?"],
+ "zweifeln":["Ich zweifle nicht an deiner Ehrlichkeit.","Dürüstlüğünden şüphe etmiyorum."],
+ "der Zweifel":["Im Zweifel frag lieber noch einmal nach.","Şüphen varsa bir daha sor."],
+ "eindeutig":["Das Ergebnis ist eindeutig.","Sonuç açık."],
+ "möglicherweise":["Möglicherweise muss ich am Samstag arbeiten.","Belki cumartesi çalışmam gerekecek."],
+ "ausschließen":["Einen Fehler kann man nie ganz ausschließen.","Bir hatayı hiçbir zaman tamamen dışlayamazsın."],
+ "die Ansicht":["Ich teile deine Ansicht nicht.","Görüşüne katılmıyorum."],
+ "überzeugt":["Ich bin überzeugt, dass wir eine Lösung finden.","Bir çözüm bulacağımıza eminim."],
+ "überzeugen":["Er hat mich mit guten Argumenten überzeugt.","Beni iyi argümanlarla ikna etti."],
+ "zustimmen":["Alle Kollegen haben dem Vorschlag zugestimmt.","Bütün iş arkadaşları öneriye katıldı."],
+ "widersprechen":["Ich möchte Ihnen nicht widersprechen, aber …","Size karşı çıkmak istemem ama …"],
+ "das Argument":["Das ist ein starkes Argument.","Bu güçlü bir argüman."],
+ "die Tatsache":["Tatsache ist, dass die Mieten steigen.","Gerçek şu ki kiralar artıyor."],
+ "allerdings":["Das Hotel war schön, allerdings sehr teuer.","Otel güzeldi, ancak çok pahalıydı."],
+ "zusammenfassend":["Zusammenfassend war es ein erfolgreiches Jahr.","Özetle başarılı bir yıldı."],
+ "beispielsweise":["Man kann beispielsweise mit dem Fahrrad fahren.","Örneğin bisikletle gidilebilir."],
+ "unterbrechen":["Entschuldigung, dass ich Sie unterbreche.","Sözünüzü kestiğim için özür dilerim."],
+ "die Diskussion":["Die Diskussion im Kurs war sehr interessant.","Kurstaki tartışma çok ilginçti."],
+ "der Standpunkt":["Ich verstehe deinen Standpunkt.","Bakış açını anlıyorum."],
+ "die Gesellschaft":["Migration verändert die Gesellschaft.","Göç toplumu değiştiriyor."],
+ "die Gleichberechtigung":["Gleichberechtigung ist in der Arbeitswelt noch ein Thema.","Eşitlik iş dünyasında hâlâ bir konu."],
+ "das Recht":["Jedes Kind hat ein Recht auf Bildung.","Her çocuğun eğitim hakkı var."],
+ "die Präsentation":["Meine Präsentation dauert zehn Minuten.","Sunumum on dakika sürüyor."],
+ "die Grafik":["Die Grafik zeigt die Entwicklung der Preise.","Grafik fiyatların gelişimini gösteriyor."],
+ "zunächst":["Zunächst müssen wir die Kosten berechnen.","Önce maliyetleri hesaplamamız lazım."],
+ "abschließend":["Abschließend danke ich allen für die Mitarbeit.","Son olarak herkese katkıları için teşekkür ederim."],
+ "die Aufmerksamkeit":["Darf ich um Ihre Aufmerksamkeit bitten?","Dikkatinizi rica edebilir miyim?"],
+ "die Mehrheit":["Die Mehrheit war für den Vorschlag.","Çoğunluk önerinin lehindeydi."],
+ "die Hälfte":["Die Hälfte der Klasse ist krank.","Sınıfın yarısı hasta."],
+ "das Prozent":["Im Angebot gibt es zwanzig Prozent Rabatt.","Kampanyada yüzde yirmi indirim var."],
+ "im Vergleich zu":["Im Vergleich zu letztem Jahr verdiene ich mehr.","Geçen yıla kıyasla daha çok kazanıyorum."],
+ "sich ergeben":["Aus dem Gespräch hat sich eine gute Idee ergeben.","Konuşmadan iyi bir fikir çıktı."],
+ "die Besprechung":["Die Besprechung beginnt um neun Uhr.","Toplantı saat dokuzda başlıyor."],
+ "erläutern":["Der Chef erläuterte die neuen Regeln.","Şef yeni kuralları açıkladı."],
+ "klären":["Das müssen wir noch mit dem Vermieter klären.","Bunu ev sahibiyle netleştirmemiz lazım."],
+ "das Ergebnis":["Wann bekomme ich das Ergebnis der Prüfung?","Sınav sonucunu ne zaman alırım?"],
+ "die Verantwortung":["Eltern tragen viel Verantwortung.","Anne babalar çok sorumluluk taşır."],
+ "das Heimatland":["Ich besuche jeden Sommer mein Heimatland.","Her yaz anavatanımı ziyaret ediyorum."]
 };
 const REV={
  L02:[["Guten Morgen! Ich bin Ali und wohne in Hamburg.","Günaydın! Ben Ali, Hamburg'da oturuyorum."],["Das ist meine Frau. Sie spricht Deutsch und Türkisch.","Bu eşim. Almanca ve Türkçe konuşuyor."],["Wie geht's deinem Sohn? – Danke, gut!","Oğlun nasıl? – Teşekkürler, iyi!"],["Meine Familie kommt aus der Türkei.","Ailem Türkiye'den geliyor."],["Freut mich! Wie heißt deine Tochter?","Memnun oldum! Kızının adı ne?"],["Wir lernen zusammen Deutsch.","Birlikte Almanca öğreniyoruz."]],
@@ -2567,7 +2752,11 @@ const REV={
  L27:[["Wenn das Formular ausgefüllt gewesen wäre, hätte man es sofort bearbeitet.","Form doldurulmuş olsaydı hemen işleme alınırdı."],["Die Praxis ist wegen Urlaub bis Montag geschlossen.","Muayenehane tatil nedeniyle pazartesiye kadar kapalı."],["Der Fehler lässt sich leider nicht mehr ändern.","Hata maalesef artık değiştirilemez."],["Die Unterlagen sind bis zum Ende des Monats einzureichen.","Belgelerin ay sonuna kadar teslim edilmesi gerekiyor."],["Für die Reparatur ist der Vermieter zuständig.","Tamirden ev sahibi sorumlu."],["Das Rauchen ist im ganzen Gebäude verboten.","Bütün binada sigara içmek yasak."]],
  L28:[["Der Hausmeister sagte, die Heizung sei jetzt repariert.","Kapıcı kaloriferin artık tamir edildiğini söyledi."],["Meine Nachbarin erzählte, sie habe die Wohnung gekündigt.","Komşum daireyi feshettiğini anlattı."],["Laut Polizei ist die Straße wegen eines Unfalls gesperrt.","Polise göre yol bir kaza nedeniyle kapalı."],["Der Chef meinte, wir hätten die Frist nicht eingehalten.","Şef süreye uymadığımızı söyledi."],["Angeblich lässt sich das Problem schnell lösen.","Söylendiğine göre sorun hızlıca çözülebilirmiş."],["Sie fragte mich, ob ich schon einmal in Hamburg gewesen sei.","Daha önce Hamburg'a gidip gitmediğimi sordu."]],
  L29:[["Aufgrund der Renovierung ist das Büro bis Freitag geschlossen.","Tadilat nedeniyle ofis cumaya kadar kapalı."],["Nach Erhalt Ihrer Unterlagen wird Ihr Antrag geprüft.","Belgelerinizi aldıktan sonra başvurunuz incelenir."],["Der Mitarbeiter sagte, die Erstattung dauere zwei Wochen.","Çalışan geri ödemenin iki hafta süreceğini söyledi."],["Hiermit möchte ich mich über die lange Wartezeit beschweren.","İşbu yazıyla uzun bekleme süresinden şikâyet etmek istiyorum."],["Bei Rückfragen bin ich unter dieser Nummer erreichbar.","Sorularınız için bu numaradan ulaşılabilirim."],["Wenn ich die Frist eingehalten hätte, hätte ich keine Mahnung bekommen.","Süreye uysaydım ihtar almazdım."]],
- L30:[["Je länger ich in Deutschland lebe, desto besser verstehe ich die Kultur.","Almanya'da ne kadar uzun yaşarsam kültürü o kadar iyi anlıyorum."],["Die neue Wohnung ist zwar teurer, aber sie liegt näher an der Arbeit.","Yeni daire gerçi daha pahalı ama işe daha yakın."],["Ich habe weder die Rechnung noch die Mahnung bekommen.","Ne faturayı ne de ihtarı aldım."],["Aufgrund des Streiks müssen wir entweder den Bus nehmen oder zu Fuß gehen.","Grev nedeniyle ya otobüse binmemiz ya da yürümemiz lazım."],["Mein Sohn spricht nicht nur Deutsch, sondern auch Englisch und Türkisch.","Oğlum sadece Almanca değil, İngilizce ve Türkçe de konuşuyor."],["Einerseits vermisse ich die Türkei, andererseits fühle ich mich hier zu Hause.","Bir yandan Türkiye'yi özlüyorum, diğer yandan burada kendimi evimde hissediyorum."]]
+ L30:[["Je länger ich in Deutschland lebe, desto besser verstehe ich die Kultur.","Almanya'da ne kadar uzun yaşarsam kültürü o kadar iyi anlıyorum."],["Die neue Wohnung ist zwar teurer, aber sie liegt näher an der Arbeit.","Yeni daire gerçi daha pahalı ama işe daha yakın."],["Ich habe weder die Rechnung noch die Mahnung bekommen.","Ne faturayı ne de ihtarı aldım."],["Aufgrund des Streiks müssen wir entweder den Bus nehmen oder zu Fuß gehen.","Grev nedeniyle ya otobüse binmemiz ya da yürümemiz lazım."],["Mein Sohn spricht nicht nur Deutsch, sondern auch Englisch und Türkisch.","Oğlum sadece Almanca değil, İngilizce ve Türkçe de konuşuyor."],["Einerseits vermisse ich die Türkei, andererseits fühle ich mich hier zu Hause.","Bir yandan Türkiye'yi özlüyorum, diğer yandan burada kendimi evimde hissediyorum."]],
+ L31:[["Je mehr ich lese, desto mehr Wörter lerne ich.","Ne kadar çok okursam o kadar çok kelime öğreniyorum."],["Der im Fundbüro abgegebene Rucksack gehört meinem Sohn.","Kayıp eşya bürosuna teslim edilen sırt çantası oğlumun."],["Die schlafenden Kinder dürfen nicht geweckt werden.","Uyuyan çocuklar uyandırılmamalı."],["Wegen der steigenden Preise kaufen wir weniger Fleisch.","Artan fiyatlar nedeniyle daha az et alıyoruz."],["Hätte ich das gebrauchte Auto nicht gekauft, hätte ich mehr Geld.","İkinci el arabayı almasaydım daha çok param olurdu."],["Der Mechaniker sagte, das reparierte Auto sei fertig.","Tamirci tamir edilen arabanın hazır olduğunu söyledi."]],
+ L32:[["Das bestellte Paket müsste heute ankommen.","Sipariş edilen paketin bugün gelmesi lazım."],["Er dürfte die Mahnung schon bekommen haben.","Muhtemelen ihtarı çoktan almıştır."],["Die neue Kollegin soll sehr gut ausgebildet sein.","Yeni iş arkadaşı çok iyi eğitimliymiş."],["Wenn sie den Bus verpasst hat, wird sie wohl später kommen.","Otobüsü kaçırdıysa herhalde daha geç gelecek."],["Das kann kein Missverständnis gewesen sein.","Bu bir yanlış anlaşılma olamaz."],["Laut Wetterbericht dürfte es morgen wärmer werden.","Hava durumuna göre yarın muhtemelen daha sıcak olacak."]],
+ L33:[["Ich bin der Ansicht, dass steigende Mieten ein großes Problem sind.","Artan kiraların büyük bir sorun olduğu görüşündeyim."],["Da hast du nicht ganz Unrecht, allerdings dürfte das teuer werden.","Tamamen haksız değilsin, ancak bu muhtemelen pahalı olacak."],["Ein wichtiges Argument ist, dass mehrsprachige Kinder bessere Chancen haben.","Önemli bir argüman çok dilli çocukların daha iyi şanslarının olması."],["Wenn man mich früher gefragt hätte, hätte ich widersprochen.","Bana daha önce sorulsaydı karşı çıkardım."],["Zusammenfassend kann man sagen, dass beide Seiten Recht haben.","Özetle iki tarafın da haklı olduğu söylenebilir."],["Die Mehrheit stimmte dem Vorschlag zu, obwohl es Zweifel gab.","Şüpheler olmasına rağmen çoğunluk öneriye katıldı."]],
+ L34:[["In meiner Präsentation geht es um die Frage, ob Homeoffice sinnvoll ist.","Sunumum ev ofisin mantıklı olup olmadığı sorusu hakkında."],["Wie die Grafik zeigt, ist die Zahl der Teilzeitkräfte deutlich gestiegen.","Grafiğin gösterdiği gibi yarı zamanlı çalışanların sayısı belirgin şekilde arttı."],["Im Vergleich zu meinem Heimatland wird hier weniger Überstunden gemacht.","Anavatanıma kıyasla burada daha az fazla mesai yapılıyor."],["Ich schlage vor, dass die Ergebnisse bis Freitag geklärt werden.","Sonuçların cumaya kadar netleştirilmesini öneriyorum."],["Abschließend möchte ich betonen, dass Bildung der Schlüssel zum Erfolg ist.","Son olarak eğitimin başarının anahtarı olduğunu vurgulamak istiyorum."],["Hätte ich früher Deutsch gelernt, hätte ich diese Präsentation schon vor Jahren halten können.","Daha önce Almanca öğrenseydim bu sunumu yıllar önce yapabilirdim."]]
 };
 function repDots(k){const n=(P().rep||{})[k]||0;return `<span class="rdots">${[0,1,2].map(i=>`<i class="${n>i?"on":""}"></i>`).join("")}</span>`;}
 function bankRow(k,de,tr,head){return `<div class="brow" data-k="${esc(k)}"><div style="flex:1;min-width:0">${head?`<div class="bhead">${head}</div>`:""}<div class="bde">${esc(de)}</div><div class="mut" style="font-size:14px">${esc(tr)}</div></div>
@@ -2697,7 +2886,15 @@ const LISTEN={
  L29:{title:"Müşteri hizmetleri",lines:[["A","Kundenservice, guten Tag. Was kann ich für Sie tun?"],["B","Guten Tag. Ich rufe an bezüglich meiner Beschwerde vom 5. März."],["B","Aufgrund einer Zugverspätung von drei Stunden habe ich eine Erstattung beantragt."],["A","Einen Moment… Ja, Ihre Anfrage liegt vor. Nach Prüfung erhalten Sie fünfzig Prozent des Fahrpreises."],["B","Und wann bekomme ich das Geld?"],["A","Die Erstattung erfolgt innerhalb von zwei Wochen nach Erhalt unseres Schreibens."]],
   qs:[["Tren ne kadar gecikmiş?",["Bir saat","Üç saat","Yarım saat"],1],["Ne kadar geri ödeme alacak?",["Tamamını","Yüzde elli","Yüzde yirmi beş"],1],["Para ne zaman gelecek?",["İki hafta içinde","Hemen","Bir ay sonra"],0]]},
  L30:{title:"Şehir mi köy mü?",lines:[["A","Willst du lieber in der Stadt oder auf dem Land wohnen?"],["B","Schwer zu sagen. Einerseits ist die Stadt praktisch, andererseits ist sie laut und teuer."],["A","Auf dem Land ist es zwar ruhig, aber man braucht ein Auto."],["B","Genau. Und je weiter man von der Stadt wohnt, desto länger fährt man zur Arbeit."],["A","Ich würde weder in der Innenstadt noch ganz auf dem Land wohnen. Am besten am Stadtrand!"]],
-  qs:[["Şehrin dezavantajı ne?",["Gürültülü ve pahalı","Çok sakin","İş yok"],0],["Köyde ne lazım?",["Bisiklet","Araba","Bahçe"],1],["A nerede oturmak isterdi?",["Şehir merkezinde","Köyde","Şehrin kenarında"],2]]}
+  qs:[["Şehrin dezavantajı ne?",["Gürültülü ve pahalı","Çok sakin","İş yok"],0],["Köyde ne lazım?",["Bisiklet","Araba","Bahçe"],1],["A nerede oturmak isterdi?",["Şehir merkezinde","Köyde","Şehrin kenarında"],2]]},
+ L31:{title:"Kayıp eşya bürosu",lines:[["A","Guten Tag, ich habe gestern im Bus meinen Rucksack verloren."],["B","Wie sieht der verlorene Rucksack aus?"],["A","Er ist schwarz, mit einem roten Reißverschluss. Darin ist ein gerade gekaufter Laptop."],["B","Einen Moment… Hier ist ein heute Morgen abgegebener schwarzer Rucksack."],["A","Ja, das ist er! Wer hat ihn abgegeben?"],["B","Ein im Bus sitzender Schüler. Sie haben Glück gehabt!"]],
+  qs:[["Ne kaybolmuş?",["Cüzdan","Sırt çantası","Telefon"],1],["Çantanın içinde ne var?",["Yeni alınmış bir laptop","Kitaplar","Anahtarlar"],0],["Kim teslim etmiş?",["Otobüs şoförü","Bir öğrenci","Bir polis"],1]]},
+ L32:{title:"Nerede kaldı?",lines:[["A","Wo bleibt denn Murat? Es ist schon halb acht."],["B","Er dürfte noch im Stau stehen. Um diese Zeit ist auf der Autobahn immer viel los."],["A","Oder er hat den Termin vergessen."],["B","Das kann nicht sein, ich habe ihn heute Mittag noch erinnert."],["A","Dann muss er wohl den Bus verpasst haben. Sein Auto soll ja kaputt sein."],["B","Stimmt! Er müsste gleich kommen. Ich rufe ihn mal an."]],
+  qs:[["Saat kaç?",["Yedi","Yedi buçuk","Sekiz"],1],["B neden Murat'ın randevuyu unutmadığından emin?",["Öğlen ona hatırlattı","Murat mesaj attı","Takvime yazdı"],0],["Murat'ın arabası için ne söyleniyor?",["Yeni","Bozukmuş","Satılmış"],1]]},
+ L33:{title:"Radyo tartışması",lines:[["A","Sollten Autos in der Innenstadt verboten werden? Frau Berger, Ihre Meinung?"],["B","Ich bin der Ansicht, dass die Luft in der Stadt dadurch viel besser würde."],["C","Da muss ich widersprechen. Viele Geschäfte würden Kunden verlieren."],["B","Da ist was dran, allerdings zeigen Beispiele aus anderen Städten das Gegenteil."],["C","Mag sein. Trotzdem brauchen ältere Menschen ihr Auto."],["A","Zusammenfassend: Beide Seiten haben gute Argumente."]],
+  qs:[["Bayan Berger ne düşünüyor?",["Hava daha temiz olur","Dükkânlar kapanır","Trafik artar"],0],["C'nin ilk argümanı ne?",["Dükkânlar müşteri kaybeder","Otobüs pahalı","Bisiklet tehlikeli"],0],["C'ye göre kimin arabaya ihtiyacı var?",["Çocukların","Yaşlıların","Öğrencilerin"],1]]},
+ L34:{title:"Sunum",lines:[["A","Guten Morgen! In meiner Präsentation geht es um das Thema Homeoffice."],["A","Zunächst zeige ich Ihnen eine Grafik: Im Vergleich zu 2019 arbeiten heute dreimal so viele Menschen von zu Hause."],["A","Fast die Hälfte der Befragten sagt, sie seien zu Hause produktiver."],["A","In meinem Heimatland ist Homeoffice dagegen noch nicht so verbreitet."],["A","Abschließend möchte ich sagen: Eine Mischung aus Büro und Homeoffice ist meiner Meinung nach ideal."],["A","Vielen Dank für Ihre Aufmerksamkeit!"]],
+  qs:[["Sunumun konusu ne?",["Ev ofis","Kiralar","Tatil"],0],["Ankete katılanların yarısına yakını ne diyor?",["Evde daha verimli","Ofiste daha mutlu","Daha çok kazanıyor"],0],["Konuşmacıya göre ideal olan ne?",["Sadece ofis","Sadece ev","Karışık model"],2]]}
 };
 let lsPlaying=false;
 function playLines(lines,slow){
@@ -3583,6 +3780,74 @@ const GUIDES={
   ["say","Son görev: „Almanya'da mı Türkiye'de mi yaşamak daha iyi?“ Fikrini anlat. En az 4 çift bağlaç kullan, 6 cümle."],
   ["ask","Wo lebt man besser: in Deutschland oder in der Türkei?","Nerede daha iyi yaşanır: Almanya'da mı Türkiye'de mi?","Einerseits … andererseits … Zwar …, aber … Je …, desto … Sowohl … als auch …",["einerseits","zwar","je","sowohl"],true],
   ["say","Wunderbar argumentiert! Ders 30 bitti. Bis morgen!"]
+ ],
+ L31:[
+  ["say","Hallo! Ders 31: ortaç sıfatlar. Önce Ders 30'u tekrar edelim."],
+  ["ask","Welche Sprachen sprichst du?","Hangi dilleri konuşuyorsun?","Ich spreche sowohl … als auch …",["sowohl"]],
+  ["build","Ne kadar erken, o kadar iyi.",["Je früher, desto besser"]],
+  ["say","Partizip I = -end, Türkçe -an/-en gibi: lachend = gülen.","das lachende Kind"],
+  ["rep","Der lachende Junge ist mein Sohn.","Gülen çocuk benim oğlum."],
+  ["rep","Die steigenden Preise sind ein großes Problem.","Artan fiyatlar büyük bir sorun."],
+  ["build","uyuyan kedi",["die schlafende Katze"]],
+  ["say","Partizip II = yapılmış, Türkçe -ılan gibi: gekauft = satın alınan.","das gekaufte Auto"],
+  ["rep","Das gestern gekaufte Brot ist schon hart.","Dün alınan ekmek şimdiden sertleşti."],
+  ["rep","Wir haben ein gebrauchtes Auto gekauft.","İkinci el bir araba aldık."],
+  ["build","kaybolan anahtar",["der verlorene Schlüssel"]],
+  ["ask","Was hast du zuletzt verloren?","En son neyi kaybettin?","Ich habe … verloren.",["verloren"]],
+  ["say","Son görev: Bulunduğun yeri ortaç sıfatlarla anlat: oynayan çocuklar, bekleyen insanlar, park edilmiş arabalar… En az 5 cümle."],
+  ["ask","Beschreib, was du gerade um dich herum siehst.","Şu an etrafında gördüklerini anlat.","Ich sehe spielende Kinder, ein geparktes Auto, …",["end","ge"],true],
+  ["say","Sehr gut beschrieben! Ders 31 bitti. Bis morgen!"]
+ ],
+ L32:[
+  ["say","Hallo! Ders 32: tahmin ve olasılık. Önce Ders 31'i tekrar edelim."],
+  ["ask","Was ist ein großes Problem in deiner Stadt?","Şehrindeki büyük bir sorun ne?","Die steigenden … sind ein Problem.",["problem"]],
+  ["build","Gülen çocuk benim oğlum.",["Das lachende Kind ist mein Sohn","Der lachende Junge ist mein Sohn"]],
+  ["say","Emin değilsen modal fiillerin tahmin anlamını kullan: muss (%90), dürfte (%75), könnte (%50).","Er dürfte zu Hause sein."],
+  ["rep","Er dürfte schon zu Hause sein.","Muhtemelen evdedir."],
+  ["rep","Sie müsste gleich kommen.","Birazdan gelmesi lazım."],
+  ["rep","Das wird wohl stimmen.","Herhalde doğrudur."],
+  ["build","Bu doğru olamaz!",["Das kann nicht stimmen","Das kann nicht wahr sein"]],
+  ["say","Geçmiş için: muss/dürfte + Partizip + haben/sein.","Er muss den Zug verpasst haben."],
+  ["rep","Er muss den Zug verpasst haben.","Treni kaçırmış olmalı."],
+  ["say","sollen = öyle diyorlar: Er soll reich sein.","Der neue Nachbar soll Arzt sein."],
+  ["ask","Dein Kollege ist heute nicht gekommen. Was vermutest du?","İş arkadaşın bugün gelmedi. Ne tahmin ediyorsun?","Er dürfte krank sein. / Er muss … haben.",["duerfte","muss","koennte","wohl"]],
+  ["say","Son görev: 10 yıl sonra dünya ve senin hayatın nasıl olacak? wahrscheinlich, wohl, dürfte, könnte kullan, en az 5 cümle."],
+  ["ask","Wie wird die Welt in zehn Jahren wohl aussehen?","10 yıl sonra dünya herhalde nasıl olacak?","Wahrscheinlich … Es dürfte … Vielleicht könnte … Ich werde wohl …",["wahrscheinlich","duerfte","wohl","koennte"],true],
+  ["say","Interessante Prognose! Ders 32 bitti. Bis morgen!"]
+ ],
+ L33:[
+  ["say","Hallo! Ders 33: tartışma ve fikir savunma. Önce Ders 32'yi tekrar edelim."],
+  ["ask","Wie wird das Wetter morgen wohl?","Yarın hava herhalde nasıl olacak?","Morgen wird es wohl …",["wohl","wahrscheinlich","duerfte"]],
+  ["build","Treni kaçırmış olmalı.",["Er muss den Zug verpasst haben","Sie muss den Zug verpasst haben"]],
+  ["say","Fikir bildirmek için: Ich bin der Ansicht, dass … / Meiner Meinung nach …","Ich bin der Ansicht, dass …"],
+  ["rep","Ich bin der Ansicht, dass Kinder mehrsprachig aufwachsen sollten.","Çocukların çok dilli büyümesi gerektiği görüşündeyim."],
+  ["rep","Da stimme ich dir völlig zu.","Sana tamamen katılıyorum."],
+  ["rep","Das sehe ich anders.","Ben farklı görüyorum."],
+  ["say","Kibar karşı çıkmak: önce haklı yanı kabul et, sonra allerdings / aber.","Du hast nicht ganz Unrecht, aber …"],
+  ["rep","Du hast nicht ganz Unrecht, aber man muss auch bedenken, dass …","Tamamen haksız değilsin ama şunu da düşünmek lazım: …"],
+  ["say","Şimdi tartışalım. Ben bir fikir söyleyeceğim, sen cevap ver."],
+  ["ask","Ich finde, dass Kinder keine Hausaufgaben bekommen sollten.","Bence çocuklara ödev verilmemeli.","Da stimme ich zu, weil … / Das sehe ich anders, weil …",["weil","zu","anders","aber"]],
+  ["ask","Autos sollten in der Innenstadt verboten werden. Was meinst du?","Şehir merkezinde arabalar yasaklanmalı. Ne düşünüyorsun?","Meiner Meinung nach … Einerseits …, andererseits … Allerdings …",["meiner","ansicht","allerdings","aber"]],
+  ["say","Son görev: „Sosyal medya faydalı mı zararlı mı?“ Görüşünü giriş, iki argüman, karşı argüman ve özetle anlat. En az 6 cümle."],
+  ["ask","Ist Social Media gut oder schlecht? Diskutiere!","Sosyal medya iyi mi kötü mü? Tartış!","Ich bin der Ansicht, dass … Ein wichtiges Argument ist … Dazu kommt … Allerdings … Zusammenfassend …",["ansicht","argument","allerdings","zusammenfassend"],true],
+  ["say","Überzeugend! Ders 33 bitti. Bis morgen!"]
+ ],
+ L34:[
+  ["say","Hallo! Ders 34, B2'nin son dersi: sunum ve iş hayatı. Önce Ders 33'ü tekrar edelim."],
+  ["ask","Sollte man im Büro Homeoffice machen dürfen?","İş yerinde ev ofise izin verilmeli mi?","Ich bin der Ansicht, dass … Allerdings …",["ansicht","meinung","allerdings","dass"]],
+  ["build","Ben farklı görüyorum.",["Das sehe ich anders","Ich sehe das anders"]],
+  ["say","Sunumun yapısı: giriş, plan, ana kısım, kendi deneyimin, sonuç, teşekkür.","In meiner Präsentation geht es um …"],
+  ["rep","In meiner Präsentation geht es um das Thema Arbeit.","Sunumum iş konusu hakkında."],
+  ["rep","Zunächst möchte ich die Situation in Deutschland beschreiben.","Önce Almanya'daki durumu anlatmak istiyorum."],
+  ["rep","Wie Sie auf der Grafik sehen, ist die Zahl um zehn Prozent gestiegen.","Grafikte gördüğünüz gibi sayı yüzde on arttı."],
+  ["build","Anavatanımda aile çok önemli.",["In meinem Heimatland ist die Familie sehr wichtig","In meinem Heimatland ist es so, dass die Familie sehr wichtig ist"]],
+  ["rep","Abschließend möchte ich sagen, dass beide Modelle Vorteile haben.","Son olarak iki modelin de avantajları olduğunu söylemek istiyorum."],
+  ["rep","Vielen Dank für Ihre Aufmerksamkeit.","İlginiz için teşekkür ederim."],
+  ["say","Toplantıda: Ich schlage vor, dass … / Ich kümmere mich darum.","Ich schlage vor, dass wir das bis Freitag klären."],
+  ["ask","Wer kümmert sich um die Präsentation für den Kunden?","Müşteri sunumuyla kim ilgilenecek?","Ich kümmere mich darum. / Ich schlage vor, dass …",["kuemmere","schlage"]],
+  ["say","Son görev, B2'nin büyük finali: „Almanya'da ve anavatanımda çalışma hayatı“ hakkında kısa bir sunum yap. Giriş, karşılaştırma, kendi deneyimin ve sonuç olsun. En az 8 cümle."],
+  ["ask","Halte deine Präsentation!","Sunumunu yap!","In meiner Präsentation geht es um … Zunächst … Im Vergleich zu … In meinem Heimatland … Abschließend … Vielen Dank für Ihre Aufmerksamkeit.",["praesentation","zunaechst","abschliessend","aufmerksamkeit"],true],
+  ["say","Herzlichen Glückwunsch! Bütün dersleri bitirdin: A1'den B2'ye! Şimdi son sınavı geç ve B2 sertifikanı al. Ich bin sehr stolz auf dich!"]
  ]
 
 };
