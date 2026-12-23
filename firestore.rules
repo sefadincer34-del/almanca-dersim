@@ -9,34 +9,60 @@ service cloud.firestore {
     function isStudent() {
       return signedIn() && exists(/databases/$(database)/documents/students/$(request.auth.uid));
     }
+    function okText(d) {
+      return d.text is string && d.text.size() > 0 && d.text.size() <= 1000
+        && d.name is string && d.name.size() <= 40 && d.at is string;
+    }
+    // Öğretmen kimliği: bir kez oluşturulur
     match /meta/teacher {
       allow read: if true;
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['uid']);
       allow update, delete: if false;
     }
+    // Öğrenci kaydı ve ilerlemesi
     match /students/{uid} {
       allow read: if teacher() || (signedIn() && request.auth.uid == uid);
       allow create: if teacher();
       allow update, delete: if teacher() || (signedIn() && request.auth.uid == uid);
     }
+    // Sınıf listesi: sadece adlar (e-posta yok)
+    match /dir/{uid} {
+      allow read: if teacher() || isStudent();
+      allow write: if teacher();
+      allow delete: if teacher() || (signedIn() && request.auth.uid == uid);
+    }
+    // Öğretmen ile öğrenci arasındaki mesajlar
     match /chats/{uid} {
       allow read, write: if teacher() || (signedIn() && request.auth.uid == uid && isStudent());
     }
+    // Sınıf sohbeti: herkes okur, gönderen kendi adına yazar, sadece öğretmen siler
     match /room/{id} {
       allow read: if teacher() || isStudent();
       allow create: if (teacher() || isStudent())
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'at'])
-        && request.resource.data.text is string && request.resource.data.text.size() <= 1000
-        && request.resource.data.name is string && request.resource.data.name.size() <= 40;
-      allow delete: if teacher() || (signedIn() && resource.data.uid == request.auth.uid);
+        && okText(request.resource.data);
       allow update: if false;
+      allow delete: if teacher();
     }
+    // Öğrenciden öğrenciye mesajlar: taraflar ve öğretmen okur, sadece öğretmen siler
+    match /dm/{id} {
+      allow read: if teacher() || (signedIn() && (resource.data.uid == request.auth.uid || resource.data.to == request.auth.uid));
+      allow create: if isStudent()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.to is string && request.resource.data.to != request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'to', 'toName', 'text', 'at'])
+        && okText(request.resource.data);
+      allow update: if false;
+      allow delete: if teacher();
+    }
+    // Ödevler
     match /submissions/{id} {
       allow create: if teacher() || isStudent();
       allow read, update, delete: if teacher();
     }
+    // Öğretmene özel
     match /progress/{id} { allow read, write: if teacher(); }
     match /groups/{id} { allow read, write: if teacher(); }
     match /removed/{id} { allow read, write: if teacher(); }

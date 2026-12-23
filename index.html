@@ -183,7 +183,7 @@ textarea{min-height:130px;resize:vertical}
 .gcta .go{margin-left:auto;width:42px;height:42px;border-radius:50%;background:#111;color:var(--gold);display:grid;place-items:center;flex:none}
 #gate{position:fixed;inset:0;z-index:100;background:var(--band);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 #gate[hidden]{display:none}
-.brow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}.bhead{font-size:14px;margin-bottom:2px}.bde{font-weight:600;font-size:17px}.bact{display:flex;gap:6px;align-items:center}.rdots{display:inline-flex;gap:4px}.rdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.rdots i.on{background:var(--ok,#2a9d5c)}
+.brow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}.bhead{font-size:14px;margin-bottom:2px}.bde{font-weight:600;font-size:17px}.bact{display:flex;gap:6px;align-items:center}.rdots{display:inline-flex;gap:4px}.rdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.rdots i.on{background:var(--ok,#2a9d5c)}.lsl{padding:6px 8px;border-radius:8px;margin:2px 0}.lsl.on{background:var(--gold);color:#111}
 .gbox{width:100%;max-width:440px;background:var(--card);color:var(--ink);border-radius:24px;padding:24px}
 .gbox h2{margin:6px 0 8px}.gbox label.f{display:block;font-weight:600;margin:14px 0 6px}
 .gbox .logo2{width:54px;height:54px;border-radius:14px;background:linear-gradient(#000 0 33%,#dd0000 33% 66%,#ffcc00 66%)}
@@ -301,9 +301,9 @@ textarea{min-height:130px;resize:vertical}
 window.PRIVACY_HTML=`<h3 style="margin-top:0">Gizlilik: hangi bilgiler saklanıyor?</h3>
 <p><b>Kim:</b> Bu uygulamayı öğretmenin işletir. Bilgiler Google Firebase'de, Frankfurt'taki sunucularda saklanır. Reklam yok, bilgiler kimseye satılmaz veya verilmez.</p>
 <p><b>Neler saklanır:</b> Adın ve e-posta adresin (öğretmenin seni kaydederken girer). Ders ilerlemen, alıştırma ve sınav cevapların, hataların, puanların, ödevlerin. Öğretmeninle mesajların ve sınıf sohbetine yazdıkların.</p>
-<p><b>Kim görür:</b> Öğretmenin bütün çalışmalarını, mesajlarını ve <b>sınıf sohbetindeki tüm yazışmaları</b> görebilir. Diğer öğrenciler sadece sınıf sohbetinde adını ve yazdıklarını görür. E-posta adresin başka öğrencilere gösterilmez. Şifren kimseye görünmez, öğretmenin de göremez.</p>
+<p><b>Kim görür:</b> Öğretmenin bütün çalışmalarını, mesajlarını, <b>sınıf sohbetini ve öğrenciler arasındaki birebir yazışmaların tamamını</b> görebilir. Diğer öğrenciler sadece adını ve onlara ya da sınıfa yazdıklarını görür. E-posta adresin başka öğrencilere gösterilmez. Şifren kimseye görünmez, öğretmenin de göremez.</p>
 <p><b>Neden:</b> Sana ders vermek, ilerlemeni takip etmek ve sınıf içi iletişim için.</p>
-<p><b>Silme:</b> İstediğin zaman uygulamanın Ana sayfasındaki <b>Gizlilik ve hesabım</b> bölümünden hesabını ve bütün verilerini kendin silebilirsin. Ya da öğretmenine yazarak silinmesini isteyebilirsin. Öğretmenin seni kurstan çıkardığında çalışmaların ve mesajların silinir.</p>`;
+<p><b>Silme:</b> Ana sayfadaki <b>Gizlilik ve hesabım</b> bölümünden hesabını, kaydını, çalışmalarını ve öğretmeninle olan mesajlarını kendin silebilirsin. Gönderilen mesajları öğrenciler silemez. Sınıf sohbetine ve arkadaşlarına yazdığın mesajlar öğretmeninin takibi için kalır, silinmelerini öğretmeninden isteyebilirsin. Öğretmenin seni kurstan çıkardığında bütün verilerin, sohbet mesajların da silinir.</p>`;
 const FIREBASE_CONFIG = /*CONFIG*/{apiKey:"AIzaSyDwRyifU7a_WLn8ZLSA4FTQCYIU7yPIEFw",authDomain:"almanca-dersim.firebaseapp.com",projectId:"almanca-dersim",storageBucket:"almanca-dersim.firebasestorage.app",messagingSenderId:"99296694194",appId:"1:99296694194:web:d40f62e61fb37ddfc9deab"}/*END*/;
 (function(){
 const FB="https://www.gstatic.com/firebasejs/10.12.2/";
@@ -399,6 +399,7 @@ async function addStudent(name,email,group){
   catch(e){if((e.code||"").includes("email-already")){throw new Error("Bu e-posta ile zaten bir hesap var. Daha önce sildiğin bir öğrenciyse, ona 'Şifremi unuttum' ile giriş yapmasını söyle ve listeden 'Yeniden ekle'yi kullan.");}throw new Error(trErr(e));}
   const now=new Date().toISOString();
   await fb.f.setDoc(fb.f.doc(fs,"students/"+uid),enc({name,email,registeredAt:now,updated:now,lessons:{},log:{},xp:{},srs:{},days:[]}));
+  try{await fb.f.setDoc(fb.f.doc(fs,"dir/"+uid),{name:String(name).slice(0,40)});}catch(e){}
   try{fb.u.useDeviceLanguage(sa);await fb.u.sendPasswordResetEmail(sa,email);}catch(e){}
   try{await fb.u.signOut(sa);}catch(e){}
   return uid;
@@ -423,16 +424,33 @@ const room={
   async del(id){await fb.f.deleteDoc(fb.f.doc(fs,"room/"+id));},
   async delUser(uid){const q=await fb.f.getDocs(fb.f.query(fb.f.collection(fs,"room"),fb.f.where("uid","==",uid)));for(const d of q.docs){try{await fb.f.deleteDoc(d.ref);}catch(e){}}}
 };
+/* Öğrenciden öğrenciye mesajlar (öğretmen hepsini okur) */
+const dm={
+  listen(cb){const me=user.uid;const by={};const emit=()=>{const all=Object.values(by).reduce((a,m)=>Object.assign(a,m),{});cb(Object.values(all).sort((a,b)=>String(a.at).localeCompare(String(b.at))));};
+    const sub=(key,q)=>fb.f.onSnapshot(q,qs=>{by[key]={};qs.docs.forEach(d=>by[key][d.id]=Object.assign({id:d.id},d.data()));emit();},()=>{});
+    const c=fb.f.collection(fs,"dm");
+    if(isT)return [sub("all",fb.f.query(c,fb.f.orderBy("at","desc"),fb.f.limit(1000)))];
+    return [sub("out",fb.f.query(c,fb.f.where("uid","==",me))),sub("in",fb.f.query(c,fb.f.where("to","==",me)))];},
+  async send(to,toName,text,name){await fb.f.addDoc(fb.f.collection(fs,"dm"),{uid:user.uid,name:String(name||user.displayName||"Öğrenci").slice(0,40),to,toName:String(toName||"").slice(0,40),text:String(text).slice(0,1000),at:new Date().toISOString()});},
+  async del(id){await fb.f.deleteDoc(fb.f.doc(fs,"dm/"+id));},
+  async delUser(uid){for(const f of ["uid","to"]){const q=await fb.f.getDocs(fb.f.query(fb.f.collection(fs,"dm"),fb.f.where(f,"==",uid)));for(const d of q.docs){try{await fb.f.deleteDoc(d.ref);}catch(e){}}}}
+};
+/* Sınıf listesi: sadece ad (e-posta yok) */
+const dir={
+  async list(){const q=await fb.f.getDocs(fb.f.collection(fs,"dir"));return q.docs.map(d=>({id:d.id,name:d.data().name||"Öğrenci"}));},
+  async set(uid,name){await fb.f.setDoc(fb.f.doc(fs,"dir/"+uid),{name:String(name||"Öğrenci").slice(0,40)});},
+  async del(uid){await fb.f.deleteDoc(fb.f.doc(fs,"dir/"+uid));}
+};
 async function deleteAccount(){
   const uid=user.uid;
-  try{const q=await fb.f.getDocs(fb.f.query(fb.f.collection(fs,"room"),fb.f.where("uid","==",uid)));for(const d of q.docs){try{await fb.f.deleteDoc(d.ref);}catch(e){}}}catch(e){}
   try{await fb.f.deleteDoc(fb.f.doc(fs,"chats/"+uid));}catch(e){}
+  try{await fb.f.deleteDoc(fb.f.doc(fs,"dir/"+uid));}catch(e){}
   await fb.f.deleteDoc(fb.f.doc(fs,"students/"+uid));
   try{await user.delete();}catch(e){}
   try{localStorage.removeItem("almanca_v2");localStorage.removeItem("almanca_name");}catch(e){}
   try{await fb.u.signOut(auth);}catch(e){}
 }
-window.APP={addStudent,resendLink,logout,room,deleteAccount,isTeacher:()=>isT,uid:()=>user&&user.uid};
+window.APP={addStudent,resendLink,logout,room,dm,dir,deleteAccount,isTeacher:()=>isT,uid:()=>user&&user.uid};
 window.claude={use:async k=>{
   if(k==="dictation"){const d=makeDict();if(!d)throw new Error("no");return d;}
   if(k==="db"){await init();return db;}
@@ -1249,6 +1267,7 @@ function renderHome(){
   if(!NAME){$("#nmOk").onclick=()=>{const v=$("#nmIn").value.trim().replace(/[<>"]/g,"").slice(0,30);if(!v)return toast("Adını yaz.");setName(v,true);};$("#nmIn").onkeydown=e=>{if(e.key==="Enter")$("#nmOk").click();};}
   if($("#gGo"))$("#gGo").onclick=()=>gStart(false);
   if(isOwner){const tp=document.createElement("div");tp.id="tpanel";$("#t-ana").appendChild(tp);renderTeacher();}
+  if(window.APP&&db)renderCert();
   if(window.APP&&db){const lo=document.createElement("div");lo.className="row";lo.style.cssText="justify-content:center;margin:18px 0 8px";lo.innerHTML='<button class="btn" id="pvB">Gizlilik ve hesabım</button><button class="btn" id="logoutB">Çıkış yap</button>';lo.style.gap="8px";$("#t-ana").appendChild(lo);$("#logoutB").onclick=()=>APP.logout();$("#pvB").onclick=showPrivacy;}
   $("#ctaGo").onclick=()=>{if(d)startReview();else if(f)startNew();else go("konus");};
   $("#t-ana").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{if(b.dataset.go==="guide")return gStart(false);go(b.dataset.go);if(b.dataset.seg)seg(b.dataset.seg);});
@@ -1271,7 +1290,7 @@ function renderLesson(){
   $("#dKonu").querySelectorAll(".say").forEach(td=>{td.title="Dinle";td.onclick=()=>speak(td.textContent);});
   if(L.review){$("#revGrid").onclick=e=>{const b=e.target.closest(".flip");if(!b)return;b.classList.toggle("f");if(b.classList.contains("f"))speak(L.review[+b.dataset.r][1]);};
     $("#revDone").onclick=()=>{if(!P().revDone){P().revDone=true;addXP(5);}$("#revDone").textContent="Tekrar tamam ✓";};}
-  renderBank();QZ=null;renderQuiz();
+  renderBank();renderListen();QZ=null;renderQuiz();
   if(window.APP&&db&&!isOwner){const ac=document.createElement("div");ac.className="card";ac.innerHTML=`<b>🙋 Anlamadığın bir yer mi var?</b><p class="mut" style="margin:4px 0 8px">Sınıf arkadaşlarına ve öğretmenine sor, birbirinize yardım edin.</p><button class="btn dark" id="askC">Sınıf sohbetinde sor</button>`;$("#dKonu").appendChild(ac);$("#askC").onclick=askClass;}
   const rc=document.createElement("div");rc.className="card";rc.innerHTML=`<h3 style="margin-top:0">Bu dersi baştan yap</h3><p class="mut" style="margin-top:0">Alıştırma cevapların, konuşma puanların, sohbetin, ödev metinlerin ve hoca modundaki ilerlemen silinir. XP'n ve serin kalır.</p>
    <label class="check" style="margin-bottom:12px"><input type="checkbox" id="rsWords"><span>Bu dersin kelimelerini de ezber kutularından sil (kelimeler en baştan sorulur)</span></label>
@@ -1526,6 +1545,80 @@ function renderQuiz(){
     const ok=q.a.some(a=>norm(a)===norm(v));QZ.answered=true;if(ok)QZ.ok++;else QZ.bad.push(`${q.q} → doğrusu: ${q.a[0]}`);
     r.className="res show "+(ok?"ok":"bad");r.textContent=ok?"Doğru!":"Yanlış. Doğrusu: "+q.a[0];
     $("#qzBtn").textContent=QZ.i+1<QZ.qs.length?"Sonraki soru":"Sonucu gör";};
+}
+
+/* ================= DİNLEME-ANLAMA: kısa günlük konuşmalar + sorular ================= */
+const LISTEN={
+ L01:{title:"Kursta ilk gün",lines:[["A","Hallo! Ich bin Maria. Wie heißt du?"],["B","Hallo Maria! Ich heiße Murat."],["A","Woher kommst du, Murat?"],["B","Ich komme aus der Türkei. Und du?"],["A","Ich komme aus Spanien. Ich wohne jetzt in Köln."],["B","Ich wohne auch in Köln! Freut mich!"]],
+  qs:[["Murat nereli?",["Türkiye","İspanya","Almanya"],0],["Maria nerede oturuyor?",["Berlin","Köln","Madrid"],1],["Murat da nerede oturuyor?",["Köln'de","İstanbul'da","Bilinmiyor"],0]]},
+ L02:{title:"Parkta sohbet",lines:[["A","Ist das dein Sohn?"],["B","Ja, das ist Emre. Er ist sieben Jahre alt."],["A","Hast du noch Kinder?"],["B","Ja, ich habe auch eine Tochter. Sie ist zwölf."],["A","Ich habe keine Kinder, aber zwei Katzen!"],["B","Haha, Katzen sind auch Familie!"]],
+  qs:[["Emre kaç yaşında?",["Yedi","On iki","On yedi"],0],["Kızı kaç yaşında?",["Yedi","On","On iki"],2],["Diğer kişinin nesi var?",["İki çocuğu","İki kedisi","Bir köpeği"],1]]},
+ L03:{title:"Yeni iş arkadaşı",lines:[["A","Was bist du von Beruf?"],["B","Ich bin Elektriker. Ich arbeite bei Bosch."],["A","Und was machst du gern in der Freizeit?"],["B","Ich spiele gern Tischtennis und ich koche gern."],["A","Ich koche nicht gern, aber ich esse gern!"],["B","Dann komm am Samstag zum Essen!"]],
+  qs:[["B'nin mesleği ne?",["Öğretmen","Elektrikçi","Şoför"],1],["B boş zamanında ne yapmayı sever?",["Masa tenisi ve yemek yapmak","Futbol ve okumak","Yüzmek"],0],["Cumartesi ne olacak?",["Birlikte çalışacaklar","Yemeğe davet var","Maç izleyecekler"],1]]},
+ L04:{title:"Fırında",lines:[["A","Guten Morgen! Was möchten Sie?"],["B","Guten Morgen! Vier Brötchen und ein Brot, bitte."],["A","Noch etwas?"],["B","Ja, einen Kaffee zum Mitnehmen."],["A","Das macht sechs Euro achtzig."],["B","Hier, bitte. Mit Karte."]],
+  qs:[["Kaç tane küçük ekmek istiyor?",["İki","Dört","Altı"],1],["Kahveyi nasıl istiyor?",["Burada içecek","Paket (götürmek için)","Sütlü"],1],["Toplam ne kadar?",["4,80 €","6,80 €","8,60 €"],1]]},
+ L05:{title:"Telefonda buluşma",lines:[["A","Hast du am Mittwoch Zeit?"],["B","Am Mittwoch arbeite ich bis sechs. Am Donnerstag habe ich frei."],["A","Gut, dann am Donnerstag. Um wie viel Uhr?"],["B","Um halb elf? Ich stehe am Donnerstag spät auf."],["A","Okay, um halb elf im Café. Bis Donnerstag!"]],
+  qs:[["Çarşamba neden olmuyor?",["Altıya kadar çalışıyor","Hasta","Tatilde"],0],["Hangi gün buluşuyorlar?",["Çarşamba","Perşembe","Cuma"],1],["Saat kaçta?",["11:30","10:30","9:30"],1]]},
+ L06:{title:"Yol sormak",lines:[["A","Entschuldigung, gibt es hier eine Apotheke?"],["B","Ja, gehen Sie geradeaus bis zur Bank."],["B","Dann links. Die Apotheke ist neben dem Supermarkt."],["A","Ist das weit?"],["B","Nein, nur fünf Minuten zu Fuß."],["A","Vielen Dank!"]],
+  qs:[["Ne arıyor?",["Banka","Eczane","Süpermarket"],1],["Bankadan sonra hangi yöne?",["Sağa","Sola","Düz"],1],["Eczane neyin yanında?",["Süpermarketin","İstasyonun","Fırının"],0]]},
+ L07:{title:"Doktordan randevu",lines:[["A","Praxis Dr. Lang, guten Tag."],["B","Guten Tag, hier ist Ayşe Kaya. Mein Sohn hat Fieber und Bauchschmerzen."],["A","Können Sie heute um elf Uhr kommen?"],["B","Um elf kann ich leider nicht, ich muss arbeiten. Geht es um zwei?"],["A","Ja, um vierzehn Uhr geht es."],["B","Super, vielen Dank!"]],
+  qs:[["Kim hasta?",["Ayşe","Oğlu","Kızı"],1],["Saat on bir neden olmuyor?",["Çalışması gerekiyor","Arabası yok","Okulda"],0],["Randevu saat kaçta?",["11:00","12:00","14:00"],2]]},
+ L08:{title:"Hafta sonu nasıldı?",lines:[["A","Was hast du am Wochenende gemacht?"],["B","Am Samstag habe ich mit meiner Familie gegrillt."],["B","Am Sonntag sind wir nach Bonn gefahren."],["A","Schön! Was habt ihr in Bonn gemacht?"],["B","Wir haben das Museum besucht und Eis gegessen."],["A","Ich habe nur geschlafen und ferngesehen!"]],
+  qs:[["Cumartesi ne yaptı?",["Mangal yaptı","Çalıştı","Uyudu"],0],["Pazar günü nereye gittiler?",["Köln'e","Bonn'a","Berlin'e"],1],["Diğer kişi hafta sonu ne yaptı?",["Müzeye gitti","Uyudu ve televizyon izledi","Dondurma yedi"],1]]}
+};
+let lsPlaying=false;
+function playLines(lines,slow){
+  if(!("speechSynthesis" in window)){toast("Bu cihaz sesli okumayı desteklemiyor.");return;}
+  speechSynthesis.cancel();lsPlaying=true;const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith("de"));
+  lines.forEach(([who,t],k)=>{const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=slow?0.7:0.9;
+    if(vs.length>1)u.voice=vs[who==="A"?0:1];else{if(vs[0])u.voice=vs[0];u.pitch=who==="A"?1.15:0.85;}
+    u.onstart=()=>{document.querySelectorAll("#lsT .lsl").forEach((el,j)=>el.classList.toggle("on",j===k));};
+    if(k===lines.length-1)u.onend=()=>{lsPlaying=false;document.querySelectorAll("#lsT .lsl").forEach(el=>el.classList.remove("on"));};
+    speechSynthesis.speak(u);});
+}
+function renderListen(){
+  const D=LISTEN[L.id];if(!D)return;const p=P(),done=p.listen;
+  const c=document.createElement("div");c.className="card";c.id="listen";
+  c.innerHTML=`<div class="sec"><h3 style="margin:0">🎧 Dinle ve anla: ${esc(D.title)}</h3>${done!=null?`<span class="tag">${done}/${D.qs.length}</span>`:""}</div>
+   <p class="mut" style="margin-top:4px">Önce metne bakmadan dinle, sonra soruları cevapla. Gerekirse tekrar ya da yavaş dinle.</p>
+   <div class="row"><button class="btn red" id="lsPlay">▶ Dinle</button><button class="btn" id="lsSlow">🐢 Yavaş</button><button class="btn" id="lsShow">Metni göster</button></div>
+   <div id="lsT" hidden style="margin-top:10px">${D.lines.map(([w,t])=>`<div class="lsl"><b>${w==="A"?"👤 A":"👤 B"}:</b> ${esc(t)}</div>`).join("")}</div>
+   <div id="lsQ" style="margin-top:12px">${D.qs.map(([q,o],k)=>`<div style="margin:10px 0"><b>${k+1}. ${esc(q)}</b>${o.map((x,j)=>`<label class="check" style="margin:4px 0"><input type="radio" name="ls${k}" value="${j}"><span>${esc(x)}</span></label>`).join("")}</div>`).join("")}
+   <button class="btn dark" id="lsChk">Cevapları kontrol et</button><div class="res" id="lsRes"></div></div>`;
+  $("#dKonu").appendChild(c);
+  $("#lsPlay").onclick=()=>playLines(D.lines,false);$("#lsSlow").onclick=()=>playLines(D.lines,true);
+  $("#lsShow").onclick=()=>{const t=$("#lsT");t.hidden=!t.hidden;$("#lsShow").textContent=t.hidden?"Metni göster":"Metni gizle";};
+  $("#lsChk").onclick=()=>{let ok=0,miss=0;D.qs.forEach(([q,o,a],k)=>{const r=c.querySelector(`input[name=ls${k}]:checked`);if(!r){miss++;return;}const good=+r.value===a;if(good)ok++;
+      r.closest(".check").style.color=good?"var(--ok,#2a9d5c)":"var(--red)";});
+    const res=$("#lsRes");if(miss){res.className="res show mid";res.textContent="Bütün soruları cevapla.";return;}
+    res.className="res show "+(ok===D.qs.length?"ok":"bad");res.textContent=ok===D.qs.length?`Harika! ${ok}/${D.qs.length} doğru.`:`${ok}/${D.qs.length} doğru. Metni açıp tekrar dinle ve yeniden dene.`;
+    if(P().listen==null||ok>P().listen){P().listen=ok;if(ok===D.qs.length)addXP(3);}logEv("Dinleme",ok===D.qs.length,`${D.title}: ${ok}/${D.qs.length}`);save();};
+}
+/* ================= SEVİYE SERTİFİKASI ================= */
+function levelStatus(){const lv={};LESSONS.forEach((l,i)=>{(lv[l.level]=lv[l.level]||{all:0,ok:0,last:i}).all++;if(quizOk(i))lv[l.level].ok++;lv[l.level].last=i;});return lv;}
+function renderCert(){
+  const box=$("#t-ana");if(!box||!db)return;let c=$("#certCard");if(c)c.remove();
+  const lv=levelStatus(),have=Object.entries(lv).filter(([k,v])=>v.ok===v.all&&v.all>0);
+  const next=Object.entries(lv).find(([k,v])=>v.ok<v.all);
+  c=document.createElement("div");c.className="card";c.id="certCard";
+  c.innerHTML=`<div class="sec"><h3 style="margin:0">🏅 Seviye sertifikaları</h3></div>
+   ${have.length?`<div class="row" style="gap:8px">${have.map(([k])=>`<button class="btn red" data-cert="${k}">${k} sertifikanı aç</button>`).join("")}</div>`:""}
+   ${next?`<p class="mut" style="margin:8px 0 0">${next[0]} sertifikası için ${next[0]} derslerinin sınavlarını %${PASS} ile geç: <b>${next[1].ok}/${next[1].all}</b> tamam.</p>`:`<p class="mut">Bütün seviyeleri bitirdin!</p>`}`;
+  const anchor=$("#tpanel")||box.lastElementChild;box.insertBefore(c,$("#tpanel")||null);
+  c.querySelectorAll("[data-cert]").forEach(b=>b.onclick=()=>openCert(b.dataset.cert));
+}
+function openCert(level){
+  const name=state.name||NAME||"Öğrenci",d=new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+  const ls=LESSONS.filter(l=>l.level===level).map(l=>esc(l.title.split(": ")[1]||l.title)).join(" · ");
+  const html=`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>${level} Sertifikası - ${esc(name)}</title><meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>@page{size:A4 landscape;margin:0}body{margin:0;font-family:Georgia,serif;background:#eee}.c{box-sizing:border-box;width:297mm;max-width:100%;aspect-ratio:297/210;margin:0 auto;background:#fffdf6;border:14px solid #111;outline:6px solid #d00;outline-offset:-26px;padding:6% 8%;text-align:center;display:flex;flex-direction:column;justify-content:center}
+  .f{height:10px;background:linear-gradient(90deg,#000 33%,#d00 33% 66%,#fc0 66%);width:40%;margin:0 auto 18px}h1{font-size:44px;margin:0;letter-spacing:2px}h2{font-size:22px;font-weight:normal;margin:6px 0 26px}.n{font-size:40px;font-style:italic;border-bottom:2px solid #111;display:inline-block;padding:0 30px 6px;margin:10px 0}
+  p{font-size:18px;line-height:1.5}.s{display:flex;justify-content:space-between;margin-top:30px;font-size:15px}.s div{border-top:1px solid #111;padding-top:6px;min-width:30%}.b{text-align:center;margin:16px}@media print{.b{display:none}body{background:#fff}}</style></head>
+  <body><div class="b"><button onclick="print()" style="font-size:18px;padding:10px 20px">Yazdır / PDF olarak kaydet</button></div><div class="c"><div class="f"></div><h1>SERTİFİKA</h1><h2>Almanca Dersim · Seviye ${level}</h2>
+  <p>Bu belge</p><div class="n">${esc(name)}</div><p>adlı öğrencinin <b>${level}</b> seviyesindeki bütün dersleri tamamlayıp ders sonu sınavlarını başarıyla geçtiğini belgeler.</p><p style="font-size:14px;color:#555">${ls}</p>
+  <div class="s"><div>Tarih: ${d}</div><div>Öğretmen</div></div></div></body></html>`;
+  const w=window.open("","_blank");if(w){w.document.write(html);w.document.close();}else{const b=new Blob([html],{type:"text/html"});location.href=URL.createObjectURL(b);}
+  logEv("Sertifika",true,level+" sertifikası açıldı");
 }
 
 /* ================= EZBER SAYFASI ================= */
@@ -2068,6 +2161,7 @@ let studs=null;
 async function loadStudents(){
   if(!db||!isOwner)return;
   await loadGroups();try{const q=await db.collection("students").get();studs=q.docs.map(d=>({id:d.id,...d.data()}));}catch(e){studs=[];}
+  if(window.APP&&studs.length){try{const have=new Map((await APP.dir.list()).map(x=>[x.id,x.name]));for(const st of studs){if(have.get(st.id)!==(st.name||"Öğrenci"))await APP.dir.set(st.id,st.name||"Öğrenci");}for(const [id] of have){if(!studs.some(x=>x.id===id))await APP.dir.del(id);}}catch(e){}}
   if(cur==="ana")renderTeacher();
 }
 function renderTeacher(){
@@ -2099,8 +2193,8 @@ function startRoom(){if(!window.APP||roomOff)return;roomOff=APP.room.listen(list
   roomMsgs=list;const fresh=!roomFirst&&list.some(m=>m.uid!==me&&m.at>prevLast);roomFirst=false;
   if(fresh&&!(cur==="mesaj"&&(openChat==="__room"||msgView==="room")))chime();
   if(cur==="mesaj"&&(openChat==="__room"||msgView==="room")){roomMarkSeen();renderMsg();}else if(cur==="mesaj")renderMsg();badge();});}
-function msgSeg(){const u=roomUnread();return `<div class="row" style="gap:6px;margin-bottom:10px"><button class="btn ${msgView==="t"?"dark":""}" data-mv="t" style="flex:1">👩‍🏫 Öğretmenim</button><button class="btn ${msgView==="room"?"dark":""}" data-mv="room" style="flex:1">👥 Sınıf sohbeti${u?` <span class="nbadge" style="position:static">${u}</span>`:""}</button></div>`;}
-function bindSeg(){document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{msgView=b.dataset.mv;renderMsg();});}
+function msgSeg(){const u=roomUnread();return `<div class="row" style="gap:6px;margin-bottom:10px"><button class="btn ${msgView==="t"?"dark":""}" data-mv="t" style="flex:1">👩‍🏫 Öğretmen</button><button class="btn ${msgView==="room"?"dark":""}" data-mv="room" style="flex:1">👥 Sınıf${u?` <span class="nbadge" style="position:static">${u}</span>`:""}</button><button class="btn ${msgView==="dm"?"dark":""}" data-mv="dm" style="flex:1">💬 Arkadaşlar${dmUnreadAll()?` <span class="nbadge" style="position:static">${dmUnreadAll()}</span>`:""}</button></div>`;}
+function bindSeg(){document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{msgView=b.dataset.mv;dmWith=null;renderMsg();});}
 function renderRoom(box,notif){
   roomMarkSeen();badge();const me=APP.uid();
   box.innerHTML=notif+(isOwner?"":msgSeg())+`<div class="card"><div class="row" style="margin-bottom:6px">${isOwner?`<button class="btn" id="mBack" style="min-height:40px;padding:6px 12px">‹ Geri</button>`:""}<b style="font-size:18px">👥 Sınıf sohbeti</b></div>
@@ -2117,9 +2211,54 @@ function renderRoom(box,notif){
 }
 let roomDraft="";
 function askClass(){roomDraft=L.title.split(":")[0]+": ";msgView="room";go("mesaj");setTimeout(()=>{const i=$("#rIn");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},150);}
+
+/* ================= ÖĞRENCİDEN ÖĞRENCİYE MESAJ (öğretmen hepsini okur) ================= */
+let dmMsgs=[],mates=[],dmWith=null,dmPair=null,dmFirst=true,dmOff=null;
+const dmKey=peer=>"almanca_dm_seen_"+(APP.uid()||"")+"_"+peer;
+function dmUnread(peer){if(!window.APP||isOwner)return 0;const me=APP.uid();let s="";try{s=localStorage.getItem(dmKey(peer))||"";}catch(e){}return dmMsgs.filter(m=>m.uid===peer&&m.to===me&&m.at>s).length;}
+function dmUnreadAll(){if(!window.APP||isOwner)return 0;return [...new Set(dmMsgs.map(m=>m.uid))].reduce((a,u)=>a+dmUnread(u),0);}
+function dmMark(peer){const me=APP.uid();const l=dmMsgs.filter(m=>m.uid===peer&&m.to===me).slice(-1)[0];if(l)try{localStorage.setItem(dmKey(peer),l.at);}catch(e){}}
+async function loadMates(){try{mates=(await APP.dir.list()).filter(x=>x.id!==APP.uid());}catch(e){mates=[];}}
+function startDm(){if(!window.APP||dmOff)return;loadMates().then(()=>{if(cur==="mesaj")renderMsg();});
+  dmOff=APP.dm.listen(list=>{const me=APP.uid();const prev=new Set(dmMsgs.map(m=>m.id));dmMsgs=list;
+    const fresh=!dmFirst&&list.some(m=>!prev.has(m.id)&&m.to===me);dmFirst=false;
+    const viewing=cur==="mesaj"&&msgView==="dm"&&dmWith;
+    if(fresh){if(!(viewing&&list.slice(-1)[0].uid===dmWith))chime();}
+    if(viewing)dmMark(dmWith);if(cur==="mesaj")renderMsg();badge();});}
+function renderDm(box,notif){
+  const me=APP.uid();
+  if(!dmWith){const rows=mates.map(m=>{const th=dmMsgs.filter(x=>(x.uid===m.id&&x.to===me)||(x.uid===me&&x.to===m.id));return {...m,last:th.slice(-1)[0],u:dmUnread(m.id)};})
+      .sort((a,b)=>(b.u-a.u)||String((b.last||{}).at||"").localeCompare(String((a.last||{}).at||""))||a.name.localeCompare(b.name));
+    box.innerHTML=notif+msgSeg()+`<div class="card"><b style="font-size:18px">💬 Sınıf arkadaşların</b><p class="mut" style="margin:4px 0 8px;font-size:13px">Bir arkadaşına birebir yazabilirsin. <b>Öğretmenin bu yazışmaları da görür.</b></p>
+      ${rows.length?`<div class="mlist">${rows.map(x=>`<button data-dm="${esc(x.id)}"><span class="mav">${esc((x.name[0]||"?").toUpperCase())}</span><span style="flex:1;min-width:0"><b>${esc(x.name)}</b><br><span class="mut" style="font-size:13px">${x.last?esc((x.last.uid===me?"Sen: ":"")+String(x.last.text).slice(0,50)):"Henüz yazışma yok"}</span></span>${x.u?`<span class="nbadge" style="position:static">${x.u}</span>`:""}</button>`).join("")}</div>`:`<p class="mut">Henüz başka öğrenci yok.</p>`}</div>`;
+    bindSeg();box.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{dmWith=b.dataset.dm;dmMark(dmWith);badge();renderMsg();});return;}
+  const mate=mates.find(m=>m.id===dmWith)||{name:"Öğrenci"};const th=dmMsgs.filter(x=>(x.uid===dmWith&&x.to===me)||(x.uid===me&&x.to===dmWith));
+  box.innerHTML=notif+msgSeg()+`<div class="card"><div class="row" style="margin-bottom:6px"><button class="btn" id="mBack" style="min-height:40px;padding:6px 12px">‹ Geri</button><b style="font-size:18px">${esc(mate.name)}</b></div>
+   <p class="mut" style="margin:0 0 8px;font-size:13px">Öğretmenin bu yazışmayı görebilir.</p>
+   <div class="mthread" id="mth">${th.length?th.map(m=>`<div class="mb ${m.uid===me?"me":"them"}">${esc(m.text)}<small>${esc(new Date(m.at).toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"}))}</small></div>`).join(""):`<p class="mut" style="text-align:center">${esc(mate.name)} ile ilk mesajı sen yaz.</p>`}</div>
+   <div class="row" style="margin-top:10px"><input type="text" id="dIn" placeholder="Mesaj yaz…" style="flex:1 1 200px" maxlength="1000"><button class="btn red" id="dSend">Gönder</button></div></div>`;
+  const t=$("#mth");t.scrollTop=t.scrollHeight;bindSeg();
+  $("#mBack").onclick=()=>{dmWith=null;renderMsg();};
+  const send=async()=>{const v=$("#dIn").value.trim();if(!v)return;$("#dSend").disabled=true;try{await APP.dm.send(dmWith,mate.name,v,state.name||NAME);$("#dIn").value="";}catch(e){toast("Gönderilemedi.");}$("#dSend").disabled=false;};
+  $("#dSend").onclick=send;$("#dIn").onkeydown=e=>{if(e.key==="Enter")send();};
+}
+function renderDmAll(box,notif){
+  const pairs={};dmMsgs.forEach(m=>{const k=[m.uid,m.to].sort().join("|");(pairs[k]=pairs[k]||{k,a:m.uid,b:m.to,na:m.name,nb:m.toName,msgs:[]}).msgs.push(m);});
+  const nm=id=>{const st=(studs||[]).find(x=>x.id===id);return st?st.name:null;};
+  if(!dmPair){const list=Object.values(pairs).sort((x,y)=>String(y.msgs.slice(-1)[0].at).localeCompare(String(x.msgs.slice(-1)[0].at)));
+    box.innerHTML=notif+`<div class="card"><div class="row" style="margin-bottom:6px"><button class="btn" id="mBack" style="min-height:40px;padding:6px 12px">‹ Geri</button><b style="font-size:18px">💬 Öğrenciler arası mesajlar</b></div>
+     ${list.length?`<div class="mlist">${list.map(x=>`<button data-pair="${esc(x.k)}"><span style="flex:1;min-width:0"><b>${esc(nm(x.a)||x.na)} ↔ ${esc(nm(x.b)||x.nb)}</b><br><span class="mut" style="font-size:13px">${x.msgs.length} mesaj · ${esc(String(x.msgs.slice(-1)[0].text).slice(0,50))}</span></span></button>`).join("")}</div>`:`<p class="mut">Öğrenciler henüz birbirine yazmadı.</p>`}</div>`;
+    $("#mBack").onclick=()=>{openChat=null;renderMsg();};box.querySelectorAll("[data-pair]").forEach(b=>b.onclick=()=>{dmPair=b.dataset.pair;renderMsg();});return;}
+  const x=pairs[dmPair];if(!x){dmPair=null;return renderDmAll(box,notif);}
+  box.innerHTML=notif+`<div class="card"><div class="row" style="margin-bottom:6px"><button class="btn" id="mBack" style="min-height:40px;padding:6px 12px">‹ Geri</button><b style="font-size:17px">${esc(nm(x.a)||x.na)} ↔ ${esc(nm(x.b)||x.nb)}</b></div>
+   <div class="mthread" id="mth">${x.msgs.map(m=>`<div class="mb ${m.uid===x.a?"them":"me"}"><b style="font-size:13px">${esc(nm(m.uid)||m.name)}</b><br>${esc(m.text)}<small>${esc(new Date(m.at).toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"}))} · <a href="#" data-ddel="${esc(m.id)}" style="color:var(--red)">sil</a></small></div>`).join("")}</div>
+   <p class="mut" style="font-size:13px;margin:8px 0 0">Bu yazışmayı sadece okuyabilirsin. Cevap vermek için öğrenciye kendi mesaj kanalından yaz.</p></div>`;
+  const t=$("#mth");t.scrollTop=t.scrollHeight;$("#mBack").onclick=()=>{dmPair=null;renderMsg();};
+  box.querySelectorAll("[data-ddel]").forEach(a=>a.onclick=async e=>{e.preventDefault();try{await APP.dm.del(a.dataset.ddel);toast("Mesaj silindi.");}catch(z){toast("Silinemedi.");}});
+}
 /* ================= GİZLİLİK ================= */
 function showPrivacy(){let pp=$("#mpop");if(!pp){pp=document.createElement("div");pp.id="mpop";pp.setAttribute("role","alertdialog");document.body.appendChild(pp);}
-  pp.innerHTML=`<div class="pbox" style="max-height:80vh;overflow:auto">${PRIVACY_HTML}${!isOwner&&db?`<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><b>Hesabımı sil</b><p class="mut" style="margin:4px 0 8px;font-size:14px">Kaydın, çalışmaların, öğretmeninle mesajların ve sınıf sohbetindeki mesajların kalıcı olarak silinir. Geri alınamaz.</p><button class="btn" id="pvDel" style="color:var(--red);border-color:var(--red)">Hesabımı ve verilerimi sil</button></div>`:""}<div class="row" style="margin-top:12px"><button class="btn" id="pvX">Kapat</button></div></div>`;
+  pp.innerHTML=`<div class="pbox" style="max-height:80vh;overflow:auto">${PRIVACY_HTML}${!isOwner&&db?`<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><b>Hesabımı sil</b><p class="mut" style="margin:4px 0 8px;font-size:14px">Kaydın, çalışmaların ve öğretmeninle mesajların kalıcı olarak silinir. Sınıfa ve arkadaşlarına yazdığın mesajlar öğretmeninde kalır. Geri alınamaz.</p><button class="btn" id="pvDel" style="color:var(--red);border-color:var(--red)">Hesabımı ve verilerimi sil</button></div>`:""}<div class="row" style="margin-top:12px"><button class="btn" id="pvX">Kapat</button></div></div>`;
   pp.className="on";$("#pvX").onclick=()=>pp.className="";
   if($("#pvDel"))armConfirm($("#pvDel"),"Hesabımı ve verilerimi sil",async()=>{$("#pvDel").disabled=true;try{await APP.deleteAccount();}catch(e){toast("Silinemedi. Tekrar giriş yapıp yeniden dene.");$("#pvDel").disabled=false;return;}location.reload();});}
 
@@ -2144,14 +2283,14 @@ function bindAdmin(box){
     go.disabled=true;m.textContent="Ekleniyor…";
     try{let uid=null;
       try{const r=await db.collection("removed").get();const hit=r.docs.find(d=>(d.data().email||"").toLowerCase()===e);
-        if(hit){uid=hit.id;const now=new Date().toISOString();await db.doc("students/"+uid).set({name:n,email:e,registeredAt:now,updated:now,lessons:{},log:{},xp:{},srs:{},days:[]});await db.doc("removed/"+uid).delete();await APP.resendLink(e);}}catch(x){}
+        if(hit){uid=hit.id;const now=new Date().toISOString();await db.doc("students/"+uid).set({name:n,email:e,registeredAt:now,updated:now,lessons:{},log:{},xp:{},srs:{},days:[]});await db.doc("removed/"+uid).delete();try{await APP.dir.set(uid,n);}catch(x){}await APP.resendLink(e);}}catch(x){}
       if(!uid)uid=await APP.addStudent(n,e,g);
       if(g)await setGroup(uid,g);
       toast(n+" eklendi. Şifre belirleme e-postası gönderildi.",4000);studs=null;renderTeacher();loadStudents();
     }catch(x){go.disabled=false;m.textContent=(x&&x.message)||"Eklenemedi.";}};
   box.querySelectorAll("[data-rl]").forEach(b=>b.onclick=async()=>{if(!b.dataset.rl)return toast("Bu öğrencinin e-postası yok.");try{await APP.resendLink(b.dataset.rl);toast("Bağlantı tekrar gönderildi.");}catch(x){toast("Gönderilemedi.");}});
   box.querySelectorAll("[data-rm]").forEach(b=>armConfirm(b,"Kurstan çıkar",async()=>{const id=b.dataset.rm,st=(studs||[]).find(x=>x.id===id)||{};
-    try{await db.doc("removed/"+id).set({email:st.email||"",name:st.name||"",at:new Date().toISOString()});await db.doc("students/"+id).delete();try{await db.doc("chats/"+id).delete();}catch(x){}try{await APP.room.delUser(id);}catch(x){}if(groups[id])await setGroup(id,"");
+    try{await db.doc("removed/"+id).set({email:st.email||"",name:st.name||"",at:new Date().toISOString()});await db.doc("students/"+id).delete();try{await db.doc("chats/"+id).delete();}catch(x){}try{await APP.room.delUser(id);}catch(x){}try{await APP.dm.delUser(id);}catch(x){}try{await APP.dir.del(id);}catch(x){}if(groups[id])await setGroup(id,"");
       toast((st.name||"Öğrenci")+" kurstan çıkarıldı.");studs=null;renderTeacher();loadStudents();}catch(x){toast("Çıkarılamadı.");}}));
 }
 /* ================= SIFIRLAMA ================= */
@@ -2171,7 +2310,7 @@ function chime(){try{actx=actx||new (window.AudioContext||window.webkitAudioCont
   try{navigator.vibrate&&navigator.vibrate([60,40,60]);}catch(e){}}
 const unread=(c,who)=>{if(!c||!c.msgs)return 0;const r=who==="t"?c.tRead:c.sRead;return c.msgs.filter(m=>m.f!==who&&(!r||m.at>r)).length;};
 const myRole=()=>isOwner?"t":"s";
-function totalUnread(){return (isOwner?Object.values(chats).reduce((a,c)=>a+unread(c,"t"),0):unread(chats[myId],"s"))+(typeof roomUnread==="function"&&window.APP?roomUnread():0);}
+function totalUnread(){return (isOwner?Object.values(chats).reduce((a,c)=>a+unread(c,"t"),0):unread(chats[myId],"s"))+(typeof roomUnread==="function"&&window.APP?roomUnread()+dmUnreadAll():0);}
 function badge(){const b=document.querySelector('#nav [data-t=mesaj]');if(!b)return;let n=b.querySelector(".nbadge");const u=totalUnread();
   if(!u){if(n)n.remove();return;}if(!n){n=document.createElement("span");n.className="nbadge";b.appendChild(n);}n.textContent=u>9?"9+":u;}
 function onChats(list){
@@ -2224,6 +2363,8 @@ function renderMsg(){
   if(!db||!loaded){box.innerHTML=`<div class="card"><h3 style="margin-top:0">Mesajlar</h3><p class="mut">Mesajlaşma için internet bağlantısı gerekiyor.</p></div>`;return;}
   const notif=("Notification" in window&&Notification.permission==="default")?`<button class="btn wide" id="nPerm" style="margin-bottom:10px">Sayfa arka plandayken de bildirim al</button>`:"";
   if(window.APP&&(openChat==="__room"||(!isOwner&&msgView==="room"))){renderRoom(box,notif);return;}
+  if(window.APP&&!isOwner&&msgView==="dm"){renderDm(box,notif);return;}
+  if(window.APP&&openChat==="__dm"){renderDmAll(box,notif);return;}
   if(isOwner&&!openChat){
     const ids=new Set([...(studs||[]).map(s=>s.id),...Object.keys(chats)]);
     const info=id=>{const st=(studs||[]).find(s=>s.id===id)||{};return {name:st.name||(chats[id]&&chats[id].name)||"Öğrenci",upd:st.updated};};
@@ -2246,7 +2387,8 @@ function renderMsg(){
     $("#mSend").onclick=send;$("#mIn").onkeydown=e=>{if(e.key==="Enter")send();};
     markRead(id);
   }
-  if(window.APP){if(isOwner&&!openChat){box.insertAdjacentHTML("afterbegin",`<button class="btn wide" id="roomGo" style="margin-bottom:12px;justify-content:space-between">👥 Sınıf sohbeti <span class="mut">${roomMsgs.length} mesaj${roomUnread()?` · <b style="color:var(--red)">${roomUnread()} yeni</b>`:""}</span></button>`);$("#roomGo").onclick=()=>{openChat="__room";renderMsg();};}
+  if(window.APP){if(isOwner&&!openChat){box.insertAdjacentHTML("afterbegin",`<button class="btn wide" id="roomGo" style="margin-bottom:12px;justify-content:space-between">👥 Sınıf sohbeti <span class="mut">${roomMsgs.length} mesaj${roomUnread()?` · <b style="color:var(--red)">${roomUnread()} yeni</b>`:""}</span></button>`);$("#roomGo").onclick=()=>{openChat="__room";renderMsg();};
+      $("#roomGo").insertAdjacentHTML("afterend",`<button class="btn wide" id="dmGo" style="margin-bottom:12px;justify-content:space-between">💬 Öğrenciler arası mesajlar <span class="mut">${dmMsgs.length} mesaj</span></button>`);$("#dmGo").onclick=()=>{openChat="__dm";dmPair=null;renderMsg();};}
     else if(!isOwner){box.insertAdjacentHTML("afterbegin",msgSeg());bindSeg();}}
   const np=$("#nPerm");if(np)np.onclick=()=>{try{Notification.requestPermission().then(()=>renderMsg());}catch(e){np.remove();}};
 }
@@ -2343,7 +2485,7 @@ if(window.claude&&claude.use){
       if(NAME&&!state.name)state.name=NAME;
       loadStudents();
       if(!isOwner)myId=DOC.split("/")[1];
-      startChats();startRoom();
+      startChats();startRoom();startDm();
       if(isOwner){if((state.maxSeen||1)<LESSONS.length){state.lesson=LESSONS.length-1;state.maxSeen=LESSONS.length;}}else{const mo=maxOpen();lastMo=mo;if((state.lesson||0)>mo)state.lesson=mo;}
       L=LESSONS[state.lesson]||LESSONS[0];fillSel();renderSpeak();renderEx();chips();
       if(!$("#sess").classList.contains("on"))go(cur);
