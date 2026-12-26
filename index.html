@@ -43,7 +43,7 @@ button{user-select:none;-webkit-user-select:none}
 @media(max-width:560px){.bar h1{display:none}}
 .top2{max-width:1100px;margin:0 auto;padding:14px 16px 0}
 .top2 select{width:100%;max-width:360px;background:var(--card);color:var(--ink);border:1px solid var(--field);border-radius:12px;padding:10px 12px;font-size:16px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--band);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #222}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--band);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #222}
 nav button{position:relative;background:none;border:0;color:#9a9a9a;padding:9px 1px 10px;font-size:12px;font-weight:600;cursor:pointer;min-height:60px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:color .15s}
 nav button svg{width:24px;height:24px;transition:transform .2s}
 nav button.on{color:#fff}nav button.on svg{color:var(--gold);transform:translateY(-2px) scale(1.1)}
@@ -221,6 +221,33 @@ textarea{min-height:130px;resize:vertical}
 .check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.check input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:2px}
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 0 6px}
 .sec h3{margin:0}
+
+/* sade arayüz */
+.seg[hidden]{display:none}
+.lhead{padding:16px 18px}.lhead h2{font-size:clamp(21px,5vw,28px);margin:2px 0 6px}.lhead .goal{font-size:clamp(16px,4.2vw,20px);margin:2px 0 10px}
+.lhead .row .btn{min-height:44px;padding:8px 14px}.lintro{margin:0 0 12px;color:#ccc}.lintro summary{cursor:pointer;color:#ddd;font-size:15px;min-height:32px;display:flex;align-items:center}.lintro p{margin:6px 0 0;font-size:15px}
+
+.hstat{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0!important;color:#ddd!important;font-size:15px}.hstat span{display:inline-flex;align-items:center;gap:5px}.hstat svg{width:18px;height:18px;color:#ff8a3d}
+.nextc{border:0;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:20px}.nextc .nxt{font-size:24px;margin:6px 0 12px;font-weight:800}
+.lbar{height:10px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden}.lbar i{display:block;height:100%;background:linear-gradient(90deg,var(--redbg),#ff8a3d);border-radius:99px;transition:width .5s ease}
+.btn.big{min-height:58px;font-size:19px;border-radius:16px}.btn.wide{width:100%}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;min-height:120px;transition:transform .1s}
+.tile:active,.ptile:active{transform:scale(.97)}.tile .te{font-size:30px;line-height:1;margin-bottom:6px}.tile b{font-size:17px}.tile span:not(.te){color:var(--mut);font-size:14px}
+details.more{padding:14px 18px}details.more>summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}details.more>summary::after{content:"▾";color:var(--mut)}details.more[open]>summary::after{content:"▴"}details.more>summary::-webkit-details-marker{display:none}
+.plist{display:grid;gap:12px}.ptile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:18px;cursor:pointer;min-height:88px}
+.ptile .pe{font-size:34px;flex:none}.ptile .pt{flex:1;display:flex;flex-direction:column}.ptile .pt b{font-size:18px}.ptile .pt span{color:var(--mut);font-size:15px}.ptile .go svg{width:22px;height:22px;color:var(--mut)}
+.pdot{width:12px;height:12px;border-radius:50%;background:var(--redbg);flex:none}.pok{color:var(--ok);font-weight:800;font-size:18px}
+.backp{background:none;border:0;color:var(--red);font-weight:700;font-size:16px;padding:6px 0 10px;cursor:pointer;min-height:44px}
+#dStepper{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:20;background:var(--bg);padding:8px 0 10px;margin:-4px 0 10px}
+.stp{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px;scrollbar-width:none}.stp::-webkit-scrollbar{display:none}
+.stp button{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:var(--mut);cursor:pointer;min-width:56px;min-height:48px;padding:2px}
+.stp button span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--field);font-weight:800;font-size:14px}.stp button small{font-size:12px;font-weight:600}
+.stp button.ok span{background:var(--okbtn);border-color:var(--okbtn);color:#fff}.stp button.on{color:var(--ink)}.stp button.on span{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 30%,transparent)}
+.dnav{display:flex;gap:10px;margin:6px 0 14px}.dnav #dPrev{flex:0 0 32%;white-space:nowrap}.dnav #dNx{flex:1}
+.burst{position:fixed;left:50%;top:45%;z-index:90;pointer-events:none}.burst i{position:absolute;font-style:normal;font-size:28px;animation:bst 1s ease-out forwards}
+@keyframes bst{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.1);opacity:0}}
+@media(min-width:900px){#dStepper{top:110px}}
 </style>
 </head>
 <body>
@@ -235,13 +262,16 @@ textarea{min-height:130px;resize:vertical}
   <section class="tab on" id="t-ana"></section>
 
   <section class="tab" id="t-ders">
-    <div class="seg" id="dseg"><button data-s="konu" class="on">Konu anlatımı</button><button data-s="test">Alıştırmalar</button></div>
+    <div class="seg" id="dseg" hidden><button data-s="konu" class="on">Konu anlatımı</button><button data-s="test">Alıştırmalar</button></div>
     <div id="dKonu"></div>
     <div id="dTest" hidden>
       <div class="card"><p class="mut" style="margin-top:0">Büyük/küçük harf ve noktalama önemli değil. Almanca klavyen yoksa ä yerine ae, ö yerine oe, ü yerine ue, ß yerine ss yazabilirsin.</p><div id="exList"></div></div>
-      <div class="row"><button class="btn red" id="exAll">Hepsini kontrol et</button><button class="btn" id="exClear">Cevapları temizle</button><span class="bigs" id="exScore"></span></div>
+      <div class="row"><button class="btn dark" id="exAll">Hepsini kontrol et</button><button class="btn" id="exClear">Cevapları temizle</button><span class="bigs" id="exScore"></span></div>
     </div>
+    <div id="dFoot"></div>
   </section>
+
+  <section class="tab" id="t-pratik"></section>
 
   <section class="tab" id="t-ezber"></section>
 
@@ -1899,7 +1929,8 @@ const ICO={
   spk:'<path d="M4 9h4l5-4v14l-5-4H4z M16 9a4 4 0 0 1 0 6 M18.5 6.5a8 8 0 0 1 0 11"/>',
   fire:'<path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 2-5 5-5 8 0 4 3 7 7 7z" fill="currentColor" stroke="none"/>',
   star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor" stroke="none"/>',
-  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  pratik:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'
 };
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 document.querySelectorAll("[data-ico]").forEach(b=>b.innerHTML=svg(b.dataset.ico)+b.textContent);
@@ -1999,20 +2030,23 @@ function showMicUI(){
 }
 
 /* ================= SEKMELER ================= */
-const TABS=[["ana","Ana sayfa"],["ders","Ders"],["ezber","Ezber"],["konus","Konuş"],["sohbet","Sohbet"],["odev","Ödev"],["mesaj","Mesaj"]];
-const TITLES={mesaj:"Mesajlar",ana:"Almanca Dersim",ders:"Ders",ezber:"Kelime ezberi",konus:"Konuşma",sohbet:"Sohbet",odev:"Ödev"};
-$("#nav").innerHTML=TABS.map(([k,n])=>`<button data-t="${k}">${svg(k)}<span>${k==="ana"?"Ana":n}</span></button>`).join("");
+const TABS=[["ana","Ana sayfa"],["ders","Ders"],["pratik","Pratik"],["ezber","Ezber"],["konus","Konuş"],["sohbet","Sohbet"],["odev","Ödev"],["mesaj","Mesaj"]];
+const NAV=[["ana","Ana"],["ders","Ders"],["pratik","Pratik"],["odev","Ödev"],["mesaj","Mesaj"]],PRAK=["ezber","konus","sohbet"];
+const TITLES={pratik:"Pratik",mesaj:"Mesajlar",ana:"Almanca Dersim",ders:"Ders",ezber:"Kelime ezberi",konus:"Konuşma",sohbet:"Sohbet",odev:"Ödev"};
+$("#nav").innerHTML=NAV.map(([k,n])=>`<button data-t="${k}">${svg(k)}<span>${n}</span></button>`).join("");
 let cur="ana";
 function go(k){
   cur=k;
-  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===k));
+  const nk=PRAK.includes(k)?"pratik":k;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===nk));
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+k));
   $("#ttl").textContent=TITLES[k];
-  if(k==="mesaj")renderMsg();if(k==="ana")renderHome();if(k==="ezber")renderEzber();if(k==="odev")renderHw();if(k==="ders")renderLesson();
+  if(k==="mesaj")renderMsg();if(k==="ana")renderHome();if(k==="ezber")renderEzber();if(k==="odev")renderHw();if(k==="ders")renderLesson();if(k==="pratik")renderPratik();
+  if(PRAK.includes(k)){const t=$("#t-"+k);if(!t.querySelector(".backp"))t.insertAdjacentHTML("afterbegin",'<button class="backp">‹ Pratik</button>');}
   if(location.hash!=="#"+k)history.replaceState(null,"","#"+k);
   window.scrollTo(0,0);
 }
 $("#nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.t);};
+document.addEventListener("click",e=>{if(e.target.closest(".backp"))go("pratik");});
 
 /* ================= ANA SAYFA ================= */
 let L=LESSONS[0];
@@ -2020,12 +2054,15 @@ function stepInfo(){
   const p=P(),lv=lessonVocab();
   return [
     ...(GUIDES[L.id]?[["guide","Hocayla ders (konuşma)",p.guided?1:(p.gPos||0)/GUIDES[L.id].length]]:[]),
-    ...(L.review?[["ders","Önceki dersi tekrar et",p.revDone?1:0]]:[]),
-    ["ders","Konuyu oku",p.read?1:0],
+    ...(L.review?[["ders","Önceki dersi tekrar et",p.revDone?1:0,"tekrar"]]:[]),
+    ["ders","Konuyu oku",p.read?1:0,"konu"],
     ["ezber","Kelimeleri ezberle",lv.filter(v=>srs(v.de).b>=2).length/lv.length],
     ["konus","Cümleleri söyle (80+)",Object.values(p.speak).filter(v=>v>=80).length/L.speak.length],
     ["sohbet","Hocayla sohbet et",(p.chat||[]).length/L.chat.length],
-    ["ders","Alıştırmaları çöz",Object.values(p.ex).filter(x=>x.ok).length/L.exercises.length,"test"],
+    ["ders","Alıştırmaları çöz",Object.values(p.ex).filter(x=>x.ok).length/L.exercises.length,"alistirma"],
+    ["ders","Kelime ve cümle kartları",bankRatio(),"kartlar"],
+    ...(LISTEN[L.id]?[["ders","Dinle ve anla",p.listen!=null&&p.listen>=2?1:(p.listen||0)/3,"dinle"]]:[]),
+    ["ders","Ders sonu sınavı (%80)",quizOk(LESSONS.indexOf(L))?1:((p.quiz||{}).best||0)/80,"sinav"],
     ["odev","Ödevi gönder",p.sent?1:0]
   ];
 }
@@ -2038,55 +2075,106 @@ function renderHome(){
   const ctaPics=(d?due():fresh()).slice(0,3).map(v=>vx(v.de)[0]).join("");
   $("#t-ana").innerHTML=(NAME?"":`<div class="card" style="border:2px solid var(--gold)"><h3 style="margin-top:0">Hoş geldin! Adın ne?</h3><p class="mut" style="margin-top:0">Adını bir kez yaz, ders cümleleri senin adınla gelsin. Sayfanın sahibi seni e-postanla davet ettiyse adın ve çalışmaların (cevapların, hataların, puanların) öğretmen raporu olarak ona gider.</p><div class="row"><input type="text" id="nmIn" placeholder="Adın" style="flex:1 1 180px" autocomplete="given-name"><button class="btn red" id="nmOk">Başla</button></div></div>`)+`
   <div class="hello">
-    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" stroke="#2a2a2a" stroke-width="12" fill="none"/><circle cx="60" cy="60" r="${R}" stroke="${pct>=1?"#ffcc00":"#d00f1f"}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg>
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" stroke="#2a2a2a" stroke-width="12" fill="none"/><circle cx="60" cy="60" r="${R}" stroke="${pct>=1?"#ffcc00":"#ff5a66"}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg>
       <div class="rt"><div><b>${x}</b><span>/ ${GOAL} XP</span></div></div></div>
-    <div><h2>${greet()}${NAME?", "+esc(NAME):""}!</h2><p>${pct>=1?"Bugünkü hedefini tamamladın. Super!":`Bugünkü hedefe ${GOAL-x} XP kaldı.`}</p>
-      <div class="minis"><div class="mini"><b>${svg("fire")}${streak()}</b><span>gün seri</span></div><div class="mini"><b>${cnt[5]}</b><span>ezber kelime</span></div><div class="mini"><b>${state.days.length}</b><span>çalışma günü</span></div></div></div>
+    <div><h2>${greet()}${NAME?", "+esc(NAME):""}!</h2><p>${pct>=1?"Bugünkü hedefini tamamladın. Super! 🎉":`Bugünkü hedefe ${GOAL-x} XP kaldı.`}</p>
+      <p class="hstat"><span>${svg("fire")}<b>${streak()}</b> gün seri</span><span>🧠 <b>${cnt[5]}</b> kelime ezberde</span></p></div>
   </div>
-  ${GUIDES[L.id]?`<button class="gcta" id="gGo"><span class="av" aria-hidden="true">👨‍🏫</span><span><b>${P().gPos?"Hocayla derse devam et":P().guided?"Hocayla dersi tekrar et":"Hocayla derse başla"}</b><span>${esc(L.title.split(":")[0])} · adım adım konuşarak · ${P().gPos?`${P().gPos}/${GUIDES[L.id].length}. adımdasın`:`yaklaşık ${Math.round(GUIDES[L.id].length*0.6)} dk`}</span></span><span class="go">${svg("arrow")}</span></button>`:""}
-  <button class="cta" id="ctaGo"><span class="pics" aria-hidden="true">${ctaPics||"🏆"}</span><span><b>${d?`${d} kelime tekrar bekliyor`:f?`${Math.min(6,f)} yeni kelime öğren`:"Bugünlük kelimeler tamam!"}</b><span>${d||f?"5 dakikalık ezber oturumu, +2 XP her doğru":"Yarın yeni tekrarlar gelecek. Konuşma pratiği yapabilirsin."}</span></span><span class="go">${svg("arrow")}</span></button>
+  ${(()=>{const st=stepInfo(),dn=st.filter(z=>z[2]>=1).length,nx=st.find(z=>z[2]<1);
+    return `<div class="card nextc"><div class="mut" style="font-size:15px">${nx?"Sıradaki adım":"Bu ders tamam"} · ${esc(L.title.split(":")[0])}</div>
+     <h3 class="nxt">${nx?esc(nx[1]):"Harika iş! 🏆"}</h3>
+     <div class="lbar"><i style="width:${Math.round(dn/st.length*100)}%"></i></div><div class="mut" style="font-size:14px;margin:6px 0 14px">${dn} / ${st.length} adım tamamlandı</div>
+     <button class="btn red big wide" id="nextGo" ${nx?`data-go="${nx[0]}" ${nx[3]?`data-seg="${nx[3]}"`:""}`:`data-go="ders" data-seg="sinav"`}>${nx?(nx[2]>0?"Devam et ▶":"Başla ▶"):"Dersi gözden geçir ▶"}</button></div>`;})()}
+  <div class="tiles">
+    ${GUIDES[L.id]?`<button class="tile" id="gGo"><span class="te" aria-hidden="true">👨‍🏫</span><b>${P().gPos?"Hocayla devam et":P().guided?"Hocayla tekrar et":"Hocayla ders"}</b><span>${P().gPos?`${P().gPos}/${GUIDES[L.id].length}. adım`:"konuşarak öğren"}</span></button>`:""}
+    <button class="tile" id="ctaGo"><span class="te" aria-hidden="true">${d||f?"🃏":"🏆"}</span><b>${d?`${d} kelime tekrar`:f?"Yeni kelimeler":"Kelimeler tamam"}</b><span>${d||f?"5 dakikalık ezber":"yarın yenileri gelir"}</span></button>
+  </div>
+  <details class="card more"><summary>📋 Bu dersin bütün adımları</summary>
+    <div class="steps" style="margin-top:10px">${stepInfo().map(([k,n,v,s],i)=>`<button class="step ${v>=1?"done":""}" data-go="${k}" ${s?`data-seg="${s}"`:""}><span class="dot">${v>=1?"✓":i+1}</span><span>${n}</span><span class="pb"><i style="width:${Math.round(Math.min(1,v)*100)}%"></i></span></button>`).join("")}</div></details>
+  <details class="card more"><summary>📊 İstatistiklerim</summary><div style="margin-top:12px">
   <div class="grid2">
     <div class="card"><div class="sec"><h3>Bu hafta</h3><span class="mut">günlük XP</span></div>
       <div class="week">${days.map(d=>`<div class="wk ${d.t?"today":""}"><em>${d.n||""}</em><div class="c"><div class="f" style="height:${Math.round(100*d.n/mx)}%"></div></div><small>${d.l}</small></div>`).join("")}</div></div>
     <div class="card"><div class="sec"><h3>Hafıza kutuları</h3><span class="mut">${allVocab().length} kelime</span></div>${boxChart()}
       <p class="mut" style="font-size:14px;margin:8px 0 0">Doğru bildiğin kelime bir sonraki kutuya geçer ve daha seyrek sorulur. Yanlışta 1. kutuya döner.</p></div>
-  </div>
-  <div class="card" style="margin-top:14px"><div class="sec"><h3>${esc(L.title)}</h3><span class="mut">bugünkü plan</span></div>
-    <div class="steps">${stepInfo().map(([k,n,v,s],i)=>`<button class="step ${v>=1?"done":""}" data-go="${k}" ${s?`data-seg="${s}"`:""}><span class="dot">${v>=1?"✓":i+1}</span><span>${n}</span><span class="pb"><i style="width:${Math.round(Math.min(1,v)*100)}%"></i></span></button>`).join("")}</div></div>`;
+  </div></div></details>`;
   if(!NAME){$("#nmOk").onclick=()=>{const v=$("#nmIn").value.trim().replace(/[<>"]/g,"").slice(0,30);if(!v)return toast("Adını yaz.");setName(v,true);};$("#nmIn").onkeydown=e=>{if(e.key==="Enter")$("#nmOk").click();};}
   if($("#gGo"))$("#gGo").onclick=()=>gStart(false);
   if(isOwner){const tp=document.createElement("div");tp.id="tpanel";$("#t-ana").appendChild(tp);renderTeacher();}
   if(window.APP&&db)renderCert();
   if(window.APP&&db){const lo=document.createElement("div");lo.className="row";lo.style.cssText="justify-content:center;margin:18px 0 8px";lo.innerHTML='<button class="btn" id="pvB">Gizlilik ve hesabım</button><button class="btn" id="logoutB">Çıkış yap</button>';lo.style.gap="8px";$("#t-ana").appendChild(lo);$("#logoutB").onclick=()=>APP.logout();$("#pvB").onclick=showPrivacy;}
   $("#ctaGo").onclick=()=>{if(d)startReview();else if(f)startNew();else go("konus");};
-  $("#t-ana").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{if(b.dataset.go==="guide")return gStart(false);go(b.dataset.go);if(b.dataset.seg)seg(b.dataset.seg);});
+  $("#t-ana").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{if(b.dataset.go==="guide")return gStart(false);if(b.dataset.seg)P().dStep=b.dataset.seg;go(b.dataset.go);});
+}
+
+function bankKeys(l=L){return [...l.vocab.filter(v=>BANK[v[0]]).map(v=>l.id+":"+v[0]),...(REV[l.id]||[]).map((_,j)=>l.id+":r"+j)];}
+function bankRatio(){const k=bankKeys(),r=P().rep||{};return k.length?k.filter(x=>(r[x]||0)>=3).length/k.length:1;}
+function burst(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const b=document.createElement("div");b.className="burst";b.setAttribute("aria-hidden","true");
+  b.innerHTML=[..."🎉⭐✨🎊⭐✨🎉⭐"].map((e,i)=>`<i style="--x:${Math.round(Math.cos(i/8*6.28)*140)}px;--y:${Math.round(Math.sin(i/8*6.28)*140-40)}px">${e}</i>`).join("");document.body.appendChild(b);setTimeout(()=>b.remove(),1100);}
+function renderPratik(){
+  const p=P(),d=due().length,f=fresh().length,sp=Object.values(p.speak||{}).filter(v=>v>=80).length,ch=(p.chat||[]).length;
+  const T=[["ezber","🃏","Kelime ezberi",d?`${d} kelime seni bekliyor`:f?`${Math.min(6,f)} yeni kelime`:"Bugünlük tamam ✓",d||f],
+    ["konus","🎤","Konuşma",`${sp} / ${L.speak.length} cümle 80+ puan`,sp<L.speak.length],
+    ["sohbet","💬","Hocayla sohbet",`${ch} / ${L.chat.length} soru cevaplandı`,ch<L.chat.length]];
+  $("#t-pratik").innerHTML=`<p class="mut" style="margin:0 0 12px">${esc(L.title.split(":")[0])} için pratik yap. Her biri 5 dakika.</p>
+   <div class="plist">${T.map(([k,e,t,sub,todo])=>`<button class="ptile" data-p="${k}"><span class="pe" aria-hidden="true">${e}</span><span class="pt"><b>${t}</b><span>${sub}</span></span>${todo?'<span class="pdot" aria-label="yapılacak"></span>':'<span class="pok">✓</span>'}<span class="go">${svg("arrow")}</span></button>`).join("")}</div>`;
+  $("#t-pratik").onclick=e=>{const b=e.target.closest("[data-p]");if(b)go(b.dataset.p);};
 }
 
 /* ================= DERS ================= */
-function seg(s){document.querySelectorAll("#dseg button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));$("#dKonu").hidden=s!=="konu";$("#dTest").hidden=s!=="test";}
+function seg(s){P().dStep=s==="test"?"alistirma":s==="konu"?"konu":s;if(cur==="ders")renderLesson();}
 $("#dseg").onclick=e=>{const b=e.target.closest("button");if(b)seg(b.dataset.s);};
 function renderLesson(){
   const p=P();
-  $("#dKonu").innerHTML=`<div class="lhead"><span class="lvl">${L.level}</span><h2>${esc(L.title)}</h2><div class="goal">${esc(L.goal)}</div><p style="color:#ccc;margin:0 0 12px">${esc(L.intro)}</p><div class="row"><button class="btn" id="gGo2" style="background:var(--gold);border-color:var(--gold);color:#111" ${GUIDES[L.id]?"":"hidden"}>👨‍🏫 Hocayla derse başla</button><button class="btn red" id="hearGoal">${svg("spk")}Hedef cümleleri dinle</button></div></div>
-  ${L.review?`<div class="card" style="border:2px solid var(--gold)"><div class="sec"><h3 style="margin:0">${esc((LESSONS[LESSONS.indexOf(L)-1]||{title:"Önceki ders"}).title.split(":")[0])} tekrarı</h3><span class="mut">dokun, cevabı gör</span></div>
+  $("#dKonu").innerHTML=`<div class="lhead"><span class="lvl">${L.level}</span><h2>${esc(L.title)}</h2><div class="goal">${esc(L.goal)}</div><details class="lintro"><summary>Bu derste ne öğreneceğim?</summary><p>${esc(L.intro)}</p></details><div class="row"><button class="btn" id="gGo2" style="background:var(--gold);border-color:var(--gold);color:#111" ${GUIDES[L.id]?"":"hidden"}>👨‍🏫 Hocayla ders</button><button class="btn" id="hearGoal" style="background:#262626;border-color:#3a3a3a;color:#fff">${svg("spk")}Dinle</button></div></div>
+  ${L.review?`<div class="card" id="revCard" style="border:2px solid var(--gold)"><div class="sec"><h3 style="margin:0">${esc((LESSONS[LESSONS.indexOf(L)-1]||{title:"Önceki ders"}).title.split(":")[0])} tekrarı</h3><span class="mut">dokun, cevabı gör</span></div>
    <p class="mut" style="margin-top:4px">Önce Türkçeyi oku, Almancasını kendin söyle, sonra karta dokunup kontrol et.</p>
    <div class="vgrid" id="revGrid">${L.review.map(([tr,de],i)=>`<button class="flip" data-r="${i}" style="height:150px"><div class="in"><div class="fc"><div class="w" style="font-size:16px">${esc(tr)}</div><span class="mut" style="font-size:14px">Almancası?</span></div><div class="bk"><div class="t">${esc(de)}</div></div></div></button>`).join("")}</div>
    ${L.reviewNote?`<div class="rule" style="margin-bottom:0">${esc(L.reviewNote)}</div>`:""}
-   <div class="row" style="margin-top:12px"><button class="btn dark" id="revDone">${P().revDone?"Tekrar tamam ✓":"Tekrarı bitirdim"}</button></div></div>`:""}
-  <div class="card">${L.grammar}<div class="row" style="margin-top:22px"><button class="btn dark" id="readDone">${p.read?"Okundu ✓ Kelime ezberine geç":"Okudum, kelime ezberine geç"}</button></div></div>`;
+   <div class="row" style="margin-top:12px"><button class="btn dark" id="revDone">${P().revDone?"Tekrar tamam ✓ Devam et":"Tekrarı bitirdim, devam et"}</button></div></div>`:""}
+  <div class="card" id="gramCard">${L.grammar}<div class="row" style="margin-top:22px"><button class="btn dark" id="readDone">${p.read?"Okundu ✓ Devam et":"Okudum, devam et"}</button></div></div>`;
   $("#gGo2").onclick=()=>gStart(false);
   $("#hearGoal").onclick=()=>speak(L.goal.replace(/[„“]/g,""));
   $("#dKonu").querySelectorAll(".say").forEach(td=>{td.title="Dinle";td.onclick=()=>speak(td.textContent);});
   if(L.review){$("#revGrid").onclick=e=>{const b=e.target.closest(".flip");if(!b)return;b.classList.toggle("f");if(b.classList.contains("f"))speak(L.review[+b.dataset.r][1]);};
-    $("#revDone").onclick=()=>{if(!P().revDone){P().revDone=true;addXP(5);}$("#revDone").textContent="Tekrar tamam ✓";};}
+    $("#revDone").onclick=()=>{if(!P().revDone){P().revDone=true;addXP(5);save();}dNext();};}
   renderBank();renderListen();QZ=null;renderQuiz();
-  if(window.APP&&db&&!isOwner){const ac=document.createElement("div");ac.className="card";ac.innerHTML=`<b>🙋 Anlamadığın bir yer mi var?</b><p class="mut" style="margin:4px 0 8px">Sınıf arkadaşlarına ve öğretmenine sor, birbirinize yardım edin.</p><button class="btn dark" id="askC">Sınıf sohbetinde sor</button>`;$("#dKonu").appendChild(ac);$("#askC").onclick=askClass;}
-  const rc=document.createElement("div");rc.className="card";rc.innerHTML=`<h3 style="margin-top:0">Bu dersi baştan yap</h3><p class="mut" style="margin-top:0">Alıştırma cevapların, konuşma puanların, sohbetin, ödev metinlerin ve hoca modundaki ilerlemen silinir. XP'n ve serin kalır.</p>
+  if(window.APP&&db&&!isOwner){const ac=document.createElement("div");ac.className="card";ac.id="askCard";ac.innerHTML=`<b>🙋 Anlamadığın bir yer mi var?</b><p class="mut" style="margin:4px 0 8px">Sınıf arkadaşlarına ve öğretmenine sor, birbirinize yardım edin.</p><button class="btn dark" id="askC">Sınıf sohbetinde sor</button>`;$("#dKonu").appendChild(ac);$("#askC").onclick=askClass;}
+  const rc=document.createElement("div");rc.className="card";rc.id="resetCard";rc.innerHTML=`<h3 style="margin-top:0">Bu dersi baştan yap</h3><p class="mut" style="margin-top:0">Alıştırma cevapların, konuşma puanların, sohbetin, ödev metinlerin ve hoca modundaki ilerlemen silinir. XP'n ve serin kalır.</p>
    <label class="check" style="margin-bottom:12px"><input type="checkbox" id="rsWords"><span>Bu dersin kelimelerini de ezber kutularından sil (kelimeler en baştan sorulur)</span></label>
    <button class="btn" id="rsBtn" style="border-color:var(--red);color:var(--red)">Dersi sıfırla</button>`;$("#dKonu").appendChild(rc);
   armConfirm($("#rsBtn"),"Dersi sıfırla",()=>resetLesson($("#rsWords").checked));
-  $("#readDone").onclick=()=>{if(!p.read){p.read=true;addXP(5);}go("ezber");};
+  $("#readDone").onclick=()=>{if(!p.read){p.read=true;addXP(5);save();}dNext();};
+  buildSteps();
 }
+
+function dSteps(){const p=P(),out=[];
+  if(L.review)out.push(["tekrar","Tekrar",$("#revCard"),()=>!!P().revDone]);
+  out.push(["konu","Konu",$("#gramCard"),()=>!!P().read]);
+  out.push(["alistirma","Alıştırma",$("#dTest"),()=>Object.values(P().ex||{}).filter(x=>x.ok).length>=Math.ceil(L.exercises.length*0.8)]);
+  if($("#bank"))out.push(["kartlar","Kartlar",$("#bank"),()=>bankRatio()>=1]);
+  if($("#listen"))out.push(["dinle","Dinle",$("#listen"),()=>P().listen!=null&&P().listen>=2]);
+  out.push(["sinav","Sınav",$("#quiz"),()=>quizOk(LESSONS.indexOf(L))]);
+  return out;}
+function buildSteps(){
+  const st=dSteps();let k=P().dStep;if(!st.some(x=>x[0]===k))k=(st.find(x=>!x[3]())||st[st.length-1])[0];
+  const i=st.findIndex(x=>x[0]===k);
+  st.forEach(([kk,,el])=>{if(el)el.hidden=kk!==k;});
+  let hd=$("#dStepper");if(!hd){hd=document.createElement("div");hd.id="dStepper";$("#dKonu").querySelector(".lhead").after(hd);}
+  const dn=st.filter(x=>x[3]()).length;
+  hd.innerHTML=`<div class="stp">${st.map(([kk,n,,ok],j)=>`<button data-st="${kk}" class="${kk===k?"on":""} ${ok()?"ok":""}" aria-label="${n}"><span>${ok()?"✓":j+1}</span><small>${n}</small></button>`).join("")}</div>
+    <div class="lbar"><i style="width:${Math.round(dn/st.length*100)}%"></i></div>`;
+  const last=i===st.length-1,lessonDone=st[st.length-1][3]();
+  const extra=[$("#askCard"),$("#resetCard")].filter(Boolean);
+  $("#dFoot").innerHTML=`<div class="dnav"><button class="btn big" id="dPrev" ${i===0?"disabled":""}>◀ Geri</button><button class="btn red big" id="dNx">${last?(lessonDone?"Ders bitti 🎉 Ana sayfa":"Sınavı bitir, sonra devam"):`Sonraki: ${st[i+1][1]} ▶`}</button></div>
+    ${extra.length?`<details class="card more" id="dMore"><summary>⋯ Yardım ve diğer seçenekler</summary></details>`:""}`;
+  if(extra.length)extra.forEach(c=>{c.classList.remove("card");c.style.marginTop="12px";$("#dMore").appendChild(c);});
+  hd.onclick=e=>{const b=e.target.closest("[data-st]");if(b)dGo(b.dataset.st);};
+  $("#dPrev").onclick=()=>{if(i>0)dGo(st[i-1][0]);};
+  $("#dNx").onclick=()=>{if(last){if(lessonDone){burst();go("ana");}else $("#quiz").scrollIntoView({behavior:"smooth"});return;}dNext();};
+}
+function dGo(k){P().dStep=k;save();buildSteps();const t=$("#dStepper");if(t)window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-70),behavior:"smooth"});}
+function dNext(){const st=dSteps(),i=st.findIndex(x=>x[0]===(P().dStep||st[0][0])),c=st[Math.max(0,i)];if(c&&c[3]()){burst();}const n=st[Math.min(st.length-1,Math.max(0,i)+1)];if(n)dGo(n[0]);}
 
 /* ================= DERS SONU: KELİMELER VE GÜNLÜK CÜMLELER =================
    BANK: her kelime için derste geçmeyen, günlük hayattan yeni bir cümle.
